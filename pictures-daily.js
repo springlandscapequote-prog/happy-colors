@@ -2803,6 +2803,67 @@
   r.push(R(3,ell(34,190,14,5)),R(3,ell(176,188,16,5)));
   add('giftsleigh','Gift Sleigh Night','medium','holidays',['#1c1c5e','#fff3bf','#ffffff','#e7f5ff','#e03131','#ffd43b','#2b9348','#5c3a1e','#8d5524','#339af0','#ae3ec9','#ff922b'],r)})();
 
+
+ // ===== 2026-11-29  Cozy Fireplace Night (Hard, Holidays & Winter) =====
+ (function(){const r=[];
+  const bar=(x1,y1,x2,y2,w)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;return poly([[x1+nx,y1+ny],[x2+nx,y2+ny],[x2-nx,y2-ny],[x1-nx,y1-ny]])};
+  r.push(R(1,rect(0,0,200,200)));
+  [0,40,80,120,160].forEach(x=>r.push(R(2,rect(x,0,20,160))));
+  // floor and planks
+  r.push(R(3,rect(0,160,200,40)));
+  [25,75,125,175].forEach(x=>r.push(R(4,rect(x,160,25,40))));
+  // window with night sky
+  r.push(R(5,rect(4,22,34,56)));
+  [[7,25,13,23],[22,25,13,23],[7,51,13,24],[22,51,13,24]].forEach(([x,y,w,h])=>r.push(R(15,rect(x,y,w,h))));
+  // fireplace body, mantel, bricks
+  r.push(R(6,rect(44,70,112,90)),R(5,rect(36,62,128,10)));
+  for(let i=0;i<8;i++){const y=74+i*11,off=i%2?11:0;for(let x=44-off;x<156;x+=23){let a=Math.max(x,44),b=Math.min(x+21,156);if(b-a<9)continue;if(b>66&&a<134&&y+9>92)continue;r.push(R(7,rect(a,y,b-a,9)))}}
+  // fire opening, flames, logs
+  r.push(R(8,rect(68,94,64,66)));
+  r.push(R(10,poly([[74,152],[78,122],[94,152]])),R(10,poly([[106,152],[122,124],[126,152]])));
+  r.push(R(10,poly([[100,98],[116,126],[114,152],[86,152],[84,126]])),R(11,poly([[100,116],[108,136],[107,152],[93,152],[92,136]])));
+  r.push(R(9,bar(72,152,128,156,8)),R(9,bar(76,159,124,148,7)));
+  r.push(R(6,rect(38,160,124,8)));
+  // garland and berries on the mantel
+  r.push(R(12,poly(rell(100,58,56,5,0,0,6.2832))));
+  [54,76,124,146].forEach(x=>r.push(R(13,circ(x,58,3))));
+  // stockings
+  [[56,12,13],[100,14,12],[144,13,16]].forEach(([sx,h,c],i)=>{r.push(R(c,rect(sx-6,72,12,22)),R(c,ell(sx+3,96,11,6.5)),R(14,rect(sx-7,70,14,7)))});
+  // wreath over the fireplace
+  r.push(R(12,circ(100,30,19)),R(1,circ(100,30,9)));
+  for(let k=0;k<6;k++){const a=k*Math.PI/3+.3;r.push(R(13,circ(100+14*Math.cos(a),30+14*Math.sin(a),3)))}
+  r.push(R(13,poly([[100,50],[88,45],[88,55]])),R(13,poly([[100,50],[112,45],[112,55]])),R(11,circ(100,50,4)));
+  // Christmas tree
+  r.push(R(9,rect(174,146,8,14)),R(12,poly([[178,76],[193,106],[163,106]])),R(12,poly([[178,92],[197,128],[159,128]])),R(12,poly([[178,108],[200,150],[156,150]])),R(11,star(178,74,8,3.5)));
+  [[172,118,13],[186,124,16],[178,102,13],[168,142,16],[190,142,13]].forEach(([x,y,c])=>r.push(R(c,circ(x,y,3.6))));
+  // gifts
+  [[158,158,18,16,13],[182,162,16,14,16]].forEach(([x,y,w,h,c])=>r.push(R(c,rect(x,y,w,h)),R(11,rect(x+w/2-2.5,y,5,h)),R(11,rect(x,y+h/2-2.5,w,5))));
+  // rug and sleeping cat
+  r.push(R(13,ell(88,186,58,11)),R(14,ell(88,186,42,6.5)));
+  r.push(R(10,poly(rell(52,185,10,3.8,.25,0,6.2832))),R(10,ell(74,184,14,7)),R(10,circ(90,181,7)),R(10,poly([[85,177],[86,168],[92,176]])),R(10,poly([[91,176],[96,168],[97,178]])));
+  add('fireplace','Cozy Fireplace Night','hard','holidays',['#ffe8cc','#ffd8a8','#c8955a','#a0662d','#8d5524','#dee2e6','#d9480f','#343a40','#5c3a1e','#ff922b','#ffd43b','#2b9348','#e03131','#ffffff','#1c1c5e','#ae3ec9'],r)})();
+
+ // ===== 2026-11-29  Little Red Fox (Medium, Animals) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(2,circ(162,34,15)));
+  [[40,30],[114,22]].forEach(([x,y])=>r.push(R(3,poly(rell(x,y,20,7,0,0,6.2832))),R(3,poly(rell(x+10,y+5,12,5,0,0,6.2832)))));
+  // hills and ground
+  r.push(R(4,'M0,124Q60,98 130,120T200,110V200H0Z'),R(5,'M0,160Q60,140 120,158T200,150V200H0Z'));
+  // autumn trees
+  [[26,7,8],[176,11,7]].forEach(([x,c1,c2])=>{r.push(R(6,rect(x-4,66,8,70)),R(c1,circ(x,58,26)),R(c2,circ(x-9,66,12)),R(8,circ(x+10,50,10)),R(11,circ(x+8,70,8)))});
+  // fox: tail, body, chest, legs
+  r.push(R(9,poly(rell(142,156,28,12,-.65,0,6.2832))),R(3,poly(rell(162,138,9,7,-.65,0,6.2832))));
+  r.push(R(9,ell(100,152,27,32)),R(3,ell(96,158,15,22)));
+  r.push(R(10,rect(82,170,12,15)),R(10,rect(103,170,12,15)));
+  // head
+  r.push(R(9,poly([[76,92],[72,58],[96,80]])),R(9,poly([[98,80],[122,58],[118,94]])),R(10,poly([[78,86],[76,68],[90,80]])),R(10,poly([[102,80],[118,68],[116,88]])));
+  r.push(R(9,circ(97,104,23)),R(3,ell(84,116,13,9)),R(3,ell(110,116,13,9)),R(3,ell(97,118,11,8)));
+  r.push(R(10,circ(86,100,4)),R(10,circ(108,100,4)),R(10,circ(97,112,4.4)));
+  // fallen leaves and mushrooms
+  [[20,180,7],[56,190,8],[140,184,11],[172,176,7],[186,192,8],[34,166,11],[160,196,7]].forEach(([x,y,c],i)=>r.push(R(c,poly(rell(x,y,7,4,i*.7,0,6.2832)))));
+  [[128,172],[14,150]].forEach(([x,y])=>r.push(R(3,rect(x-3.5,y,7,10)),R(12,poly(rell(x,y,10,6,0,Math.PI,2*Math.PI)))));
+  add('redfox','Little Red Fox','medium','animals',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#2b9348','#8d5524','#ff922b','#e03131','#e8590c','#343a40','#fab005','#f783ac'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
