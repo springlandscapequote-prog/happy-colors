@@ -2864,6 +2864,51 @@
   [[128,172],[14,150]].forEach(([x,y])=>r.push(R(3,rect(x-3.5,y,7,10)),R(12,poly(rell(x,y,10,6,0,Math.PI,2*Math.PI)))));
   add('redfox','Little Red Fox','medium','animals',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#2b9348','#8d5524','#ff922b','#e03131','#e8590c','#343a40','#fab005','#f783ac'],r)})();
 
+ // ===== 2026-11-30  Alien Moon Village (Hard, Space) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,poly(rell(100,70,70,16,.08,0,6.2832))));
+  [[75,10],[128,10],[14,78],[8,12],[72,34],[118,40],[90,58],[112,76],[182,68],[194,12],[150,78],[56,74],[100,46],[170,94],[75,92],[128,94],[150,60],[135,70]].forEach(([x,y])=>r.push(R(5,star(x,y,5,2.2))));
+  // Earth and ringed planet and little moon
+  r.push(R(7,circ(40,40,20)),R(8,poly(rell(33,34,8,6,.5,0,6.2832))),R(8,poly(rell(47,48,7,5,-.4,0,6.2832))));
+  r.push(R(5,poly(rell(160,38,30,7,-.3,0,6.2832))),R(10,circ(160,38,15)));
+  r.push(R(6,circ(100,22,8)),R(3,circ(98,21,3)));
+  // ground
+  r.push(R(3,'M0,130Q50,108 100,126T200,118V200H0Z'),R(4,'M0,168Q70,150 130,166T200,160V200H0Z'));
+  r.push(R(4,ell(30,146,14,5)),R(4,ell(196,146,10,4.5)),R(3,ell(65,190,10,4)),R(3,ell(135,187,10,4)));
+  // flag
+  r.push(R(14,rect(6,100,5,28)),R(9,poly([[11,100],[28,106],[11,114]])));
+  // dome houses
+  [[50,12,6],[100,11,10],[152,8,13]].forEach(([x,dc,bc],i)=>{
+   r.push(R(14,rect(x-3,94,6,18)),R(9,circ(x,92,5)));
+   r.push(R(dc,`M${x-22},130A22,22 0 0 1 ${x+22},130Z`),R(5,circ(x,120,5)));
+   r.push(R(i==1?13:6,rect(x-24,130,48,14)),R(i==1?6:9,rect(x-5,132,10,12)),R(5,circ(x-15,137,3.6)),R(5,circ(x+15,137,3.6)));
+  });
+  // little lanterns
+  [[18,158],[60,160],[84,158],[118,160],[146,158],[188,152]].forEach(([x,y])=>r.push(R(5,circ(x,y,3.4))));
+  // friendly aliens
+  [[30,166,13],[100,168,11],[170,166,12]].forEach(([x,y,c])=>{
+   r.push(R(c,ell(x,y+19,8,9)),R(8,circ(x,y,11)),R(5,circ(x-8,y-13,3.2)),R(5,circ(x+8,y-13,3.2)),R(14,circ(x-4,y-1,3)),R(14,circ(x+4,y-1,3)));
+  });
+  add('alienvillage','Alien Moon Village','hard','space',['#1c1c5e','#5f3dc4','#adb5bd','#868e96','#ffd43b','#ffffff','#339af0','#51cf66','#e03131','#ff922b','#f783ac','#74c0fc','#ae3ec9','#343a40'],r)})();
+
+
+ // ===== 2026-11-30  Rainbow Fish (Easy, Animals) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)));
+  [[24,40,8],[40,66,6],[170,30,9],[150,56,6],[186,76,5]].forEach(([x,y,q])=>r.push(R(8,circ(x,y,q))));
+  r.push(R(2,'M0,168Q50,154 100,166T200,160V200H0Z'));
+  // seaweed
+  r.push(R(10,poly([[20,170],[10,130],[22,110],[18,140],[30,170]])),R(10,poly([[176,168],[170,130],[184,106],[182,140],[192,168]])));
+  // fish: tail and fins behind body
+  r.push(R(4,poly([[138,100],[186,62],[176,100],[186,138]])),R(5,poly([[80,70],[104,42],[134,72]])),R(5,poly([[96,128],[112,152],[128,124]])));
+  r.push(R(3,ell(100,100,50,34)),R(6,ell(100,114,34,16)));
+  r.push(R(7,rect(105,69,10,62)),R(7,rect(125,76,10,48)));
+  r.push(R(8,circ(72,92,10)),R(9,circ(70,92,5.5)),R(4,circ(82,112,6)));
+  // sand friends
+  r.push(R(3,star(40,184,10,4.5)),R(4,poly(rell(150,184,12,7,0,Math.PI,2*Math.PI))),R(8,circ(176,186,5)));
+  add('rainbowfish','Rainbow Fish','easy','animals',['#a5d8ff','#ffe8a3','#ff922b','#f783ac','#ffd43b','#fff3bf','#ae3ec9','#ffffff','#343a40','#2b9348'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
