@@ -2961,6 +2961,46 @@
   [[160,176],[24,174]].forEach(([x,y])=>r.push(R(11,circ(x,y,5)),R(7,circ(x,y,2.4))));
   add('babydragon','Baby Dragon','easy','fantasy',['#d0bfff','#fff3bf','#ffffff','#51cf66','#9775fa','#b2f2bb','#343a40','#ff922b','#ffffff','#ffd43b','#f783ac'],r)})();
 
+
+ // ===== 2026-12-02  Sleepy Ringed Planet (Medium, Space) =====
+ (function(){const r=[];const T=6.2832;
+  r.push(R(1,rect(0,0,200,200)));
+  [[18,18],[50,34],[84,14],[130,16],[176,70],[20,92],[184,120],[16,150],[100,190],[176,176],[60,176],[150,40]].forEach(([x,y],i)=>r.push(R(i%2?3:2,star(x,y,6.5,2.8))));
+  // comet
+  r.push(R(8,poly([[178,10],[150,22],[166,34]])),R(3,circ(170,24,9)),R(2,circ(172,22,3)));
+  // ring back, planet
+  r.push(R(5,poly(rell(100,100,80,18,-.3,0,T))));
+  r.push(R(6,circ(100,100,46)));
+  r.push(R(7,band(100,100,46,118,130)),R(7,band(100,100,46,70,76)));
+  // face
+  r.push(R(1,circ(84,88,4.5)),R(1,circ(116,88,4.5)),R(5,circ(76,98,5)),R(5,circ(124,98,5)),R(1,poly(rell(100,98,8,5,0,0,3.1416))));
+  // ring front strip
+  const o=rell(100,100,80,18,-.3,0.15,3.0),i2=rell(100,100,64,11,-.3,0.15,3.0).reverse();
+  r.push(R(3,poly(o.concat(i2))));
+  // moons
+  r.push(R(9,circ(36,50,15)),R(10,circ(32,46,4)),R(10,circ(42,56,3.4)));
+  r.push(R(4,circ(160,152,18)),R(10,circ(154,147,4.5)),R(10,circ(166,160,4)));
+  r.push(R(8,circ(56,160,10)),R(10,circ(53,158,3)));
+  // tiny rocket-free sparkle planets
+  r.push(R(11,circ(120,26,7)),R(11,circ(112,172,6)));
+  [[10,66],[188,100],[134,178],[24,190]].forEach(([x,y],i)=>r.push(R(i%2?2:3,star(x,y,6.5,2.8))));
+  add('sleepyplanet','Sleepy Ringed Planet','medium','space',['#1c2f5e','#ffd43b','#ffffff','#ff922b','#f783ac','#9775fa','#a5d8ff','#fcc419','#74c0fc','#51cf66','#7048e8','#ff6b6b'].slice(0,11).concat([]),r)})();
+
+ // ===== 2026-12-02  Little Garden Snail (Easy, Animals) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(2,circ(34,34,16)),R(3,ell(140,40,26,10)),R(3,ell(160,32,16,9)));
+  r.push(R(4,'M0,150Q60,128 120,148T200,140V200H0Z'));
+  // flowers
+  const fl=(x,y,c)=>{r.push(R(5,rect(x-3,y,6,200-y-6)));[[-7,0],[7,0],[0,-7],[0,7]].forEach(([dx,dy])=>r.push(R(c,circ(x+dx,y+dy,6.5))));r.push(R(2,circ(x,y,4)))};
+  fl(22,126,6);fl(176,120,7);
+  // body, head, shell
+  r.push(R(8,ell(96,166,66,14)),R(8,ell(44,140,13,30)));
+  r.push(R(8,rect(33,98,5,22)),R(8,rect(52,98,5,22)));
+  r.push(R(3,circ(35,96,6)),R(3,circ(55,96,6)),R(9,circ(35,96,2.6)),R(9,circ(55,96,2.6)));
+  r.push(R(6,circ(40,152,3.4)));
+  r.push(R(10,circ(112,112,40)),R(11,circ(112,112,30)),R(10,circ(112,112,20)),R(11,circ(112,112,10)));
+  add('gardensnail','Little Garden Snail','easy','animals',['#c5f6fa','#ffd43b','#ffffff','#69db7c','#2b9348','#ff6b6b','#f783ac','#ffc9a8','#343a40','#ff922b','#9775fa'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
