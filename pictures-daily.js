@@ -3001,6 +3001,65 @@
   r.push(R(10,circ(112,112,40)),R(11,circ(112,112,30)),R(10,circ(112,112,20)),R(11,circ(112,112,10)));
   add('gardensnail','Little Garden Snail','easy','animals',['#c5f6fa','#ffd43b','#ffffff','#69db7c','#2b9348','#ff6b6b','#f783ac','#ffc9a8','#343a40','#ff922b','#9775fa'],r)})();
 
+ // ===== 2026-12-03  Baby Alien & Star Balloons (Easy, Space) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)));
+  [[20,22],[72,16],[130,20],[186,112],[14,132]].forEach(([x,y],i)=>r.push(R(i%2?2:3,star(x,y,6.5,2.8))));
+  r.push(R(9,'M0,160Q70,138 130,156T200,150V200H0Z'),R(6,ell(40,180,16,6)),R(6,ell(150,182,20,7)));
+  // strings and arms (behind head/body)
+  r.push(R(3,poly([[60,110],[64,112],[40,76],[36,78]])),R(3,poly([[140,110],[136,112],[162,72],[166,74]])));
+  r.push(R(4,poly([[80,130],[58,112],[63,106],[86,122]])),R(4,poly([[120,130],[142,112],[137,106],[114,122]])));
+  r.push(R(2,star(36,62,15,6.5)),R(8,star(166,58,15,6.5)));
+  // feet, body, belly, head
+  r.push(R(5,ell(86,170,11,5)),R(5,ell(114,170,11,5)));
+  r.push(R(4,ell(100,142,26,28)),R(2,circ(100,148,13)));
+  r.push(R(4,circ(100,92,34)));
+  // antennas
+  r.push(R(5,rect(84,40,4,22)),R(7,circ(86,38,6)),R(5,rect(112,40,4,22)),R(7,circ(114,38,6)));
+  // face
+  r.push(R(3,ell(86,90,9,12)),R(3,ell(114,90,9,12)),R(10,circ(88,92,4.2)),R(10,circ(112,92,4.2)));
+  r.push(R(7,circ(72,106,5.5)),R(7,circ(128,106,5.5)),R(7,poly(rell(100,106,10,7,0,0,3.1416))));
+  r.push(R(6,circ(172,134,10)));
+  add('babyalien','Baby Alien & Star Balloons','easy','space',['#1c2f5e','#ffd43b','#ffffff','#69db7c','#2b9348','#9775fa','#f783ac','#ff922b','#868e96','#212529'],r)})();
+
+ // ===== 2026-12-03  Busy Construction Site (Hard, Vehicles) =====
+ (function(){const r=[];const T=6.2832;
+  r.push(R(1,rect(0,0,200,200)),R(2,circ(172,24,13)),R(3,ell(40,26,20,8)),R(3,ell(58,20,14,7)),R(3,ell(124,34,18,7)));
+  r.push(R(10,'M0,116Q40,86 90,108T200,94V150H0Z'),R(14,'M0,132Q50,114 110,130T200,122V150H0Z'));
+  // far buildings with windows
+  r.push(R(8,rect(122,70,26,70)),R(8,rect(152,56,24,84)));
+  [[126,76],[138,76],[126,90],[138,90],[156,62],[166,62],[156,76],[166,76],[156,90],[166,90]].forEach(([x,y])=>r.push(R(11,rect(x,y,7,8))));
+  // ground
+  r.push(R(5,rect(0,150,200,50)),R(13,'M0,176Q50,164 100,174T200,168V200H0Z'));
+  [[24,188],[78,184],[132,190],[180,184]].forEach(([x,y])=>r.push(R(8,ell(x,y,8,4.5))));
+  // crane
+  r.push(R(6,rect(12,50,16,100)));
+  for(let i=0;i<8;i++)r.push(R(2,rect(16,56+i*11.5,8,8.5)));
+  r.push(R(6,rect(6,38,100,10)),R(9,rect(4,46,16,14)),R(6,poly([[20,22],[32,38],[8,38]])));
+  r.push(R(3,rect(30,24,16,14)),R(11,rect(34,27,8,7)));
+  [0,1,2,3,4].forEach(i=>r.push(R(2,rect(50+i*11,40,7,6))));
+  r.push(R(9,rect(86,48,4,20)),R(7,rect(80,68,16,8)),R(5,rect(70,78,38,10)));
+  [[72,80],[83,80],[94,80]].forEach(([x,y])=>r.push(R(7,rect(x,y,9,6))));
+  // bulldozer
+  r.push(R(9,rect(56,134,56,16)));
+  [[66,142],[84,142],[102,142]].forEach(([x,y])=>{r.push(R(8,circ(x,y,7.5)));r.push(R(3,circ(x,y,3.2)))});
+  r.push(R(2,rect(64,112,46,22)),R(2,rect(76,88,28,24)),R(11,rect(80,92,20,14)),R(9,rect(74,84,32,6)),R(9,rect(104,92,6,20)));
+  r.push(R(8,rect(46,106,8,42)),R(9,poly([[54,118],[66,122],[66,128],[54,126]])),R(12,circ(68,118,3.5)));
+  // cement mixer
+  r.push(R(9,rect(122,134,72,10)));
+  r.push(R(7,rect(124,112,24,24)),R(11,rect(128,116,14,10)));
+  r.push(R(11,poly(rell(172,116,22,14,-.45,0,T))),R(3,poly(rell(172,116,16,5,-.45,0,T))));
+  r.push(R(6,poly([[190,104],[198,112],[196,124],[188,116]])));
+  [[134,144],[180,144]].forEach(([x,y])=>{r.push(R(9,circ(x,y,9)));r.push(R(8,circ(x,y,4)))});
+  r.push(R(8,circ(158,144,9)),R(3,circ(158,144,4)));
+  // cones
+  [[84,164],[116,160]].forEach(([x,y])=>{r.push(R(6,poly([[x-8,y+12],[x,y-8],[x+8,y+12]])));r.push(R(3,poly([[x-5,y+4],[x+5,y+4],[x+8,y+12],[x-8,y+12]])))});
+  // brick stack
+  [[148,160],[162,160],[176,160],[155,170],[169,170],[162,180]].forEach(([x,y])=>r.push(R(7,rect(x,y,12,8))));
+  // sand pile
+  r.push(R(12,poly([[2,184],[28,158],[58,184]])));
+  add('construction','Busy Construction Site','hard','vehicles',['#a5d8ff','#ffd43b','#ffffff','#8d5524','#e9c46a','#ff922b','#e03131','#adb5bd','#495057','#51cf66','#339af0','#fcc419','#5c3b1e','#2b9348'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
