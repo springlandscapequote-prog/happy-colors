@@ -3115,6 +3115,46 @@
   r.push(R(2,star(150,142,6,2.6)),R(2,star(182,138,6,2.6)),R(7,star(164,132,6,2.6)));
   add('meteorcamp','Meteor Shower Campout','hard','space',['#14213d','#ffd43b','#ffffff','#2b9348','#1b4332','#8d5524','#ff922b','#e03131','#4dabf7','#9775fa','#f783ac','#495057','#3b5bdb','#74c0fc'],r)})();
 
+
+ // ===== 2026-12-05  Cozy Camper Van (Easy, Vehicles) =====
+ (function(){const r=[];
+  const rr=(x,y,w,h,q)=>`M${x+q},${y}H${x+w-q}A${q},${q} 0 0 1 ${x+w},${y+q}V${y+h-q}A${q},${q} 0 0 1 ${x+w-q},${y+h}H${x+q}A${q},${q} 0 0 1 ${x},${y+h-q}V${y+q}A${q},${q} 0 0 1 ${x+q},${y}Z`;
+  r.push(R(1,rect(0,0,200,200)),R(2,circ(164,34,14)),R(3,ell(44,32,20,8)),R(3,ell(62,26,13,7)));
+  r.push(R(9,poly([[0,122],[40,70],[84,122]])),R(9,poly([[64,122],[112,58],[162,122]])),R(3,poly([[112,58],[97,78],[127,78]])));
+  r.push(R(4,rect(0,118,200,46)),R(5,rect(0,158,200,42)));
+  [14,74,134].forEach(x=>r.push(R(3,rect(x,180,26,6))));
+  r.push(R(7,circ(18,138,6)),R(2,circ(184,134,6)));
+  // roof luggage
+  r.push(R(8,rect(54,94,64,6)),R(10,rect(62,80,26,14)),R(7,rect(92,85,20,9)));
+  // van body
+  r.push(R(6,rr(30,98,142,60,12)),R(7,rect(30,128,142,8)));
+  r.push(R(1,rect(40,106,22,16)),R(1,rect(70,106,22,16)),R(1,rect(100,106,22,16)),R(1,rect(138,106,26,18)));
+  r.push(R(2,circ(166,144,4.5)));
+  // wheels
+  r.push(R(8,circ(64,160,14)),R(3,circ(64,160,6)),R(8,circ(138,160,14)),R(3,circ(138,160,6)));
+  add('campervan','Cozy Camper Van','easy','vehicles',['#a5d8ff','#ffd43b','#ffffff','#69db7c','#868e96','#20c997','#ff6b6b','#343a40','#748ffc','#ff922b'],r)})();
+
+ // ===== 2026-12-05  Duck Family Pond (Medium, Animals) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(2,circ(32,30,14)),R(3,ell(120,30,24,9)),R(3,ell(142,24,15,8)));
+  r.push(R(12,rect(166,40,6,40)),R(6,circ(169,32,17)));
+  r.push(R(5,'M0,78Q50,60 110,76T200,68V96H0Z'),R(4,rect(0,88,200,112)));
+  r.push(R(10,circ(30,70,5)),R(2,circ(70,66,5)),R(3,circ(120,68,5)));
+  // reeds
+  r.push(R(6,rect(12,86,6,44)),R(6,rect(24,94,6,36)),R(12,ell(15,80,5.5,10)),R(12,ell(27,88,5.5,9)));
+  r.push(R(13,ell(160,102,22,3.8)),R(13,ell(60,108,20,3.8)));
+  // lily pads
+  r.push(R(11,ell(112,186,17,6.5)),R(10,circ(112,183,4.2)),R(11,ell(40,184,17,6.5)),R(10,circ(40,181,4.2)));
+  // mother duck
+  r.push(R(8,poly([[64,136],[48,118],[74,124]])));
+  r.push(R(8,poly([[116,130],[120,106],[136,106],[140,132]])));
+  r.push(R(8,ell(94,142,38,22)),R(3,ell(90,138,22,10)));
+  r.push(R(6,circ(130,98,15)),R(7,poly([[142,94],[162,101],[142,108]])),R(9,circ(132,95,4)));
+  r.push(R(3,ell(94,160,46,8)));
+  // ducklings
+  [[30,146],[156,148],[166,174]].forEach(([x,y])=>{
+   r.push(R(2,ell(x,y,13,8.5)),R(2,circ(x+11,y-10,8)),R(7,poly([[x+18,y-11],[x+26,y-8],[x+18,y-5]])),R(9,circ(x+13,y-12,2.4)),R(13,ell(x,y+8,16,3.6)))});
+  add('duckpond','Duck Family Pond','medium','animals',['#a5d8ff','#ffd43b','#ffffff','#4dabf7','#69db7c','#2b9348','#ff922b','#a0693f','#343a40','#f783ac','#51cf66','#8d5524','#74c0fc'],r)})();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
