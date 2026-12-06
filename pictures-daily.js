@@ -3155,6 +3155,50 @@
   [[30,146],[156,148],[166,174]].forEach(([x,y])=>{
    r.push(R(2,ell(x,y,13,8.5)),R(2,circ(x+11,y-10,8)),R(7,poly([[x+18,y-11],[x+26,y-8],[x+18,y-5]])),R(9,circ(x+13,y-12,2.4)),R(13,ell(x,y+8,16,3.6)))});
   add('duckpond','Duck Family Pond','medium','animals',['#a5d8ff','#ffd43b','#ffffff','#4dabf7','#69db7c','#2b9348','#ff922b','#a0693f','#343a40','#f783ac','#51cf66','#8d5524','#74c0fc'],r)})();
+
+
+ // ===== 2026-12-06  Gnome Garden Cottage (Hard, Fantasy & Castles) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(6,circ(174,26,14)),R(2,ell(44,26,24,9)),R(2,ell(70,20,14,7)),R(2,ell(120,40,20,8)));
+  r.push(R(14,'M0,118Q50,88 100,108T200,98V200H0Z'),R(3,'M0,138Q60,124 120,136T200,128V200H0Z'));
+  // trees
+  r.push(R(7,rect(17,86,8,44)),R(4,circ(21,76,15)),R(4,circ(10,90,10)),R(4,circ(33,90,10)));
+  r.push(R(7,rect(176,80,8,50)),R(4,circ(180,70,15)),R(4,circ(169,86,10)),R(4,circ(192,86,10)));
+  // cottage
+  r.push(R(13,rect(110,66,12,24)),R(11,rect(60,100,70,48)),R(5,poly([[52,102],[95,64],[138,102]])),R(12,circ(95,88,7)));
+  r.push(R(7,'M85,148V128a10,10 0 0 1 20,0V148Z'),R(6,circ(100,138,2.2)));
+  r.push(R(12,rect(66,114,14,12)),R(12,rect(110,114,14,12)),R(4,rect(64,127,18,5)),R(4,rect(108,127,18,5)));
+  // stepping stones
+  [[95,158,11],[89,170,11],[100,182,11],[91,193,10]].forEach(([x,y,w])=>r.push(R(13,ell(x,y,w,4.5))));
+  // picket fence
+  for(let i=0;i<6;i++){const x=6+i*8;r.push(R(2,poly([[x,150],[x+3,145],[x+6,150],[x+6,168],[x,168]])))}
+  // gnome
+  r.push(R(9,ell(150,174,12,10)),R(10,circ(150,148,8)),R(2,poly([[142,150],[158,150],[150,170]])),R(5,poly([[150,116],[161,140],[139,140]])),R(6,rect(140,137,20,4)),R(8,circ(150,148,2.4)));
+  // toadstools
+  [[28,186,8],[176,178,9],[62,184,6]].forEach(([x,y,c])=>{r.push(R(2,rect(x-3,y-2,6,12)),R(5,`M${x-c},${y}a${c},${c*.8} 0 0 1 ${2*c},0Z`),R(2,circ(x-c*.45,y-c*.35,2)),R(2,circ(x+c*.35,y-c*.4,2)))});
+  // flowers
+  [[72,171,8],[124,168,9],[124,190,10],[44,178,12],[8,184,8],[182,150,10]].forEach(([x,y,c])=>{for(let k=0;k<5;k++){const a=k*1.2566;r.push(R(c,circ(x+5*Math.cos(a),y+5*Math.sin(a),3.3)))}r.push(R(6,circ(x,y,3)))});
+  // butterflies
+  [[60,60,9],[150,50,8]].forEach(([x,y,c])=>{r.push(R(c,ell(x-5,y-3,5,4)),R(c,ell(x+5,y-3,5,4)),R(4,rect(x-1.8,y-5,3.6,12)))});
+  add('gnomecottage','Gnome Garden Cottage','hard','fantasy',['#a5d8ff','#ffffff','#69db7c','#2b9348','#e03131','#ffd43b','#8d5524','#f783ac','#9775fa','#ff922b','#ffe8cc','#339af0','#adb5bd','#b2f2bb'],r)})();
+
+ // ===== 2026-12-06  Yellow School Bus (Medium, Vehicles) =====
+ (function(){const r=[];
+  const rr=(x,y,w,h,q)=>`M${x+q},${y}H${x+w-q}A${q},${q} 0 0 1 ${x+w},${y+q}V${y+h-q}A${q},${q} 0 0 1 ${x+w-q},${y+h}H${x+q}A${q},${q} 0 0 1 ${x},${y+h-q}V${y+q}A${q},${q} 0 0 1 ${x+q},${y}Z`;
+  r.push(R(1,rect(0,0,200,200)),R(6,circ(168,30,14)),R(2,ell(40,28,22,8)),R(2,ell(90,20,14,7)));
+  r.push(R(3,'M0,110Q50,92 100,106T200,98V140H0Z'));
+  r.push(R(4,rect(20,84,8,34)),R(5,circ(24,76,15)),R(4,rect(166,76,8,42)),R(5,circ(170,68,16)));
+  r.push(R(7,rect(0,140,200,60)),R(2,rect(10,184,30,5)),R(2,rect(80,184,30,5)),R(2,rect(150,184,30,5)));
+  r.push(R(8,rr(20,86,150,60,10)),R(9,rect(20,118,150,8)));
+  [[30,94],[58,94],[86,94],[114,94]].forEach(([x,y])=>r.push(R(10,rect(x,y,22,18))));
+  r.push(R(10,rect(142,94,22,22)));
+  r.push(R(11,circ(163,132,4.5)),R(11,circ(27,132,4)));
+  r.push(R(9,circ(56,148,17)),R(12,circ(56,148,9)),R(2,circ(56,148,3)));
+  r.push(R(9,circ(138,148,17)),R(12,circ(138,148,9)),R(2,circ(138,148,3)));
+  r.push(R(4,rect(184,114,5,26)),R(11,poly([[179,90],[194,90],[198,102],[194,114],[179,114],[175,102]])),R(2,circ(186.5,102,4.5)));
+  [[10,124],[190,130]].forEach(([x,y])=>{r.push(R(13,circ(x,y-5,3.4)),R(13,circ(x,y+5,3.4)),R(13,circ(x-5,y,3.4)),R(13,circ(x+5,y,3.4)),R(6,circ(x,y,3)))});
+  [[120,50],[60,64],[26,54],[140,86],[100,74]].forEach(([x,y])=>r.push(R(x>100?6:11,star(x,y,8,3.4))));
+  add('schoolbus','Yellow School Bus','medium','vehicles',['#a5d8ff','#ffffff','#69db7c','#8d5524','#2b9348','#ffd43b','#495057','#fab005','#212529','#74c0fc','#e03131','#adb5bd','#f783ac'],r)})();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
