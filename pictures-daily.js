@@ -3199,6 +3199,59 @@
   [[10,124],[190,130]].forEach(([x,y])=>{r.push(R(13,circ(x,y-5,3.4)),R(13,circ(x,y+5,3.4)),R(13,circ(x-5,y,3.4)),R(13,circ(x+5,y,3.4)),R(6,circ(x,y,3)))});
   [[120,50],[60,64],[26,54],[140,86],[100,74]].forEach(([x,y])=>r.push(R(x>100?6:11,star(x,y,8,3.4))));
   add('schoolbus','Yellow School Bus','medium','vehicles',['#a5d8ff','#ffffff','#69db7c','#8d5524','#2b9348','#ffd43b','#495057','#fab005','#212529','#74c0fc','#e03131','#adb5bd','#f783ac'],r)})();
+ // ===== 2026-12-07  Apple Orchard Morning (Medium, Nature) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(6,circ(172,28,14)),R(2,ell(40,30,24,8)),R(2,ell(100,22,16,7)),R(2,ell(150,58,18,7)));
+  r.push(R(3,'M0,110Q50,84 100,102T200,92V150H0Z'),R(4,'M0,132Q60,114 120,130T200,126V200H0Z'));
+  // little far trees
+  [[20,108],[176,100]].forEach(([x,y])=>r.push(R(5,rect(x-2,y,5,14)),R(4,circ(x,y-4,10))));
+  // big tree
+  r.push(R(5,poly([[88,176],[94,106],[110,106],[116,176]])),R(5,poly([[96,124],[74,100],[78,96],[100,114]])));
+  r.push(R(4,circ(100,70,38)),R(4,circ(66,86,24)),R(4,circ(134,86,24)),R(3,circ(100,56,18)));
+  // apples
+  [[84,62],[112,52],[124,78],[72,90],[100,86],[138,92],[92,40],[60,76]].forEach(([x,y])=>r.push(R(7,circ(x,y,5.2))));
+  [[100,70],[80,78]].forEach(([x,y])=>r.push(R(8,circ(x,y,3.6))));
+  // fallen apples and basket
+  [[60,170],[132,178],[148,166]].forEach(([x,y])=>r.push(R(7,circ(x,y,5.5)),R(9,rect(x-1.5,y-9,3.4,5))));
+  r.push(R(10,poly([[20,160],[56,160],[50,186],[26,186]])),R(5,rect(18,156,40,5)),R(7,circ(30,152,6)),R(7,circ(44,151,6)),R(8,circ(37,148,5)));
+  // grass tufts and flowers
+  [[10,192],[76,194],[164,192],[190,176]].forEach(([x,y])=>r.push(R(3,poly([[x-8,y],[x-4,y-9],[x,y],[x+4,y-9],[x+8,y]]))));
+  [[14,142],[160,150],[184,140],[70,150],[176,164]].forEach(([x,y],i)=>{const c=i%2?11:12;r.push(R(c,circ(x,y-4,3.2)),R(c,circ(x,y+4,3.2)),R(c,circ(x-4,y,3.2)),R(c,circ(x+4,y,3.2)),R(6,circ(x,y,2.4)))});
+  // birds as little stars of the sky and butterflies
+  [[150,34],[34,56]].forEach(([x,y])=>r.push(R(11,ell(x-4,y,4.5,3.4)),R(11,ell(x+4,y,4.5,3.4)),R(9,rect(x-1.2,y-4,2.6,8))));
+  add('appletree','Apple Orchard Morning','medium','nature',['#a5d8ff','#ffffff','#69db7c','#2b9348','#8d5524','#ffd43b','#e03131','#94d82d','#495057','#ffc078','#f783ac','#9775fa'],r)})();
+
+ // ===== 2026-12-07  Jungle Parrot Tree (Hard, Animals) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(6,circ(30,28,16)),R(2,ell(110,24,26,8)),R(2,ell(160,46,20,7)));
+  r.push(R(3,'M0,120Q50,96 100,114T200,104V200H0Z'),R(4,'M0,150Q60,132 120,148T200,142V200H0Z'));
+  // far palm-like leaves
+  [[16,110],[184,104]].forEach(([x,y])=>{r.push(R(5,rect(x-2.5,y,5,36)));for(let i=0;i<3;i++)r.push(R(4,poly(rell(x+(i-1)*13,y-2+Math.abs(i-1)*6,12,5,(i-1)*.6,0,6.2832))))});
+  // main trunk and branch
+  r.push(R(5,poly([[88,200],[96,70],[116,70],[126,200]])),R(5,poly([[100,98],[50,84],[52,76],[104,86]])),R(5,poly([[114,110],[160,92],[162,100],[118,122]])));
+  // leafy canopy
+  r.push(R(4,circ(106,58,34)),R(3,circ(70,70,22)),R(3,circ(146,68,24)),R(4,circ(40,76,16)),R(4,circ(170,86,14)));
+  [[84,44],[116,40],[132,60],[96,68],[100,30]].forEach(([x,y])=>r.push(R(7,poly(rell(x,y,9,4,x%2?.5:-.5,0,6.2832)))));
+  // red parrot (left)
+  r.push(R(8,poly([[50,66],[34,100],[44,104],[60,74]])),R(9,poly([[44,98],[28,126],[36,128],[52,104]])));
+  r.push(R(10,poly(rell(54,86,13,18,.25,0,6.2832))),R(11,poly(rell(56,90,7,11,.25,0,6.2832))),R(10,circ(60,64,10)));
+  r.push(R(12,poly([[67,62],[78,68],[67,72]])),R(1,circ(62,61,3.6)),R(2,circ(62.6,61,1.6)),R(9,poly(rell(46,88,5,10,.5,0,6.2832))));
+  // blue parrot (right)
+  r.push(R(13,poly([[150,96],[166,128],[158,130],[142,102]])),R(9,poly([[156,102],[176,124],[170,128],[148,108]])));
+  r.push(R(13,poly(rell(146,92,13,18,-.25,0,6.2832))),R(12,poly(rell(144,96,7,11,-.25,0,6.2832))),R(13,circ(140,70,10)));
+  r.push(R(12,poly([[133,68],[122,74],[133,78]])),R(1,circ(138,67,3.6)),R(2,circ(137.4,67,1.6)),R(8,poly(rell(154,94,5,10,-.5,0,6.2832))));
+  // monkey-free: hanging fruit (bananas and berries)
+  [[78,98],[126,76],[90,84]].forEach(([x,y])=>r.push(R(6,poly(rell(x,y+8,3.6,10,.4,0,6.2832))),R(5,rect(x-1,y-4,2.4,6))));
+  [[110,100],[72,52],[150,50],[24,64],[176,76]].forEach(([x,y],i)=>r.push(R(i%2?8:14,circ(x,y,4.6))));
+  // big jungle flowers on ground
+  [[24,166,8],[170,170,9],[60,184,7],[142,188,7],[100,176,8]].forEach(([x,y,c],i)=>{const col=[8,14,11,12,8][i];for(let k=0;k<5;k++){const a=k*1.2566;r.push(R(col,circ(x+c*.95*Math.cos(a),y+c*.95*Math.sin(a),c*.52)))}r.push(R(6,circ(x,y,c*.42)))});
+  // leaves on ground and mushrooms
+  [[10,190],[190,196],[40,196],[160,194]].forEach(([x,y])=>r.push(R(4,poly(rell(x,y-3,12,5,(x%3)*.4-.4,0,6.2832))),R(3,poly([[x-3,y-2],[x,y-12],[x+3,y-2]]))));
+  [[78,194],[122,196]].forEach(([x,y])=>r.push(R(2,rect(x-4,y-8,8,10)),R(14,`M${x-11},${y-7}a11,10 0 0 1 22,0Z`)));
+  // butterflies and stars in sky
+  [[84,12],[168,22],[10,8]].forEach(([x,y],i)=>r.push(R(i%2?12:14,ell(x-5,y,5.5,4)),R(i%2?12:14,ell(x+5,y,5.5,4)),R(9,rect(x-1.3,y-5,2.8,10))));
+  [[60,20],[140,10],[190,20]].forEach(([x,y])=>r.push(R(6,star(x,y,7,3))));
+  add('jungleparrots','Jungle Parrot Tree','hard','animals',['#a5d8ff','#ffffff','#69db7c','#2b9348','#8d5524','#ffd43b','#94d82d','#e03131','#212529','#ff6b6b','#ffa8a8','#ff922b','#339af0','#f783ac','#9775fa'],r)})();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
