@@ -3252,6 +3252,95 @@
   [[84,12],[168,22],[10,8]].forEach(([x,y],i)=>r.push(R(i%2?12:14,ell(x-5,y,5.5,4)),R(i%2?12:14,ell(x+5,y,5.5,4)),R(9,rect(x-1.3,y-5,2.8,10))));
   [[60,20],[140,10],[190,20]].forEach(([x,y])=>r.push(R(6,star(x,y,7,3))));
   add('jungleparrots','Jungle Parrot Tree','hard','animals',['#a5d8ff','#ffffff','#69db7c','#2b9348','#8d5524','#ffd43b','#94d82d','#e03131','#212529','#ff6b6b','#ffa8a8','#ff922b','#339af0','#f783ac','#9775fa'],r)})();
+  // ===== 2026-12-08  Pegasus in the Clouds (Medium, Fantasy & Castles) =====
+  (function(){const r=[];
+   // palette: 1 sunset sky, 2 white, 3 pink mane, 4 purple, 5 yellow, 6 lavender wing, 7 light blue, 8 coral rainbow, 9 dark grey, 10 orange, 11 peach muzzle, 12 light purple wing shade
+   const arc=(cx,cy,R1,R2)=>`M${cx-R1},${cy}A${R1},${R1} 0 0 1 ${cx+R1},${cy}L${cx+R2},${cy}A${R2},${R2} 0 0 0 ${cx-R2},${cy}Z`;
+   r.push(R(1,rect(0,0,200,200)),R(5,circ(176,26,14)));
+   // rainbow behind everything
+   r.push(R(8,arc(96,150,92,80)),R(10,arc(96,150,80,68)),R(5,arc(96,150,68,56)),R(7,arc(96,150,56,44)));
+   // wings (behind the horse): big feathered wings with scalloped lower edge
+   r.push(R(6,'M88,98Q66,40 30,22Q34,40 22,44Q34,52 24,62Q40,66 34,78Q50,76 48,90Q66,86 66,102Q80,98 88,104Z'));
+   r.push(R(12,'M84,98Q70,64 48,48Q52,62 46,68Q58,72 56,82Q68,82 68,94Q78,92 84,100Z'));
+   r.push(R(6,'M116,94Q140,36 178,20Q174,38 186,42Q174,50 184,60Q168,64 174,76Q158,74 160,88Q142,84 142,100Q128,96 116,102Z'));
+   r.push(R(12,'M120,96Q136,60 158,46Q154,60 160,66Q148,70 150,80Q138,80 138,92Q128,90 120,98Z'));
+   // cloud sea at the bottom (in front of wings' lower tips? no: clouds in front)
+   r.push(R(2,ell(22,156,26,13)),R(2,ell(180,154,24,13)));
+   r.push(R(4,'M0,158Q60,142 120,156T200,150V200H0Z'));
+   // tail streaming behind and up (drawn before the body)
+   r.push(R(3,'M70,104Q44,96 30,80Q26,98 34,110Q42,120 64,118Z'),R(4,'M66,108Q48,104 38,92Q38,104 46,110Q54,114 64,114Z'));
+   // legs tucked under the belly in flight (bent back), hooves at the tips
+   r.push(R(2,poly([[74,122],[62,146],[72,148],[84,126]])),R(2,poly([[86,126],[78,150],[88,151],[96,128]])));
+   r.push(R(2,poly([[112,128],[118,150],[128,149],[122,126]])),R(2,poly([[124,126],[134,146],[143,142],[132,122]])));
+   r.push(R(9,poly([[62,146],[60,154],[71,155],[72,148]])),R(9,poly([[78,150],[77,158],[88,158],[88,151]])));
+   r.push(R(9,poly([[118,150],[119,158],[130,157],[128,149]])),R(9,poly([[134,146],[137,153],[146,149],[143,142]])));
+   // body, neck, head, ear
+   r.push(R(2,ell(100,114,36,19)));
+   r.push(R(2,poly([[116,104],[132,72],[150,78],[140,116]])));
+   r.push(R(2,poly(rell(148,80,18,11,.45,0,6.2832))));
+   r.push(R(11,poly(rell(160,88,8,6,.45,0,6.2832))));
+   r.push(R(2,poly([[136,68],[140,54],[146,66]])));
+   // mane
+   r.push(R(3,'M140,62Q126,62 122,78Q118,94 112,106L120,108Q126,90 134,80Q140,72 144,68Z'),R(4,'M122,78Q108,86 106,104L114,106Q116,92 126,82Z'));
+   // eye, nostril
+   r.push(R(9,circ(150,78,2.6)),R(9,circ(163,86,1.9)));
+   // clouds in front at the bottom corners
+   r.push(R(2,ell(20,186,30,16)),R(2,ell(180,188,32,16)),R(2,ell(100,196,34,12)));
+   // stars
+   [[22,22],[70,16],[120,28],[10,70],[190,82],[194,120]].forEach(([x,y])=>r.push(R(5,star(x,y,9,4.2))));
+   add('pegasus','Pegasus in the Clouds','medium','fantasy',['#ffd6e8','#ffffff','#f783ac','#b197fc','#ffd43b','#d0bfff','#74c0fc','#ff8787','#495057','#ffa94d','#ffe3c2','#e5dbff'],r)})();
+
+  // ===== 2026-12-08  Winter Bird Feeder Lights (Hard, Holidays & Winter) =====
+  (function(){const r=[];
+   // palette: 1 sky, 2 white snow, 3 dark green pine, 4 light green pine, 5 dark wood, 6 yellow, 7 red, 8 blue, 9 black, 10 pink, 11 purple, 12 orange, 13 light wood, 14 pale blue snow shade, 15 light red cardinal belly
+   // sky + sun + clouds
+   r.push(R(1,rect(0,0,200,200)),R(6,circ(178,22,12)),R(2,ell(36,22,20,7)),R(2,ell(112,14,16,6)));
+   // snowy hills
+   r.push(R(14,'M0,112Q50,92 100,108T200,100V150H0Z'),R(2,'M0,136Q60,120 120,134T200,128V200H0Z'));
+   // two garlands of holiday lights in the top corners
+   r.push(R(3,'M0,35Q36,59 72,47L72,51Q36,63 0,39Z'),R(3,'M200,35Q164,59 128,47L128,51Q164,63 200,39Z'));
+   [[14,50],[32,58],[50,60],[68,56]].forEach(([x,y],i)=>r.push(R([7,6,4,10][i%4],poly([[x-4.6,y-5.5],[x+4.6,y-5.5],[x+6,y+5.5],[x-6,y+5.5]]))));
+   [[132,56],[150,60],[168,58],[186,50]].forEach(([x,y],i)=>r.push(R([8,10,6,7][i%4],poly([[x-4.6,y-5.5],[x+4.6,y-5.5],[x+6,y+5.5],[x-6,y+5.5]]))));
+   // pine trees (behind everything in the middle)
+   const pine=(x,top,w,h)=>{r.push(R(5,rect(x-4,top+h-4,8,22)));
+     r.push(R(3,poly([[x,top],[x+w*.55,top+h*.42],[x-w*.55,top+h*.42]])),R(3,poly([[x,top+h*.22],[x+w*.78,top+h*.7],[x-w*.78,top+h*.7]])),R(4,poly([[x,top+h*.45],[x+w,top+h],[x-w,top+h]])));
+     r.push(R(2,poly([[x,top],[x+w*.25,top+h*.2],[x-w*.25,top+h*.2]])));};
+   pine(20,66,19,50); pine(181,68,18,48);
+   // feeder post
+   r.push(R(5,rect(94,104,12,96)));
+   // presents in the snow
+   const gift=(x,y,w,h,c,rb)=>{r.push(R(c,rect(x,y,w,h)),R(rb,rect(x+w/2-4,y,8,h)),R(rb,rect(x,y+h*.36,w,8)),R(rb,ell(x+w/2-6,y-4,6.5,4.6)),R(rb,ell(x+w/2+6,y-4,6.5,4.6)));};
+   gift(8,164,34,32,7,6); gift(158,162,36,34,8,10); gift(56,172,30,26,11,2);
+   // holly bushes
+   r.push(R(3,circ(192,194,10)),R(4,circ(182,190,8)),R(7,circ(188,190,2.6)));
+   r.push(R(3,circ(4,194,10)),R(4,circ(14,190,8)),R(7,circ(8,190,2.6)));
+   // feeder: body, seed window with seeds, tray, roof with snow
+   r.push(R(13,rect(68,76,64,42)));
+   r.push(R(6,rect(80,84,40,26)));
+   [[100,84],[97,106],[103,107]].forEach(([x,y])=>r.push(R(5,circ(x,y,3))));
+   r.push(R(5,rect(56,118,88,9)),R(2,ell(100,118,42,3.2)));
+   r.push(R(5,poly([[56,76],[100,44],[144,76]])),R(2,poly([[100,44],[120,58.5],[111,56],[100,52],[89,56],[80,58.5]])));
+   // cardinal on the left tray (facing right): tail, wing, body, belly, head, crest, beak, eye, legs
+   r.push(R(7,poly([[70,96],[44,86],[48,96],[70,106]])));
+   r.push(R(7,poly(rell(78,104,16,13,.3,0,6.2832))));
+   r.push(R(15,poly(rell(82,108,8,6,.3,0,6.2832))));
+   r.push(R(9,poly(rell(70,102,8,4.2,.5,0,6.2832))));
+   r.push(R(7,circ(89,90,10.5)));
+   r.push(R(7,poly([[84,82],[88,68],[94,82]])));
+   r.push(R(12,poly([[98,88],[108,91],[98,95]])));
+   r.push(R(9,circ(91,88,2.4)));
+   // bluebird on the right tray (facing left): tail, body, belly, wing, head, beak, eye, legs
+   r.push(R(8,poly([[130,96],[156,86],[152,96],[130,106]])));
+   r.push(R(8,poly(rell(122,104,16,13,-.3,0,6.2832))));
+   r.push(R(10,poly(rell(118,108,8,6,-.3,0,6.2832))));
+   r.push(R(1,poly(rell(130,102,8,4.2,-.5,0,6.2832))));
+   r.push(R(8,circ(111,90,10.5)));
+   r.push(R(6,poly([[102,88],[92,91],[102,95]])));
+   r.push(R(9,circ(109,88,2.4)));
+   // snowflakes
+   [[20,30],[70,24],[150,22],[100,30],[8,128],[192,124],[160,136],[46,128],[124,140],[140,150]].forEach(([x,y])=>r.push(R(2,star(x,y,8,4))));
+   add('birdfeeder','Winter Bird Feeder Lights','hard','holidays',['#bde0fe','#ffffff','#2b9348','#69db7c','#8d5524','#ffd43b','#e03131','#339af0','#212529','#f783ac','#9775fa','#ff922b','#e0b07a','#dbeafe','#ff8787'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
