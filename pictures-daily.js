@@ -3341,6 +3341,75 @@
    [[20,30],[70,24],[150,22],[100,30],[8,128],[192,124],[160,136],[46,128],[124,140],[140,150]].forEach(([x,y])=>r.push(R(2,star(x,y,8,4))));
    add('birdfeeder','Winter Bird Feeder Lights','hard','holidays',['#bde0fe','#ffffff','#2b9348','#69db7c','#8d5524','#ffd43b','#e03131','#339af0','#212529','#f783ac','#9775fa','#ff922b','#e0b07a','#dbeafe','#ff8787'],r)})();
 
+  // ===== 2026-12-09  Sailboat Bay (Medium, Vehicles) =====
+  (function(){const r=[];
+   const thickbar=(x1,y1,x2,y2,w)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;return poly([[x1+nx,y1+ny],[x2+nx,y2+ny],[x2-nx,y2-ny],[x1-nx,y1-ny]])};
+   // palette: 1 sky, 2 white, 3 sun yellow, 4 light sea, 5 deep sea, 6 red, 7 wood brown, 8 orange, 9 green hills, 10 sand, 11 pink, 12 purple
+   r.push(R(1,rect(0,0,200,200)),R(3,circ(30,30,15)),R(2,ell(92,22,20,7)),R(2,ell(160,30,18,7)));
+   // far green hills across the bay
+   r.push(R(9,'M0,84Q30,62 62,80Q90,66 120,82Q150,64 200,80V100H0Z'));
+   // sea
+   r.push(R(4,rect(0,92,200,108)));
+   // sandy beach curving in from the bottom right + left rocky point? (beach later? draw beach before boats? boats are on water, beach is foreground right)
+   // ---- sailboat 1 (left, medium) ----
+   r.push(R(7,rect(43,48,6,66)));
+   r.push(R(6,poly([[49,44],[66,49],[49,54]])));
+   r.push(R(2,poly([[49,58],[49,110],[76,110]])));
+   r.push(R(8,poly([[42.5,62],[42.5,110],[20,110]])));
+   r.push(R(6,'M18,114H80L72,128H26Z'));
+   // ---- sailboat 2 (right, big) ----
+   r.push(R(7,rect(131,30,6.5,92)));
+   r.push(R(12,poly([[137.5,24],[158,30],[137.5,36]])));
+   // main sail striped (3 bands)
+   const sx=y=>138+(y-42)/76*44;
+   r.push(R(6,poly([[138,42],[138,68],[sx(68),68]])),R(2,poly([[138,68],[138,94],[sx(94),94],[sx(68),68]])),R(3,poly([[138,94],[138,118],[sx(118),118],[sx(94),94]])));
+   r.push(R(11,poly([[130,48],[130,118],[100,118]])));
+   r.push(R(12,'M94,122H190L180,140H104Z'));
+   r.push(R(2,poly([[96.5,125],[187.5,125],[186,130],[98,130]])));
+   // waves on the sea
+   r.push(R(5,'M0,150Q25,144 50,150T100,150T150,150T200,150V200H0Z'));
+   // sandy beach bottom-left foreground? -> right corner beach with palm
+   r.push(R(10,'M120,200Q130,176 160,170Q180,166 200,158V200Z'));
+   // beach umbrella on the sand: pole + canopy of 4 alternating panels + top knob
+   r.push(R(7,thickbar(188,198,185,160,4.5)));
+   const ux=185,uy=158;
+   const panel=(a0,a1,c)=>{const o=[[ux,uy]];for(let i=0;i<=8;i++){const a=(a0+(a1-a0)*i/8)*Math.PI/180;o.push([ux+26*Math.cos(a),uy+19*Math.sin(a)])}r.push(R(c,poly(o)))};
+   panel(180,225,6);panel(225,270,2);panel(270,315,6);panel(315,360,2);
+   r.push(R(6,circ(ux,uy-19,3.2)));
+   // sparkle stars in the sky
+   [[72,40],[104,56],[126,34]].forEach(([x,y])=>r.push(R(3,star(x,y,7,3))));
+   // buoy
+   r.push(R(6,circ(30,168,10)),R(2,band(30,168,10,165,171)),R(3,poly([[27,158],[30,150],[33,158]])));
+   // starfish and shells on the sand
+   r.push(R(8,star(150,186,9,4)),R(11,ell(160,190,7,5)),R(2,ell(140,192,6,4.5)));
+   add('sailboatbay','Sailboat Bay','medium','vehicles',['#a5d8ff', '#ffffff', '#ffd43b', '#4dabf7', '#1c7ed6', '#e03131', '#8d5524', '#ff922b', '#69db7c', '#ffe8a3', '#f783ac', '#9775fa'],r)})();
+
+  // ===== 2026-12-09  Valentine Heart Balloons (Easy, Holidays & Winter) =====
+  (function(){const r=[];
+   // heart centered at (cx,cy), size s (half width ~ s)
+   const heart=(cx,cy,s)=>`M${cx},${cy+0.95*s}C${cx-0.1*s},${cy+0.8*s} ${cx-s},${cy+0.25*s} ${cx-s},${cy-0.3*s}C${cx-s},${cy-0.85*s} ${cx-0.35*s},${cy-1.05*s} ${cx},${cy-0.5*s}C${cx+0.35*s},${cy-1.05*s} ${cx+s},${cy-0.85*s} ${cx+s},${cy-0.3*s}C${cx+s},${cy+0.25*s} ${cx+0.1*s},${cy+0.8*s} ${cx},${cy+0.95*s}Z`;
+   // palette: 1 pink sky, 2 white cloud, 3 red, 4 hot pink, 5 purple, 6 yellow, 7 light pink, 8 orange, 9 lavender hill
+   r.push(R(1,rect(0,0,200,200)),R(2,ell(30,30,20,8)),R(2,ell(170,40,18,7)));
+   r.push(R(9,'M0,160Q50,140 100,156T200,150V200H0Z'));
+   // strings (behind balloons): thin curved ribbons from each balloon tip to the knot, then down to the gift
+   const rib=(pts,w)=>{const L=[],Rr=[];for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;L.push([x1+nx,y1+ny]);Rr.push([x1-nx,y1-ny])}const [xe,ye]=pts[pts.length-1];L.push([xe,ye]);Rr.push([xe,ye]);return poly(L.concat(Rr.reverse()))};
+   const curve=(x0,y0,cx,cy,x1,y1,N=10)=>{const o=[];for(let i=0;i<=N;i++){const t=i/N;o.push([(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1])}return o};
+   r.push(R(8,rib(curve(92,108,80,136,100,163),5)),R(8,rib(curve(150,123,140,148,100,163),5)));
+   r.push(R(8,circ(100,164,5)));
+   // big red heart balloon with small shine
+   r.push(R(3,heart(92,70,40)));
+   r.push(R(7,poly(rell(72,56,6,3.5,-.7,0,6.2832))));
+   // smaller pink heart balloon on the right
+   r.push(R(4,heart(150,100,24)));
+   // gift box with ribbon and bow
+   r.push(R(5,rect(72,174,56,26)),R(6,rect(94,174,12,26)),R(6,rect(72,182,56,8)));
+   r.push(R(6,ell(90,170,10,6)),R(6,ell(110,170,10,6)));
+   // small floating hearts
+   [[24,84,4],[38,124,5],[184,84,4],[184,146,5],[18,150,6]].forEach(([x,y,c])=>r.push(R(c,heart(x,y,10))));
+   [[60,20],[130,16],[110,44]].forEach(([x,y])=>r.push(R(6,star(x,y,7,3))));
+   add('valentine','Valentine Heart Balloons','easy','holidays',['#ffdeeb','#ffffff','#e03131','#f06595','#9775fa','#ffd43b','#ffc9d6','#ff922b','#e5dbff'],r)})();
+
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
