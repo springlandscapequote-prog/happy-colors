@@ -3410,6 +3410,55 @@
    add('valentine','Valentine Heart Balloons','easy','holidays',['#ffdeeb','#ffffff','#e03131','#f06595','#9775fa','#ffd43b','#ffc9d6','#ff922b','#e5dbff'],r)})();
 
 
+  // ===== 2026-12-10  Tulip Garden (Easy, Nature) =====
+  (function(){const r=[];
+   // palette: 1 sky, 2 white, 3 light green, 4 dark green, 5 red, 6 pink, 7 yellow, 8 purple, 9 orange, 10 brown
+   r.push(R(1,rect(0,0,200,200)),R(7,circ(166,32,16)),R(2,ell(40,34,22,8)),R(2,ell(110,22,18,7)));
+   r.push(R(3,'M0,150Q50,128 100,144T200,136V200H0Z'));
+   const tulip=(x,y,c,c2)=>{r.push(R(4,rect(x-1.8,y+6,3.6,200-(y+6))),R(4,poly([[x+1.8,y+50],[x+16,y+34],[x+13,y+52]])));
+    r.push(R(c,`M${x-10},${y-16}Q${x-10},${y+6} ${x},${y+8}Q${x+10},${y+6} ${x+10},${y-16}L${x+5},${y-8}L${x},${y-18}L${x-5},${y-8}Z`),R(c2,poly([[x-5,y-8],[x,y-18],[x+5,y-8],[x+3,y+4],[x-3,y+4]])))};
+   tulip(30,96,5,6);tulip(66,84,9,7);tulip(102,100,8,6);tulip(138,86,6,2);tulip(174,98,7,9);
+   // butterfly (two wings + body) and bee-free sky
+   r.push(R(8,ell(78,54,8,5.5)),R(9,ell(94,54,8,5.5)),R(10,rect(84.5,48,3,12)));
+   // little flowers in the grass
+   [[16,172,7],[88,176,2],[160,174,6]].forEach(([x,y,c])=>r.push(R(c,circ(x,y,5)),R(c==2?7:9,circ(x,y,2))));
+   add('tulipgarden','Tulip Garden','easy','nature',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#f783ac','#ffd43b','#9775fa','#ff922b','#8d5524'],r)})();
+
+  // ===== 2026-12-10  Ladybug Leaf Garden (Medium, Animals) =====
+  (function(){const r=[];
+   // palette: 1 sky, 2 white, 3 light green, 4 dark green, 5 red, 6 black, 7 yellow, 8 pink, 9 purple, 10 orange, 11 blue
+   r.push(R(1,rect(0,0,200,200)),R(7,circ(30,30,14)),R(2,ell(110,26,24,9)),R(2,ell(160,48,20,8)));
+   r.push(R(3,'M0,128Q50,108 100,124T200,114V200H0Z'),R(4,'M0,168Q60,152 110,166T200,160V200H0Z'));
+   // big leaf with vein halves
+   const lf=rell(100,112,78,36,-.18,0,6.2832);
+   r.push(R(4,poly(lf)));
+   r.push(R(3,poly(rell(100,112,70,28,-.18,0,6.2832))));
+   r.push(R(4,poly([[40,126],[100,106],[160,86],[160,89],[100,110],[40,129]])));
+   // ladybug legs first
+   [[-28,-6],[-33,8],[-28,24],[28,-6],[33,8],[28,24]].forEach(([dx,dy])=>r.push(R(6,ell(100+dx,102+dy,8,3.2))));
+   // body: two red wings, black head
+   r.push(R(6,circ(100,70,13)));
+   r.push(R(5,'M100,80C70,80 62,112 78,126C90,136 100,134 100,134Z'),R(5,'M100,80C130,80 138,112 122,126C110,136 100,134 100,134Z'));
+   [[84,100,4.5],[116,100,4.5],[78,118,4],[122,118,4],[92,124,3.2],[108,124,3.2]].forEach(([x,y,rr])=>r.push(R(6,circ(x,y,rr))));
+   r.push(R(2,circ(94,68,4.2)),R(2,circ(106,68,4.2)),R(6,circ(94,69,2)),R(6,circ(106,69,2)));
+   r.push(R(8,circ(100,76,2.6)));
+   // antennae tips
+   r.push(R(6,circ(88,52,3)),R(6,circ(112,52,3)));
+   // dew drops on leaf
+   [[56,118],[144,100]].forEach(([x,y])=>r.push(R(11,circ(x,y,4))));
+   // daisies
+   const daisy=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*1.2566-1.57;r.push(R(c,circ(x+7*Math.cos(a),y+7*Math.sin(a),4.2)))}r.push(R(7,circ(x,y,3.6)))};
+   daisy(26,170,2);daisy(138,184,9);daisy(176,172,2);
+   // butterflies
+   r.push(R(9,ell(150,44,7,5)),R(10,ell(163,44,7,5)),R(6,rect(155,38,3,12)));
+   r.push(R(8,ell(44,70,6,4.4)),R(11,ell(55,70,6,4.4)),R(6,rect(48.5,65,2.6,10)));
+   // stars? small hearts replaced by sparkle stars in sky
+   [[70,16],[184,18],[14,70]].forEach(([x,y])=>r.push(R(7,star(x,y,6,2.6))));
+   // mini ladybugs on the grass
+   [[100,184],[120,150]].forEach(([x,y])=>r.push(R(5,circ(x,y,5.5)),R(6,circ(x,y-5,2.6))));
+   add('ladybugleaf','Ladybug Leaf Garden','medium','animals',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#212529','#ffd43b','#f783ac','#9775fa','#ff922b','#4dabf7'],r)})();
+
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
