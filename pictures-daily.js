@@ -3459,6 +3459,42 @@
    add('ladybugleaf','Ladybug Leaf Garden','medium','animals',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#212529','#ffd43b','#f783ac','#9775fa','#ff922b','#4dabf7'],r)})();
 
 
+  // ===== 2026-12-11  Happy Pond Frog (Easy, Animals) =====
+  (function(){const r=[];
+   // palette: 1 sky, 2 white, 3 water blue, 4 dark green, 5 light green, 6 yellow, 7 pink, 8 black, 9 orange
+   r.push(R(1,rect(0,0,200,200)),R(6,circ(32,30,15)),R(2,ell(120,28,26,9)),R(2,ell(164,52,20,8)));
+   r.push(R(3,'M0,112Q50,104 100,112T200,108V200H0Z'));
+   r.push(R(4,rect(14,66,5,50)),R(4,rect(176,76,5,40)),R(5,ell(16,64,5,10)),R(5,ell(178,74,5,9)));
+   r.push(R(4,ell(100,168,70,22)));
+   // frog legs behind body
+   r.push(R(5,ell(62,150,16,9)),R(5,ell(138,150,16,9)));
+   r.push(R(5,circ(100,122,36)));
+   r.push(R(2,ell(100,134,22,18)));
+   r.push(R(5,circ(80,92,11)),R(5,circ(120,92,11)));
+   r.push(R(2,circ(80,92,7)),R(2,circ(120,92,7)),R(8,circ(81,93,3.4)),R(8,circ(119,93,3.4)));
+   r.push(R(7,circ(68,118,5)),R(7,circ(132,118,5)));
+   // pink flower on the pad
+   [0,1,2,3,4].forEach(i=>{const a=i*1.2566-1.57;r.push(R(7,circ(160+7*Math.cos(a)*0+ (160-160) + 7*Math.cos(a)+0,160+7*Math.sin(a),4.2)))});
+   r.push(R(6,circ(160,160,3.4)));
+   // dragonfly in the sky
+   r.push(R(9,ell(60,62,12,3.2)),R(7,ell(54,56,7,3.6)),R(7,ell(66,56,7,3.6)));
+   add('pondfrog','Happy Pond Frog','easy','animals',['#a5d8ff','#ffffff','#74c0fc','#2b9348','#8ce99a','#ffd43b','#f783ac','#212529','#ff922b'],r)})();
+
+  // ===== 2026-12-11  Butterfly Meadow (Hard, Nature) =====
+  (function(){const r=[];
+   // palette: 1 sky, 2 white, 3 light green, 4 dark green, 5 red, 6 pink, 7 yellow, 8 purple, 9 orange, 10 blue, 11 brown, 12 lilac
+   r.push(R(1,rect(0,0,200,200)),R(7,circ(30,28,15)),R(2,ell(110,24,26,9)),R(2,ell(160,44,22,8)),R(2,ell(60,60,18,7)));
+   r.push(R(3,'M0,96Q50,72 100,92T200,84V200H0Z'),R(4,'M0,176Q60,162 110,174T200,168V200H0Z'));
+   const fl=(x,y,c,cc,stem)=>{if(stem)r.push(R(4,rect(x-3,y+6,6,stem)));
+    for(let i=0;i<5;i++){const a=i*1.2566-1.57;r.push(R(c,circ(x+7.5*Math.cos(a),y+7.5*Math.sin(a),5.2)))}r.push(R(cc,circ(x,y,4)))};
+   [[20,112,5,7],[60,116,6,7],[100,110,8,7],[140,116,9,2],[180,112,10,7]].forEach(([x,y,c,cc])=>fl(x,y,c,cc,52));
+   [[40,146,10,7],[80,150,5,7],[120,146,12,7],[160,150,6,2]].forEach(([x,y,c,cc])=>fl(x,y,c,cc,22));
+   [[22,184,9,2],[100,186,8,7],[178,184,5,7]].forEach(([x,y,c,cc])=>fl(x,y,c,cc,0));
+   const bf=(x,y,c1,c2)=>{r.push(R(c1,ell(x-9,y-5,8,6)),R(c1,ell(x+9,y-5,8,6)),R(c2,ell(x-7,y+6,6,4.4)),R(c2,ell(x+7,y+6,6,4.4)),R(11,rect(x-1.6,y-9,3.2,20)))};
+   bf(60,84,8,9);bf(150,70,5,7);bf(100,52,10,6);
+   add('butterflymeadow','Butterfly Meadow','hard','nature',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#f783ac','#ffd43b','#9775fa','#ff922b','#4dabf7','#8d5524','#d0bfff'],r)})();
+
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
