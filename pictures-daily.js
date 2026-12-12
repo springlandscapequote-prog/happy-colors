@@ -3495,6 +3495,55 @@
    add('butterflymeadow','Butterfly Meadow','hard','nature',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#f783ac','#ffd43b','#9775fa','#ff922b','#4dabf7','#8d5524','#d0bfff'],r)})();
 
 
+
+ // ===== 2026-12-12  Fairy Garden Village (Hard, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 white, 3 light green, 4 dark green, 5 red, 6 pink, 7 yellow, 8 purple, 9 orange, 10 blue, 11 brown, 12 cream, 13 lilac, 14 teal
+  r.push(R(1,rect(0,0,200,200)),R(7,circ(170,28,15)),R(2,ell(40,26,24,9)),R(2,ell(76,40,16,7)),R(2,ell(124,22,20,8)));
+  r.push(R(3,'M0,104Q50,78 100,98T200,88V200H0Z'),R(4,'M0,170Q60,156 120,168T200,160V200H0Z'));
+  // far hill trees
+  [[14,96],[188,92]].forEach(([x,y])=>r.push(R(11,rect(x-3,y,6,18)),R(4,circ(x,y-6,11))));
+  // mushroom houses: cap, stem, door, window, spots
+  const house=(x,y,s,capc,doorc)=>{
+   r.push(R(12,rect(x-10*s,y,20*s,28*s)),R(capc,`M${x-26*s},${y+2*s}a${26*s},${24*s} 0 0 1 ${52*s},0Z`));
+   r.push(R(2,circ(x-12*s,y-8*s,3.6*s)),R(2,circ(x+6*s,y-14*s,3.6*s)),R(2,circ(x+15*s,y-3*s,3.2*s)));
+   r.push(R(doorc,`M${x-5*s},${y+28*s}V${y+18*s}a${5*s},${5*s} 0 0 1 ${10*s},0V${y+28*s}Z`));
+   r.push(R(7,rect(x+4*s,y+7*s,7*s,7*s)))};
+  house(50,92,1.1,5,11);house(142,86,1,8,11);house(100,112,.8,9,8);
+  // flowers
+  const fl=(x,y,c,cc,stem)=>{if(stem)r.push(R(4,rect(x-3,y+6,6,stem)));
+   for(let i=0;i<5;i++){const a=i*1.2566-1.57;r.push(R(c,circ(x+6.5*Math.cos(a),y+6.5*Math.sin(a),4.2)))}r.push(R(cc,circ(x,y,3.4)))};
+  [[14,142,6,7,20],[54,146,13,7,18],[118,144,5,7,20],[186,140,6,7,22]].forEach(([x,y,c,cc,s])=>fl(x,y,c,cc,s));
+  [[30,180,6,7,0],[62,184,13,7,0],[100,184,5,7,0],[136,180,8,7,0],[174,182,6,7,0]].forEach(([x,y,c,cc,s])=>fl(x,y,c,cc,s));
+  // stepping stones path
+  [[76,126],[86,138],[70,152],[82,164],[96,150],[104,134]].forEach(([x,y])=>r.push(R(13,ell(x,y,7,4.2))));
+  // small toadstools
+  [[158,128,7],[20,122,6],[38,164,6],[150,168,7]].forEach(([x,y,c])=>r.push(R(2,rect(x-3,y,6,10)),R(5,`M${x-c},${y}a${c},${c*.8} 0 0 1 ${2*c},0Z`),R(2,circ(x-c*.4,y-c*.35,1.9))));
+  // butterflies + stars + fireflies
+  [[30,62,6],[162,58,9]].forEach(([x,y,c])=>r.push(R(c,ell(x-5,y-3,5,4)),R(c,ell(x+5,y-3,5,4)),R(11,rect(x-1.8,y-5,3.6,12))));
+  [[112,62],[18,40],[190,60],[140,40]].forEach(([x,y])=>r.push(R(7,star(x,y,5,2.2))));
+  // lantern string
+  [[58,60],[76,56],[94,60]].forEach(([x,y],i)=>r.push(R(i%2?9:6,circ(x,y,4.6))));
+  add('fairygarden','Fairy Garden Village','hard','fantasy',['#a5d8ff','#ffffff','#8ce99a','#2b9348','#e03131','#f783ac','#ffd43b','#9775fa','#ff922b','#4dabf7','#8d5524','#ffe8cc','#d0bfff'],r)})();
+
+ // ===== 2026-12-12  Astro Dog Helmet (Easy, Space) =====
+ (function(){const r=[];
+  // palette: 1 night, 2 moon gray, 3 white, 4 light blue, 5 tan, 6 brown, 7 black, 8 pink, 9 yellow, 10 red, 11 blue
+  r.push(R(1,rect(0,0,200,200)),R(2,'M0,170Q60,150 110,164T200,156V200H0Z'));
+  [[20,20],[170,24],[44,74],[160,86],[100,12],[184,132]].forEach(([x,y])=>r.push(R(9,star(x,y,7,3))));
+  r.push(R(10,circ(26,118,14)),R(8,circ(26,118,6)));
+  // flag
+  r.push(R(3,rect(170,100,5,58)),R(10,poly([[175,102],[196,110],[175,120]])));
+  // suit body
+  r.push(R(3,rect(70,140,60,34)),R(4,rect(84,150,32,10)),R(10,circ(100,166,4)));
+  // helmet
+  r.push(R(3,circ(100,84,54)),R(4,circ(100,84,42)));
+  // ears behind head, head on top
+  r.push(R(6,ell(66,70,10,20)),R(6,ell(134,70,10,20)),R(5,ell(100,86,30,32)));
+  r.push(R(7,circ(88,78,4)),R(7,circ(112,78,4)),R(3,circ(100,92,12)),R(7,ell(100,88,6,4.4)),R(8,ell(100,102,6,7)));
+  r.push(R(9,rect(80,132,40,8)));
+  add('astrodog','Astro Dog Helmet','easy','space',['#1c2b5a','#adb5bd','#ffffff','#a5d8ff','#e8b87a','#8d5524','#212529','#f783ac','#ffd43b','#e03131'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
