@@ -3544,6 +3544,58 @@
   r.push(R(9,rect(80,132,40,8)));
   add('astrodog','Astro Dog Helmet','easy','space',['#1c2b5a','#adb5bd','#ffffff','#a5d8ff','#e8b87a','#8d5524','#212529','#f783ac','#ffd43b','#e03131'],r)})();
 
+ // ===== 2026-12-13  Christmas Lights Street (Hard, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 night blue, 2 white, 3 yellow, 4 red, 5 green, 6 dark green, 7 brown, 8 orange, 9 blue, 10 pink, 11 purple, 12 gray, 13 cream
+  r.push(R(1,rect(0,0,200,200)),R(3,circ(168,26,14)),R(1,circ(174,22,12)));
+  [[16,18],[46,40],[84,14],[118,32],[140,12],[190,60],[10,66],[62,70]].forEach(([x,y],i)=>r.push(R(i%2?3:2,star(x,y,6,2.6))));
+  // snowy hills + ground
+  r.push(R(12,'M0,96Q40,80 80,94T160,88T200,96V200H0Z'),R(2,'M0,110Q50,98 100,108T200,104V200H0Z'),R(13,'M0,168Q60,158 120,166T200,162V200H0Z'));
+  // road
+  r.push(R(12,'M0,176Q60,168 120,174T200,170V190H0Z'));
+  [[14,181],[64,179],[114,181],[164,178]].forEach(([x,y])=>r.push(R(3,rect(x,y,22,4))));
+  // houses
+  const house=(x,y,w,h,wall,roof,door)=>{
+   r.push(R(wall,rect(x,y,w,h)));
+   r.push(R(roof,poly([[x-6,y+2],[x+w/2,y-22],[x+w+6,y+2]])));
+   r.push(R(2,poly([[x-6,y+2],[x+w/2,y-22],[x+w/2+6,y-14],[x+w/2-6,y-14],[x+4,y+2]]).replace(/^/,'')));
+   r.push(R(3,rect(x+w/2-6,y+6,12,10)));
+   r.push(R(door,rect(x+w/2-5,y+h-20,10,20)));
+   r.push(R(3,rect(x+5,y+8,9,9)),R(3,rect(x+w-14,y+8,9,9)));
+   r.push(R(8,circ(x+w/2,y-8,3.2)),R(4,circ(x+w/2-10,y-2,3)),R(9,circ(x+w/2+10,y-2,3)))};
+  house(10,120,44,40,13,4,7);house(66,114,48,46,10,5,4);house(128,122,40,38,9,11,7);
+  // fourth small house at right edge
+  r.push(R(8,rect(172,128,24,32)),R(7,poly([[168,130],[184,112],[200,130]])),R(3,rect(178,136,8,8)),R(4,rect(182,146,8,14)));
+  // light strings along ground
+  [[10,164],[28,166],[46,164],[64,166],[82,164],[100,166],[118,164],[136,166],[154,164],[172,166],[190,164]].forEach(([x,y],i)=>r.push(R([4,3,9,5,10][i%5],circ(x,y,3.6))));
+  // pine trees with ornaments
+  const tree=(x,y,s)=>{r.push(R(7,rect(x-3*s,y+30*s,6*s,10*s)),R(6,poly([[x,y],[x+16*s,y+18*s],[x-16*s,y+18*s]])),R(5,poly([[x,y+10*s],[x+20*s,y+32*s],[x-20*s,y+32*s]])),R(3,star(x,y-3*s,6*s,2.6*s)));
+   [[0,18],[-8,28],[9,27]].forEach(([dx,dy],i)=>r.push(R([4,9,8][i],circ(x+dx*s,y+dy*s,2.6*s))))};
+  tree(60,98,.55);tree(178,86,.5);
+  // snowman
+  r.push(R(2,circ(121,152,9)),R(2,circ(121,140,7)),R(4,rect(115,130,12,4)),R(8,poly([[121,140],[129,142],[121,144]])));
+  // sleigh-bell wreath on sky: gift boxes in front
+  [[78,168,4,10],[92,170,9,4],[148,168,10,11]].forEach(([x,y,c,rb])=>r.push(R(c,rect(x,y,10,8)),R(2,rect(x+4,y,2,8))));
+  add('xmasstreet','Christmas Lights Street','hard','holidays',['#1c2b5a','#ffffff','#ffd43b','#e03131','#2b9348','#1b6b34','#8d5524','#ff922b','#4dabf7','#f783ac','#9775fa','#ced4da','#ffe8cc'],r)})();
+
+ // ===== 2026-12-13  Little Pickup Truck (Easy, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 white, 3 green, 4 red, 5 dark gray, 6 light gray, 7 yellow, 8 brown, 9 pink, 10 light blue
+  r.push(R(1,rect(0,0,200,200)),R(7,circ(30,34,16)),R(2,ell(110,34,26,9)),R(2,ell(150,52,20,8)));
+  r.push(R(3,'M0,150Q60,134 120,148T200,140V200H0Z'),R(8,rect(0,168,200,20)));
+  // truck bed + body + cab
+  r.push(R(4,rect(26,96,76,46)),R(4,'M100,96h30l22,24h16v22H100Z'));
+  r.push(R(10,'M108,102h18l14,18h-32Z'),R(6,rect(150,132,12,6)),R(7,circ(166,128,4)));
+  // load: flowers and box
+  r.push(R(8,rect(34,78,30,18)),R(9,circ(78,90,8)),R(7,circ(92,90,7)),R(2,circ(70,78,6)));
+  // wheels
+  r.push(R(5,circ(56,148,17)),R(6,circ(56,148,9)),R(5,circ(138,148,17)),R(6,circ(138,148,9)),R(2,circ(56,148,3.4)),R(2,circ(138,148,3.4)));
+  // stripe and bumper
+  r.push(R(2,rect(30,112,68,6)),R(6,rect(160,140,18,6)));
+  [[20,70],[172,86],[184,20]].forEach(([x,y])=>r.push(R(2,star(x,y,6,2.6))));
+  [[14,158],[188,158]].forEach(([x,y])=>r.push(R(9,circ(x,y,5)),R(7,circ(x,y,2))));
+  add('pickup','Little Pickup Truck','easy','vehicles',['#74c0fc','#ffffff','#2b9348','#e03131','#495057','#ced4da','#ffd43b','#8d5524','#f783ac','#a5d8ff'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
