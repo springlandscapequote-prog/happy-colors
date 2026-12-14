@@ -3596,6 +3596,46 @@
   [[14,158],[188,158]].forEach(([x,y])=>r.push(R(9,circ(x,y,5)),R(7,circ(x,y,2))));
   add('pickup','Little Pickup Truck','easy','vehicles',['#74c0fc','#ffffff','#2b9348','#e03131','#495057','#ced4da','#ffd43b','#8d5524','#f783ac','#a5d8ff'],r)})();
 
+ // ===== 2026-12-14  Rocket Launch Day (Medium, Space) =====
+ (function(){const r=[];
+  // palette: 1 night, 2 white, 3 red, 4 light gray, 5 dark gray, 6 orange, 7 yellow, 8 green, 9 blue, 10 purple, 11 dark green
+  r.push(R(1,rect(0,0,200,200)));
+  [[20,20],[60,24],[100,12],[130,38],[186,72],[76,66],[20,92],[128,64]].forEach(([x,y])=>r.push(R(7,star(x,y,5.5,2.4))));
+  r.push(R(2,circ(165,35,14)),R(4,circ(160,31,3.2)),R(4,circ(170,40,2.4)));
+  r.push(R(10,circ(36,52,14)),R(6,circ(52,96,7)));
+  r.push(R(8,'M0,160Q100,140 200,160V200H0Z'));
+  r.push(R(11,circ(20,160,10)),R(11,circ(35,162,7)),R(11,circ(184,162,9)));
+  // control building
+  r.push(R(4,rect(10,134,36,30)),R(3,'M6,134L28,118L50,134Z'),R(9,rect(23,148,10,16)),R(7,rect(14,139,8,8)),R(7,rect(34,139,8,8)));
+  // pad
+  r.push(R(4,rect(54,166,96,14)),R(5,rect(54,176,96,6)));
+  // tower
+  r.push(R(3,rect(150,72,12,96)),R(4,rect(122,84,30,6)),R(4,rect(122,120,30,6)),R(7,circ(156,66,5)));
+  // rocket
+  r.push(R(3,'M82,122L64,152L82,148Z'),R(3,'M118,122L136,152L118,148Z'));
+  r.push(R(2,'M100,50Q120,76 118,144H82Q80,76 100,50Z'),R(3,'M100,50Q109,62 112,74H88Q91,62 100,50Z'));
+  r.push(R(5,circ(100,96,9.5)),R(9,circ(100,96,6.5)),R(2,circ(97.5,93.5,2)));
+  r.push(R(3,rect(83,118,34,8)),R(5,rect(92,144,16,8)));
+  // smoke + flame
+  r.push(R(2,ell(68,170,15,8)),R(2,ell(132,172,15,8)));
+  r.push(R(6,'M91,152Q100,186 109,152Z'),R(7,'M96,152Q100,172 104,152Z'));
+  add('launchday','Rocket Launch Day','medium','space',['#1c2b5a','#ffffff','#e03131','#ced4da','#495057','#ff922b','#ffd43b','#40c057','#4dabf7','#9775fa','#1b6b34'],r)})();
+
+ // ===== 2026-12-14  Magic Treasure Chest (Easy, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 lavender, 2 white, 3 brown, 4 gold, 5 red, 6 blue, 7 green, 8 pink, 9 dark gray, 10 purple
+  const gem=(x,y,c,s)=>r.push(R(c,poly([[x,y-s],[x+s*.85,y],[x,y+s],[x-s*.85,y]])));
+  r.push(R(1,rect(0,0,200,200)),R(10,ell(100,178,92,24)));
+  r.push(R(3,rect(46,100,108,58)),R(5,'M46,100Q46,60 100,60Q154,60 154,100Z'));
+  r.push(R(4,rect(46,96,108,8)),R(4,rect(60,66,10,90)),R(4,rect(130,66,10,90)));
+  r.push(R(2,rect(88,90,24,24)),R(9,circ(100,99,4.2)),R(9,rect(98,100,4,9)));
+  r.push(R(6,circ(82,80,6)),R(7,circ(118,80,6)),R(8,circ(100,72,5.5)));
+  [[30,40,9,2],[172,36,8,2],[100,26,7,4],[40,120,6,2],[164,126,6,2]].forEach(([x,y,s,c])=>r.push(R(c,star(x,y,s,s*.42))));
+  gem(28,168,6,8);gem(172,170,8,9);gem(146,178,7,7);
+  r.push(R(4,circ(62,176,7)),R(4,circ(76,182,6)),R(4,circ(124,181,6)));
+  r.push(R(6,circ(18,100,8)),R(8,circ(184,96,8)));
+  add('treasurechest','Magic Treasure Chest','easy','fantasy',['#b197fc','#ffffff','#8d5524','#ffd43b','#e03131','#4dabf7','#40c057','#f783ac','#495057','#7048e8'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
