@@ -3636,6 +3636,58 @@
   r.push(R(6,circ(18,100,8)),R(8,circ(184,96,8)));
   add('treasurechest','Magic Treasure Chest','easy','fantasy',['#b197fc','#ffffff','#8d5524','#ffd43b','#e03131','#4dabf7','#40c057','#f783ac','#495057','#7048e8'],r)})();
 
+ // ===== 2026-12-15  Happy Acorn Friends (Easy, Nature) =====
+ (function(){const r=[];
+  r.push(R(1,rect(0,0,200,200)),R(8,circ(30,32,16)),R(7,ell(100,30,22,8)),R(7,ell(160,52,18,7)));
+  r.push(R(2,'M0,160Q50,148 100,158T200,152V200H0Z'));
+  [[28,186],[78,190],[132,188],[176,184]].forEach(([x,y],i)=>{if(i%2==0)r.push(R(7,circ(x,y,4)))});
+  // leaves behind
+  r.push(R(5,poly(rell(42,150,26,11,-.45,0,6.2832))),R(6,poly(rell(42,150,26,11,-.45,3.1416,6.2832))));
+  r.push(R(6,poly(rell(160,150,26,11,.45,0,6.2832))),R(5,poly(rell(160,150,26,11,.45,3.1416,6.2832))));
+  // small acorns
+  [[38,96],[162,94]].forEach(([x,y])=>{r.push(R(3,ell(x,y,11,14)),R(4,ell(x,y-11,13,8)),R(4,rect(x-2.5,y-24,5,8)))});
+  // big acorn
+  r.push(R(3,ell(100,122,34,40)),R(10,circ(100,163,4.5)));
+  r.push(R(4,ell(100,90,40,24)),R(4,rect(96,62,8,16)));
+  [[78,88],[92,98],[108,98],[122,88],[100,84]].forEach(([x,y])=>r.push(R(9,circ(x,y,4.5))));
+  r.push(R(7,ell(79,126,5,9)));
+  r.push(R(10,circ(88,134,3.8)),R(10,circ(112,134,3.8)),R(6,circ(77,144,4.5)),R(6,circ(123,144,4.5)),R(10,'M91,145A9,9 0 0 0 109,145Z'));
+  add('acornfriends','Happy Acorn Friends','easy','nature',['#a5d8ff','#69db7c','#e0a96d','#8d5524','#2b9348','#ff922b','#ffffff','#ffd43b','#b9803f','#3b2a1a'],r)})();
+
+ // ===== 2026-12-15  Busy Town Street (Hard, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 white,3 yellow,4 light green,5 dark green,6 red,7 orange,8 purple,9 blue,10 road gray,11 light gray,12 brown,13 pink,14 navy
+  r.push(R(1,rect(0,0,200,200)),R(3,circ(176,24,14)),R(2,ell(40,22,20,8)),R(2,ell(100,14,16,6)),R(2,ell(150,46,14,6)));
+  r.push(R(4,'M0,84Q40,60 90,80T200,70V120H0Z'));
+  const B=[[4,40,56,6],[48,36,40,8],[88,40,64,7],[132,34,50,9],[170,30,70,13]];
+  B.forEach(([x,w,t,c])=>{
+   r.push(R(c,rect(x,t,w,120-t)),R(12,poly([[x-2,t],[x+w/2,t-14],[x+w+2,t]])),R(14,rect(x+w/2-5,106,10,14)));
+   for(let y=t+10;y+9<=106;y+=18){r.push(R(1,rect(x+5,y,9,9)),R(1,rect(x+w-14,y,9,9)))}
+  });
+  r.push(R(11,rect(0,118,200,10)),R(10,rect(0,128,200,56)),R(11,rect(0,184,200,16)));
+  for(let i=0;i<6;i++)r.push(R(2,rect(6+34*i,156,18,4)));
+  const wheel=(x,y)=>{r.push(R(14,circ(x,y,6)),R(2,circ(x,y,2.2)))};
+  // bus
+  r.push(R(7,rect(8,128,58,20)),R(2,rect(8,140,58,4)));
+  for(let i=0;i<5;i++)r.push(R(1,rect(12+11*i,132,8,7)));
+  wheel(22,148);wheel(52,148);
+  // red car
+  r.push(R(6,rect(88,138,42,10)),R(6,poly([[96,138],[102,128],[120,128],[126,138]])),R(1,rect(103,130,7,6)),R(1,rect(112,130,7,6)));
+  wheel(98,148);wheel(120,148);
+  // truck
+  r.push(R(2,rect(146,124,30,24)),R(4,rect(146,132,30,5)),R(9,rect(176,134,20,14)),R(1,rect(183,137,9,6)));
+  wheel(156,148);wheel(168,148);wheel(186,148);
+  // taxi
+  r.push(R(3,rect(18,170,42,10)),R(3,poly([[26,170],[32,160],[50,160],[56,170]])),R(1,rect(33,162,7,6)),R(1,rect(42,162,7,6)));
+  wheel(28,180);wheel(50,180);
+  // blue car
+  r.push(R(9,rect(100,170,42,10)),R(9,poly([[108,170],[114,160],[132,160],[138,170]])),R(1,rect(115,162,7,6)),R(1,rect(124,162,7,6)));
+  wheel(110,180);wheel(132,180);
+  // bushes and flowers
+  r.push(R(5,ell(20,192,10,6)),R(5,ell(100,192,10,6)),R(5,ell(180,192,10,6)));
+  [[60,193],[140,193],[8,196],[198,196]].forEach(([x,y],i)=>{if(i<2)r.push(R(i%2?13:3,circ(x,y,4)))});
+  add('towncars','Busy Town Street','hard','vehicles',['#a5d8ff','#ffffff','#ffd43b','#69db7c','#2b9348','#e03131','#ff922b','#9775fa','#4dabf7','#495057','#ced4da','#8d5524','#f783ac','#1c2b5a'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
