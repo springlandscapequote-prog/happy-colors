@@ -3688,6 +3688,80 @@
   [[60,193],[140,193],[8,196],[198,196]].forEach(([x,y],i)=>{if(i<2)r.push(R(i%2?13:3,circ(x,y,4)))});
   add('towncars','Busy Town Street','hard','vehicles',['#a5d8ff','#ffffff','#ffd43b','#69db7c','#2b9348','#e03131','#ff922b','#9775fa','#4dabf7','#495057','#ced4da','#8d5524','#f783ac','#1c2b5a'],r)})();
 
+ // ===== 2026-12-16  Igloo Under Northern Lights (Medium, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 night sky,2 light ice,3 mid ice,4 white snow,5 aurora green,6 aurora teal,7 aurora purple,8 moon yellow,9 door navy,10 pine green,11 trunk brown,12 pink
+  r.push(R(1,rect(0,0,200,200)));
+  // wavy ribbon strip between two sine curves
+  const rib=(y0,h,amp,ph,xa,xb,step=4)=>{const T=[],B=[];for(let x=xa;x<=xb+0.01;x+=step){const y=y0+amp*Math.sin(x/28+ph);T.push([x,y]);B.push([x,y+h])}return poly(T.concat(B.reverse()))};
+  const curt=(xa,xb,ytop,ybot,amp,ph,step=4)=>{const T=[],B=[];for(let x=xa;x<=xb+0.01;x+=step){T.push([x,ytop+amp*Math.sin(x/28+ph)])}for(let x=xb;x>=xa-0.01;x-=step){B.push([x,ybot+amp*.5*Math.sin(x/40+ph)])}return poly(T.concat(B))};
+  // aurora curtains (drawn first, behind moon/stars)
+  // back curtains (faded) then bright front ribbons
+  [[10,52,7],[62,100,5],[112,150,6],[160,196,12]].forEach(([xa,xb,c],i)=>r.push(R(c,curt(xa,xb,2,40+8*(i%2),6,.5*i))));
+  const AY=[[6,9,10,0],[5,10,11,1.1],[7,9,10,2.2]];
+  AY.forEach(([c,h,amp,ph],k)=>{for(let s=0;s<3;s++)r.push(R(c,rib(26+k*17,h,amp,ph,s*200/3,s*200/3+200/3)))});
+  r.push(R(8,circ(172,92,11)));
+  [[14,80,5.5],[46,88,5],[92,84,5.5],[128,92,5],[190,70,4.5],[8,112,4.5],[196,112,4.5]].forEach(([x,y,s],i)=>r.push(R(i%2?4:8,star(x,y,s,s*.42))));
+  // snow ground + back drift
+  r.push(R(4,'M0,140Q50,128 100,138T200,132V200H0Z'));
+  r.push(R(2,'M0,176Q60,168 120,176T200,172V200H0Z'));
+  // pine trees
+  [[18,0],[184,0]].forEach(([x])=>{r.push(R(11,rect(x-3.5,150,7,14)),R(10,poly([[x,100],[x+15,126],[x-15,126]])),R(10,poly([[x,114],[x+18,144],[x-18,144]])),R(4,poly([[x,100],[x+8,113],[x-8,113]])))});
+  // igloo dome of ice blocks (radial rows), door cut out
+  const cx=100,cy=158,a0=Math.PI,a1=2*Math.PI;
+  const P=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
+  const cell=(r0,r1,t0,t1)=>{const o=[];const N=6;for(let i=0;i<=N;i++)o.push(P(r1,t0+(t1-t0)*i/N));for(let i=N;i>=0;i--)o.push(P(r0,t0+(t1-t0)*i/N));return poly(o)};
+  const rows=[[22,44,6],[44,66,8]];
+  rows.forEach(([r0,r1,k],ri)=>{for(let j=0;j<k;j++){
+    const t0=a0+(a1-a0)*j/k,t1=a0+(a1-a0)*(j+1)/k;
+    r.push(R((ri+j)%2?2:3,cell(r0,r1,t0,t1)));
+  }});
+  // entrance tunnel
+  r.push(R(2,'M76,158A24,24 0 0 1 124,158V172H76Z'));
+  r.push(R(3,rect(76,164,48,8)));
+  r.push(R(9,'M86,172V156A14,14 0 0 1 114,156V172Z'));
+  // snowflakes on the ground
+  [[36,186],[164,186],[60,196],[140,196]].forEach(([x,y])=>r.push(R(3,star(x,y,5,2.2))));
+  add('iglooaurora','Igloo Under Northern Lights','medium','holidays',['#1c2b5a','#d0ebff','#a5d8ff','#ffffff','#69db7c','#38d9a9','#b197fc','#ffe066','#0b1533','#2b8a3e','#8d5524','#f783ac'],r)})();
+
+ // ===== 2026-12-16  Magic Genie Lamp (Medium, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 purple night,2 gold,3 dark gold,4 teal magic smoke,5 light teal,6 pink,7 blue gem,8 white,9 orange flame,10 green gem,11 red rug,12 yellow star
+  r.push(R(1,rect(0,0,200,200)));
+  // stars in the sky
+  [[18,22,7],[60,14,5.5],[140,12,6],[184,30,6.5],[12,84,5.5],[190,90,5.5],[184,158,5.5],[100,8,5],[150,50,5]].forEach(([x,y,s],i)=>r.push(R(i%3==0?12:8,star(x,y,s,s*.42))));
+  // magic smoke: wavy wisp from the spout up into a puffy cloud
+  // wisp: tapering S-curve tube from the spout tip up into the cloud
+  const wis=(pts,w0,w1)=>{const L=[],Rr=[],N=pts.length;for(let i=0;i<N;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(N-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),w=(w0+(w1-w0)*i/(N-1))/2;const nx=-dy/l*w,ny=dx/l*w;L.push([pts[i][0]+nx,pts[i][1]+ny]);Rr.push([pts[i][0]-nx,pts[i][1]-ny])}return poly(L.concat(Rr.reverse()))};
+  const wp=[];for(let i=0;i<=16;i++){const t=i/16;wp.push([27+22*t+7*Math.sin(t*Math.PI*1.6),92-38*t])}
+  r.push(R(5,wis(wp,7,13)));
+  r.push(R(4,ell(58,44,32,18)),R(4,ell(34,40,18,14)),R(4,ell(84,38,20,14)),R(4,ell(58,26,19,13)));
+  r.push(R(5,ell(54,40,11,6.5)),R(12,star(36,34,6,2.6)),R(12,star(80,32,5.5,2.4)),R(6,star(64,50,5.5,2.4)),R(8,star(50,24,4.5,2)));
+  // magic rug with tassels
+  [[6,180],[6,190],[194,180],[194,190]].forEach(([x,y])=>r.push(R(12,ell(x,y,5,3.2))));
+  r.push(R(3,poly([[14,176],[186,176],[192,196],[8,196]])));
+  r.push(R(11,poly([[20,179],[180,179],[184,193],[16,193]])));
+  for(let i=0;i<5;i++){const x=44+28*i;r.push(R(12,poly([[x,186],[x+6,181.5],[x+12,186],[x+6,190.5]])))}
+  // lamp: handle ring (right) and curved spout (left) drawn before the body
+  r.push(R(3,poly(rell(162,146,20,17,0,0,6.2832))),R(1,poly(rell(162,146,11,9,0,0,6.2832))));
+  r.push(R(2,poly([[66,150],[40,140],[24,124],[20,110],[30,108],[36,120],[50,132],[72,140]])));
+  r.push(R(3,poly([[20,110],[30,108],[31,114],[21,116]])));
+  // flame on the spout tip
+  r.push(R(9,poly([[25,111],[18,100],[25,86],[27,97],[33,92],[32,103],[25,111]])));
+  r.push(R(12,poly([[25,108],[21.5,100],[25,93],[28.5,100]])));
+  // body, belly band, base
+  r.push(R(2,ell(106,150,50,25)));
+  r.push(R(3,poly([[57,146],[155,146],[153,153],[59,153]])));
+  r.push(R(7,poly(rell(106,149.5,6,4.5,0,0,6.2832))));
+  r.push(R(3,poly([[86,172],[126,172],[132,180],[80,180]])));
+  // lid and knob
+  r.push(R(3,ell(106,126,18,6)));
+  r.push(R(2,poly([[92,126],[96,112],[116,112],[120,126]])));
+  r.push(R(2,circ(106,107,5)));
+  // gems on the body
+  r.push(R(6,circ(80,160,4.5)),R(10,circ(132,160,4.5)),R(6,circ(106,163,4.5)));
+  add('genielamp','Magic Genie Lamp','medium','fantasy',['#5f3dc4','#ffd43b','#f08c00','#38d9a9','#c3fae8','#f783ac','#4dabf7','#ffffff','#ff922b','#51cf66','#e03131','#fff3bf'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
