@@ -3762,6 +3762,87 @@
   r.push(R(6,circ(80,160,4.5)),R(10,circ(132,160,4.5)),R(6,circ(106,163,4.5)));
   add('genielamp','Magic Genie Lamp','medium','fantasy',['#5f3dc4','#ffd43b','#f08c00','#38d9a9','#c3fae8','#f783ac','#4dabf7','#ffffff','#ff922b','#51cf66','#e03131','#fff3bf'],r)})();
 
+ // ===== 2026-12-17  Cherry Blossom Tree (Medium, Nature) =====
+ (function(){const r=[];
+  // palette: 1 sky blue,2 grass green,3 hill green,4 trunk brown,5 bark dark,6 blossom pink,7 light pink,8 deep pink,9 sun yellow,10 white cloud,11 yellow flower center,12 purple flower
+  r.push(R(1,rect(0,0,200,200)));
+  // sun with rays
+  r.push(R(9,circ(28,28,17)));
+  // clouds
+  const cloud=(x,y,s)=>{r.push(R(10,ell(x,y,20*s,9*s)),R(10,ell(x-9*s,y+2*s,10*s,7*s)),R(10,ell(x+9*s,y+2*s,11*s,7*s)),R(10,ell(x+1*s,y-6*s,11*s,8*s)))};
+  cloud(150,26,1);r.push(R(10,'M76,35A7,7 0 0 1 80,23A9,9 0 0 1 96,19A8,8 0 0 1 107,25A6,6 0 0 1 108,35Z'));
+  // far hills and grass
+  r.push(R(3,'M0,140Q40,118 90,132T200,124V200H0Z'));
+  r.push(R(2,'M0,160Q60,150 120,160T200,154V200H0Z'));
+  // trunk and branches (behind canopy)
+  r.push(R(4,poly([[88,162],[92,120],[84,100],[92,98],[98,116],[102,100],[110,80],[118,78],[112,100],[108,122],[112,162]])));
+  r.push(R(5,poly([[96,160],[98,130],[101,130],[101,160]])));
+  // canopy: big overlapping blossom puffs
+  [[60,92,22],[92,70,24],[128,74,22],[146,96,19],[44,108,16],[158,112,14],[100,98,24],[76,112,18],[124,108,18]].forEach(([x,y,s],i)=>r.push(R(i%3==1?7:6,circ(x,y,s))));
+  // blossom flowers on the canopy
+  const bl=(x,y,s,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+s*.62*Math.cos(a),y+s*.62*Math.sin(a),s*.5)))}r.push(R(11,circ(x,y,s*.3)))};
+  bl(62,90,9,8);bl(96,66,9,8);bl(130,72,9,8);bl(146,98,8,8);bl(100,100,9,8);
+  // falling petals
+  [[30,100],[48,128],[176,90]].forEach(([x,y],i)=>r.push(R(i%2?7:6,ell(x,y,5.5,3.4))));
+  // flowers in the grass
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.4)))}r.push(R(11,circ(x,y,2.8)))};
+  [[24,180,12],[70,190,6],[134,190,12],[178,178,6]].forEach(([x,y,c])=>fl(x,y,c));
+  add('cherryblossom','Cherry Blossom Tree','medium','nature',['#a5d8ff','#69db7c','#40c057','#8d5524','#6b3e1e','#ffb3d1','#ffd6e7','#f06595','#ffd43b','#ffffff','#ffe066','#b197fc'],r)})();
+
+ // ===== 2026-12-17  Spiral Galaxy (Hard, Space) =====
+ (function(){const r=[];
+  // palette: 1 deep space,2 galaxy core yellow,3 core orange,4 arm pink,5 arm purple,6 arm teal,7 arm blue,8 star white,9 star yellow,10 ringed planet green,11 planet band,12 ring gold,13 moon gray,14 comet tail
+  r.push(R(1,rect(0,0,200,200)));
+  const cx=100,cy=76,tilt=-.3,sq=.68;
+  const rad=t=>12.5*Math.exp(.27*t);
+  const T=(x,y)=>[cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt)];
+  // one spiral arm piece between t0..t1 and radial offsets rIn..rOut (added to rad(t)); phase ph
+  const seg=(t0,t1,ph,rIn,rOut)=>{const A=[],B=[],N=8;
+   for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,rr=rad(t)+rOut;A.push([rr*Math.cos(t+ph),sq*rr*Math.sin(t+ph)])}
+   for(let i=N;i>=0;i--){const t=t0+(t1-t0)*i/N,rr=rad(t)+rIn;B.push([rr*Math.cos(t+ph),sq*rr*Math.sin(t+ph)])}
+   return poly(A.concat(B).map(([x,y])=>T(x,y)))};
+  const cols=[4,5,6,7];
+  for(let arm=0;arm<2;arm++){const ph=arm*Math.PI;const K=8;for(let j=0;j<K;j++){const t0=2.5+j*.5,t1=t0+.5;
+    if(j>=4){const tm=(t0+t1)/2;
+      r.push(R(cols[(arm*2+j)%4],seg(t0,tm,ph,-8,8)));
+      r.push(R(cols[(arm*2+j+2)%4],seg(tm,t1,ph,-8,8)));
+    } else r.push(R(cols[(arm*2+j)%4],seg(t0,t1,ph,-8,8)))}}
+  // core
+  r.push(R(3,poly(rell(cx,cy,23,23*sq,tilt,0,6.2832))));
+  r.push(R(2,poly(rell(cx,cy,14,14*sq,tilt,0,6.2832))));
+  // friendly smiling face on the core (drawn last)
+  r.push(R(1,circ(cx-6,cy-1,2.4)),R(1,circ(cx+6,cy-1,2.4)));
+  r.push(R(1,'M'+(cx-5)+','+(cy+3)+'Q'+cx+','+(cy+8)+' '+(cx+5)+','+(cy+3)+'Q'+cx+','+(cy+5.5)+' '+(cx-5)+','+(cy+3)+'Z'));
+  r.push(R(4,ell(cx-10,cy+3,3,2)),R(4,ell(cx+10,cy+3,3,2)));
+  // ---- decorations in the open sky (drawn after the galaxy, kept clear of the arms) ----
+  // stars across the top and sides
+  [[16,16,7],[52,12,5.5],[104,12,6.5],[150,14,5.5],[186,20,7],[14,52,5.5],[188,58,6],[12,100,6],[190,104,5.5],[20,146,5.5],[186,150,6.5]].forEach(([x,y,s],i)=>r.push(R(i%2?8:9,star(x,y,s,s*.42))));
+  // small round stars / dots
+  r.push(R(9,star(150,190,5.5,2.4)),R(8,star(20,176,5,2.2)));
+  [[40,192,6],[72,190,6],[104,192,6],[134,188,5.5],[186,186,5.5]].forEach(([x,y,q],i)=>r.push(R(i%2?8:9,star(x,y,q,q*.42))));
+  [[34,30,5],[80,24,5],[128,26,5],[170,36,5],[30,72,5],[172,80,5],[28,122,5],[170,120,5],[64,138,5],[184,128,5]].forEach(([x,y,q],i)=>r.push(R(i%2?9:8,star(x,y,q,q*.42))));
+  // ringed planet, bottom left: ring behind, planet, band, ring front
+  const px=46,py=166,pr=17;
+  r.push(R(12,poly(rell(px,py,30,9,-.35,0,6.2832))));
+  r.push(R(10,circ(px,py,pr)));
+  r.push(R(11,band(px,py,pr,py-5,py+3)));
+  r.push(R(12,poly(rell(px,py,30,9,-.35,.12,3.02))));
+  // smiling moon, bottom right
+  r.push(R(13,circ(160,168,18)));
+  r.push(R(1,circ(154,163,2.4)),R(1,circ(166,163,2.4)));
+  r.push(R(1,'M154,171Q160,177 166,171Q160,174 154,171Z'));
+  r.push(R(4,ell(150,169,3.2,2.2)),R(4,ell(170,169,3.2,2.2)));
+  // comet flying across the bottom middle
+  r.push(R(14,poly([[88,190],[118,160],[124,168],[98,194]])));
+  r.push(R(9,circ(124,164,7)));
+  r.push(R(8,circ(122,162,2.6)));
+  // friendly asteroids with little craters
+  const rock=(x,y,s,c)=>{r.push(R(c,poly([[x-9*s,y-2*s],[x-6*s,y-7*s],[x+1*s,y-8*s],[x+8*s,y-5*s],[x+9*s,y+2*s],[x+4*s,y+7*s],[x-4*s,y+7*s],[x-8*s,y+3*s]])));r.push(R(13,circ(x-2*s,y-1*s,2.6*s)),R(13,circ(x+3.5*s,y+2*s,2.2*s)))};
+  rock(22,130,1,5);rock(180,140,1,6);
+  // little planets
+  r.push(R(4,circ(110,142,8)),R(5,circ(142,138,6.5)));
+  add('spiralgalaxy','Spiral Galaxy','hard','space',['#141a3c','#ffe066','#ffa94d','#f783ac','#b197fc','#38d9a9','#4dabf7','#ffffff','#ffd43b','#69db7c','#2f9e44','#ffd43b','#ced4da','#74c0fc'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
