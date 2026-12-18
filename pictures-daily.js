@@ -3843,6 +3843,113 @@
   r.push(R(4,circ(110,142,8)),R(5,circ(142,138,6.5)));
   add('spiralgalaxy','Spiral Galaxy','hard','space',['#141a3c','#ffe066','#ffa94d','#f783ac','#b197fc','#38d9a9','#4dabf7','#ffffff','#ffd43b','#69db7c','#2f9e44','#ffd43b','#ced4da','#74c0fc'],r)})();
 
+
+ // ===== 2026-12-18  Happy Giraffe Family (Hard, Animals) =====
+ (function(){const r=[];
+  // palette: 1 sky blue,2 grass green,3 hill green,4 giraffe yellow,5 spot brown,6 dark brown,7 cream,8 pink,9 sun yellow,10 sun orange,11 tree green,12 trunk brown,13 white cloud,14 flower purple
+  r.push(R(1,rect(0,0,200,200)));
+  // sun with rays (top-left)
+  for(let i=0;i<6;i++){const a=i*2*Math.PI/6-.2,b=a+.5;r.push(R(10,poly([[26+24*Math.cos(a),26+24*Math.sin(a)],[26+35*Math.cos((a+b)/2),26+35*Math.sin((a+b)/2)],[26+24*Math.cos(b),26+24*Math.sin(b)]])))}
+  r.push(R(9,circ(26,26,22)));
+  // clouds (single puffy paths)
+  r.push(R(13,'M118,30A8,8 0 0 1 124,18A10,10 0 0 1 142,14A9,9 0 0 1 156,20A7,7 0 0 1 160,30Z'));
+  r.push(R(13,'M62,62A6,6 0 0 1 67,53A8,8 0 0 1 81,50A7,7 0 0 1 92,55A5,5 0 0 1 95,62Z'));
+  // hills and grass
+  r.push(R(3,'M0,150Q50,136 100,148T200,142V200H0Z'));
+  r.push(R(2,'M0,168Q60,160 120,168T200,162V200H0Z'));
+  // bushes
+  r.push(R(11,ell(14,164,13,8)),R(11,ell(30,166,9,6)));
+  // acacia tree on the right
+  r.push(R(12,poly([[182,170],[183,140],[172,128],[176,126],[185,136],[187,124],[191,124],[190,138],[198,130],[200,134],[190,144],[190,170]])));
+  r.push(R(11,ell(186,120,26,9)),R(11,ell(160,126,12,5)),R(11,ell(198,112,10,5)));
+  // ---- adult giraffe ----
+  // tail behind body
+  r.push(R(4,poly([[150,118],[162,126],[166,146],[161,146],[158,132],[148,126]])));
+  r.push(R(6,ell(164,150,5,8)));
+  // legs (4)
+  r.push(R(4,poly([[92,140],[104,140],[103,182],[92,182]])));
+  r.push(R(4,poly([[108,142],[119,142],[119,184],[108,184]])));
+  r.push(R(4,poly([[128,142],[139,142],[140,184],[129,184]])));
+  r.push(R(4,poly([[143,140],[154,140],[155,182],[144,182]])));
+  // hooves
+  r.push(R(6,poly([[92,176],[103,176],[103,184],[91,184]])));
+  r.push(R(6,poly([[108,178],[119,178],[119,186],[108,186]])));
+  r.push(R(6,poly([[129,178],[140,178],[140,186],[129,186]])));
+  r.push(R(6,poly([[144,176],[155,176],[155,184],[144,184]])));
+  // body and neck
+  r.push(R(4,ell(123,126,36,25)));
+  r.push(R(4,poly([[96,118],[104,60],[122,58],[124,112],[110,126]])));
+  // mane
+  {const xr=y=>122+(y-58)*2/54;for(let i=0;i<5;i++){const y=64+i*10;r.push(R(6,poly([[xr(y)-3,y],[xr(y)+6,y+2.5],[xr(y+9)+6,y+7],[xr(y+9)-3,y+9.5]])))}}
+  // head
+  r.push(R(4,ell(104,50,22,16)));
+  r.push(R(7,ell(86,56,13,10)));
+  // ears
+  r.push(R(4,poly(rell(124,40,12,5,-.5,0,6.2832))),R(7,poly(rell(124,40,7,2.6,-.5,0,6.2832))));
+  // ossicones
+  r.push(R(4,poly([[106,36],[107,24],[113,24],[113,36]])),R(6,circ(110,22,4.2)));
+  r.push(R(4,poly([[116,38],[119,27],[125,28],[122,39]])),R(6,circ(122,25,4)));
+  // face
+  r.push(R(6,circ(98,46,3)));
+  r.push(R(6,ell(82,55,2.3,2.1)),R(6,ell(90,58,2.3,2.1)));
+  r.push(R(8,circ(100,54,3.5)));
+  r.push(R(6,'M79,62Q85,65 91,62Q91,66.5 85,67Q79,66.5 79,62Z'));
+  // adult spots
+  [[112,120,5.5],[128,114,6],[143,120,5.5],[120,134,6],[136,134,6],[150,130,5],[106,132,4.5],[144,140,4.5],[128,146,4.5]].forEach(([x,y,s])=>r.push(R(5,poly(rell(x,y,s,s*.85,.3,0,6.2832)))));
+  [[111,74,4.2],[113,86,4.4],[115,98,4.4],[108,108,4]].forEach(([x,y,s])=>r.push(R(5,poly(rell(x,y,s,s*.9,-.2,0,6.2832)))));
+  // leg spots
+  [[98,152],[113,156],[134,152],[149,158]].forEach(([x,y])=>r.push(R(5,ell(x,y,3.6,4.4))));
+  // ---- baby giraffe on the left ----
+  r.push(R(4,poly([[62,146],[72,150],[74,160],[70,161],[69,153],[61,151]])),R(6,ell(72,163,3.4,4.2)));  // tail
+  r.push(R(4,poly([[45,156],[51,156],[51,181],[45,181]])),R(4,poly([[59,155],[65,155],[65,181],[59,181]])));
+  r.push(R(4,poly([[37,156],[44,156],[44,184],[37,184]])));
+  r.push(R(4,poly([[52,156],[59,156],[59,184],[52,184]])));
+  r.push(R(6,poly([[45,177],[51,177],[51,182],[45,182]])),R(6,poly([[59,177],[65,177],[65,182],[59,182]])));
+  r.push(R(6,poly([[37,179],[44,179],[44,185],[37,185]])),R(6,poly([[52,179],[59,179],[59,185],[52,185]])));
+  r.push(R(4,ell(48,152,21,15)));
+  r.push(R(4,poly([[34,146],[36,112],[48,112],[50,146]])));
+  for(let i=0;i<3;i++){const y=115+i*10;r.push(R(6,poly([[45,y],[56,y+2.5],[56.5,y+7],[45.5,y+9.5]])))}
+  r.push(R(4,ell(40,104,15,11)));
+  r.push(R(7,ell(28,108,9,7)));
+  r.push(R(4,poly(rell(54,97,8,3.6,-.5,0,6.2832))));
+  r.push(R(4,poly([[38,95],[38,87],[42,87],[42,95]])),R(6,circ(40,85,3.2)));
+  r.push(R(4,poly([[45,95],[46,87],[50,87],[49,95]])),R(6,circ(48,85,3.2)));
+  r.push(R(6,circ(36,101,2.4)),R(6,circ(25,107,1.6)));
+  r.push(R(8,circ(36,108,2.6)));
+  [[42,150,4],[54,146,4.2],[58,156,3.8],[40,118,3.4],[42,130,3.6],[43,140,3.4]].forEach(([x,y,s])=>r.push(R(5,poly(rell(x,y,s,s*.85,.3,0,6.2832)))));
+  // flowers in grass
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.4)))}r.push(R(9,circ(x,y,2.8)))};
+  fl(170,188,14);fl(20,190,8);
+  add('giraffefamily','Happy Giraffe Family','hard','animals',['#a5d8ff','#69db7c','#8ce99a','#ffd43b','#b06a2c','#6b3e1e','#fff3bf','#f783ac','#ffe066','#ffa94d','#2f9e44','#8d5524','#ffffff','#b197fc'],r)})();
+
+ // ===== 2026-12-18  Candy Cane Snow (Easy, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 winter sky,2 snow white,3 snow shadow blue,4 candy red,5 cane white,6 bow green,7 gift yellow,8 snowflake blue
+  r.push(R(1,rect(0,0,200,200)));
+  // snowflakes: one 6-arm star-like path each (arms ~5 wide)
+  const flake=(x,y,R0)=>{const p=[];const w=.2;for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;p.push([x+R0*.42*Math.cos(a-Math.PI/6-w*0),y+R0*.42*Math.sin(a-Math.PI/6)]);p.push([x+R0*Math.cos(a-w),y+R0*Math.sin(a-w)]);p.push([x+R0*Math.cos(a+w),y+R0*Math.sin(a+w)]);p.push([x+R0*.42*Math.cos(a+Math.PI/6),y+R0*.42*Math.sin(a+Math.PI/6)])}r.push(R(8,poly(p)))};
+  flake(30,40,14);flake(168,34,15);flake(176,98,12);flake(24,104,12);
+  // snow hills
+  r.push(R(3,'M0,146Q50,130 100,144T200,136V200H0Z'));
+  r.push(R(2,'M0,162Q60,150 120,160T200,154V200H0Z'));
+  // candy cane built from pieces along its centerline: straight shaft then a half-circle hook to the right
+  const cane=(cx,top,bot,hw,hr,cuts)=>{
+    const L=bot-top, A=Math.PI*hr, T=L+A;
+    let mx=1; if(cx<0){mx=-1;cx=-cx}
+    const P=(s,o)=>{ o=-o*mx; if(s<=L) return [cx+o,bot-s]; const ph=(s-L)/hr; return [cx+mx*(hr-(hr-o)*Math.cos(ph)), top-(hr-o)*Math.sin(ph)] };
+    const piece=(s0,s1,c)=>{const pts=[],N=10;for(let i=0;i<=N;i++)pts.push(P(s0+(s1-s0)*i/N,hw));for(let i=N;i>=0;i--)pts.push(P(s0+(s1-s0)*i/N,-hw));r.push(R(c,poly(pts)))};
+    let prev=0;cuts.forEach(([s,c],i)=>{piece(prev,s,i%2?5:4);prev=s});piece(prev,T,cuts.length%2?5:4);
+  };
+  // big cane
+  cane(72,62,176,11,22,[[16,0],[32,0],[48,0],[64,0],[80,0],[96,0],[112,0],[130,0],[146,0]]);
+  // smaller cane on the right, hook to the left (mirrored)
+  cane(-160,84,172,9,17,[[14,0],[28,0],[42,0],[56,0],[70,0],[84,0],[98,0]]);
+  // gift box with bow
+  r.push(R(7,rect(108,152,38,34)));
+  r.push(R(6,rect(123,152,8,34)),R(6,rect(108,162,38,7)));
+  r.push(R(6,poly(rell(119,147,9,5.5,-.35,0,6.2832))),R(6,poly(rell(135,147,9,5.5,.35,0,6.2832))),R(4,circ(127,148,4)));
+  add('candycanesnow','Candy Cane Snow','easy','holidays',['#a5d8ff','#ffffff','#d0ebff','#e03131','#f8f9fa','#2f9e44','#ffd43b','#74c0fc'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
