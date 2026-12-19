@@ -3950,6 +3950,90 @@
   r.push(R(6,poly(rell(119,147,9,5.5,-.35,0,6.2832))),R(6,poly(rell(135,147,9,5.5,.35,0,6.2832))),R(4,circ(127,148,4)));
   add('candycanesnow','Candy Cane Snow','easy','holidays',['#a5d8ff','#ffffff','#d0ebff','#e03131','#f8f9fa','#2f9e44','#ffd43b','#74c0fc'],r)})();
 
+ // ===== 2026-12-19  Happy Scooter Ride (Easy, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 grass,3 path,4 sun,5 cloud,6 scooter teal,7 wheel dark,8 basket yellow,9 flower pink,10 flower center
+  const rr=(x,y,w,h,q)=>`M${x+q},${y}H${x+w-q}A${q},${q} 0 0,1 ${x+w},${y+q}V${y+h-q}A${q},${q} 0 0,1 ${x+w-q},${y+h}H${x+q}A${q},${q} 0 0,1 ${x},${y+h-q}V${y+q}A${q},${q} 0 0,1 ${x+q},${y}Z`;
+  const cloud=(x,y,s)=>{r.push(R(5,`M${x-22*s},${y+6*s}A${9*s},${9*s} 0 0,1 ${x-12*s},${y-4*s}A${12*s},${12*s} 0 0,1 ${x+8*s},${y-8*s}A${9*s},${9*s} 0 0,1 ${x+22*s},${y+6*s}Z`))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(4,circ(172,30,16)));
+  cloud(52,36,1);cloud(120,22,.7);
+  r.push(R(2,'M0,128Q60,112 120,126T200,120V200H0Z'));
+  r.push(R(3,'M0,162Q100,150 200,164V200H0Z'));
+  // scooter: back wheel, front wheel
+  const wheel=(x,y)=>{r.push(R(7,circ(x,y,17)),R(3,circ(x,y,8)))};
+  wheel(46,158);wheel(154,158);
+  // deck
+  r.push(R(6,rr(34,138,124,12,5)));
+  // steering column (slightly leaning)
+  r.push(R(6,poly([[150,142],[158,142],[170,62],[160,60]])));
+  // handlebar
+  r.push(R(6,rr(138,54,48,9,4)));
+  // grips
+  r.push(R(9,rr(136,52,12,13,4)),R(9,rr(176,52,12,13,4)));
+  // basket in front of the steering column, just under the handlebar
+  r.push(R(8,poly([[131,68],[166,68],[162,98],[135,98]])));
+  r.push(R(9,rr(129,64,38,8,3)));
+  // flowers in grass
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.4)))}r.push(R(10,circ(x,y,2.8)))};
+  fl(18,186,9);fl(182,188,8);
+  add('scooter','Happy Scooter Ride','easy','vehicles',['#a5d8ff','#8ce99a','#dee2e6','#ffd43b','#ffffff','#22b8cf','#495057','#ffe066','#f783ac','#ffa94d'],r)})();
+ // ===== 2026-12-19  Friendly Phoenix Flight (Hard, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 dusk sky,2 sun gold,3 sun glow,4 cloud pink,5 cloud light,6 hill purple,7 hill light,
+  // 8 body red,9 body orange,10 belly yellow,11 wing orange,12 wing red,13 wing yellow,14 beak gold,15 eye dark,16 star white
+  const cloud=(x,y,s,c)=>{r.push(R(c,`M${x-22*s},${y+6*s}A${9*s},${9*s} 0 0,1 ${x-12*s},${y-4*s}A${12*s},${12*s} 0 0,1 ${x+8*s},${y-8*s}A${9*s},${9*s} 0 0,1 ${x+22*s},${y+6*s}Z`))};
+  const fe=(x,y,len,w,ang,c)=>r.push(R(c,poly(rell(x,y,len,w,ang,0,6.2832))));
+  r.push(R(1,rect(0,0,200,200)));
+  // sun glow + sun behind the phoenix
+  r.push(R(3,circ(100,96,54)),R(2,circ(100,96,42)));
+  
+  // hills
+  r.push(R(6,'M0,172Q50,152 100,168T200,160V200H0Z'));
+  r.push(R(7,'M0,188Q60,178 120,188T200,184V200H0Z'));
+  // ---- tail feathers (behind body), fanning down ----
+  const tail=(ang,len,c)=>fe(100+Math.cos(ang)*len*.5,134+Math.sin(ang)*len*.5,len*.5,4.6,ang,c);
+  [[Math.PI/2-.62,58,12],[Math.PI/2-.31,62,11],[Math.PI/2,64,13],[Math.PI/2+.31,62,11],[Math.PI/2+.62,58,12]].forEach(([a,l,c])=>tail(a,l,c));
+  // ---- wings: solid wing shape with a scalloped trailing edge, rows of feather lobes on top ----
+  const wing=(mx)=>{
+    const M=p=>p.map(([x,y])=>[100+mx*(x-100),y]);
+    const top=[[82,86],[72,66],[60,48],[48,32],[36,20],[26,12],[16,10]];
+    const trail=[[16,10],[6,30],[10,44],[4,58],[12,70],[6,84],[16,94],[12,106],[24,112],[22,122],[36,122],[38,130],[54,124],[60,128],[78,118]];
+    r.push(R(8,poly(M(top.concat(trail.slice(1))))));
+    // rows of rounded feather lobes; each lobe = ellipse tilted along the wing, drawn from outer row inward
+    const rows=[
+      {c:12,pts:[[12,30],[9,52],[13,74],[20,96],[30,114],[46,124]],rx:13,ry:7},
+      {c:11,pts:[[24,26],[22,46],[25,66],[31,86],[41,104],[55,116]],rx:12,ry:6.5},
+      {c:13,pts:[[38,26],[37,44],[40,62],[46,80],[56,96]],rx:11,ry:6.5},
+      {c:9,pts:[[54,34],[54,52],[57,70],[63,88]],rx:10,ry:6.5},
+    ];
+    rows.forEach((row,ri)=>row.pts.forEach(([x,y],i)=>{
+      const ang=(ri===0?1.25:1.05)+i*.06;
+      const cx=100+mx*(x-100);
+      r.push(R(row.c,poly(rell(cx,y,row.rx,row.ry,mx<0?ang:Math.PI-ang,0,6.2832))));
+    }));
+  };
+  wing(-1);wing(1);
+  // stars in the sky corners and sparkles
+  [[16,146,8],[184,146,8],[12,172,6],[188,172,6],[100,16,8],[80,22,5.5],[120,22,5.5]].forEach(([x,y,s])=>r.push(R(16,star(x,y,s,s*.45))));
+  // sparkle dots
+  [[30,140],[170,140],[100,30]].forEach(([x,y])=>r.push(R(2,circ(x,y,3.2))));
+  // little flowers on the hills
+  const fl=(x,y,c,p)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+p*Math.cos(a),y+p*Math.sin(a),p*.8)))}r.push(R(2,circ(x,y,p*.66)))};
+  fl(40,190,4,4.4);fl(160,190,5,4.4);
+  // ---- body ----
+  r.push(R(9,ell(100,108,21,28)));
+  r.push(R(10,ell(100,116,12,17)));
+  // head
+  r.push(R(9,circ(100,72,15)));
+  // crest
+  fe(100,50,9,4,-Math.PI/2,4);fe(92,53,8,3.8,-Math.PI/2-.5,4);fe(108,53,8,3.8,-Math.PI/2+.5,4);
+  // eyes
+  r.push(R(15,circ(94,70,3.6)),R(15,circ(106,70,3.6)));
+  // beak
+  r.push(R(14,poly([[96,77],[104,77],[100,85]])));
+  add('phoenix','Friendly Phoenix Flight','hard','fantasy',['#5f3dc4','#ffd43b','#ffe8a3','#f783ac','#ffdeeb','#7048e8','#9775fa','#e03131','#ff922b','#ffe066','#ffa94d','#c92a2a','#fff3bf','#fab005','#212529','#ffffff'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
