@@ -4034,6 +4034,64 @@
   r.push(R(14,poly([[96,77],[104,77],[100,85]])));
   add('phoenix','Friendly Phoenix Flight','hard','fantasy',['#5f3dc4','#ffd43b','#ffe8a3','#f783ac','#ffdeeb','#7048e8','#9775fa','#e03131','#ff922b','#ffe066','#ffa94d','#c92a2a','#fff3bf','#fab005','#212529','#ffffff'],r)})();
 
+ // ===== 2026-12-20  Happy Shooting Star (Medium, Space) =====
+ (function(){const r=[];
+  // palette: 1 night sky,2 star yellow,3 tail orange,4 tail pink,5 tail light blue,6 moon gray,7 planet purple,8 planet ring,9 eyes dark,10 cheeks pink,11 star white,12 teal planet
+  const rot=(cx,cy,x,y,a)=>[cx+x*Math.cos(a)-y*Math.sin(a),cy+x*Math.sin(a)+y*Math.cos(a)];
+  const qbez=(p0,p1,p2,t)=>[(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+  // a ribbon strip along a quadratic curve from t0 to t1, width w0..w1 (offset perpendicular)
+  const rib=(p0,p1,p2,t0,t1,w0,w1)=>{const A=[],B=[],N=8;for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,w=(w0+(w1-w0)*t)/2;const c=qbez(p0,p1,p2,t),d=qbez(p0,p1,p2,Math.min(1,t+.01)),e=qbez(p0,p1,p2,Math.max(0,t-.01));let tx=d[0]-e[0],ty=d[1]-e[1];const L=Math.hypot(tx,ty)||1;tx/=L;ty/=L;A.push([c[0]-ty*w,c[1]+tx*w]);B.push([c[0]+ty*w,c[1]-tx*w])}return poly(A.concat(B.reverse()))};
+  r.push(R(1,rect(0,0,200,200)));
+  // moon top-left with craters
+  r.push(R(6,circ(34,36,22)),R(1,circ(24,30,5)),R(1,circ(40,44,4)),R(1,circ(42,24,3)),R(12,band(34,36,22,48,58)));
+  // tail: three curved ribbons from behind the star toward lower-left
+  const S=[140,82];
+  const segs=[[0,.36],[.36,.7],[.7,1]];
+  const alt={3:8,4:10,5:11,8:3,10:4,11:5};
+  [[3,[146,58],[92,36],[22,62]],[4,[140,82],[80,92],[14,124]],[5,[130,106],[86,138],[32,180]]].forEach(([c,a,b,d],k)=>{
+   segs.forEach(([t0,t1],j)=>r.push(R(j%2?alt[c]:c,rib(a,b,d,t0,t1+(j<3?.004:0),42,14))));});
+  // big shooting star
+  r.push(R(2,star(140,82,40,17)));
+  // face
+  r.push(R(9,ell(128,80,3.2,4.2)),R(9,ell(152,80,3.2,4.2)));
+  r.push(R(9,'M131,90Q140,100 149,90Q140,95 131,90Z'));
+  r.push(R(10,ell(121,89,4,2.6)),R(10,ell(159,89,4,2.6)));
+  // ringed planet bottom-right
+  r.push(R(8,poly(rell(162,166,34,10,-.35,0,6.2832))));
+  r.push(R(7,circ(162,166,18)),R(10,band(162,166,18,158,165)),R(8,band(162,166,18,170,176)));
+  r.push(R(8,poly(rell(162,166,34,10,-.35,0,3.1416).concat(rell(162,166,24,5,-.35,3.1416,0)))));
+  // small teal planet
+  r.push(R(12,circ(172,22,11)),R(5,circ(169,19,3)));
+  // stars (big enough for a finger)
+  [[80,16,10],[112,12,9],[13,104,9],[12,154,9],[100,190,10],[60,168,9],[190,116,9],[30,190,8]].forEach(([x,y,s],i)=>r.push(R(i%2?11:2,star(x,y,s,s*.42))));
+  // sparkle plus-shapes
+  const plus=(x,y,a,b)=>poly([[x-b,y-b],[x-b,y-a],[x+b,y-a],[x+b,y-b],[x+a,y-b],[x+a,y+b],[x+b,y+b],[x+b,y+a],[x-b,y+a],[x-b,y+b],[x-a,y+b],[x-a,y-b]]);
+  r.push(R(11,plus(70,128,8,3.2)),R(8,plus(186,72,8,3.2)),R(11,plus(116,160,8,3.2)),R(8,plus(106,32,8,3.2)));
+  add('shootingstar','Happy Shooting Star','medium','space',['#1b1f4b','#ffd43b','#ff922b','#f783ac','#74c0fc','#dee2e6','#b197fc','#e599f7','#212529','#ffa8c5','#f8f9fa','#38d9a9'],r)})();
+ // ===== 2026-12-20  Magic Spell Book (Easy, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 purple night,2 cover red,3 page cream,4 page lines,5 star gold,6 sparkle pink,7 sparkle light blue,8 table teal,9 moon
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(9,circ(170,30,16)));
+  r.push(R(8,'M0,164Q100,152 200,164V200H0Z'));
+  // open book: cover, then pages
+  r.push(R(2,'M100,150C80,140 46,136 18,142V78C46,72 80,76 100,88C120,76 154,72 182,78V142C154,136 120,140 100,150Z'));
+  // left page and right page
+  r.push(R(3,'M98,142C80,133 50,130 26,135V84C50,79 80,82 98,92Z'));
+  r.push(R(3,'M102,142C120,133 150,130 174,135V84C150,79 120,82 102,92Z'));
+  // page lines (thick enough)
+  r.push(R(4,'M36,100C52,96 74,97 90,103V109C74,103 52,102 36,106Z'));
+  r.push(R(4,'M36,114C52,110 74,111 90,117V123C74,117 52,116 36,120Z'));
+  r.push(R(4,'M164,100C148,96 126,97 110,103V109C126,103 148,102 164,106Z'));
+  r.push(R(4,'M164,114C148,110 126,111 110,117V123C126,117 148,116 164,120Z'));
+  // big magic star rising from the book
+  r.push(R(5,star(100,52,30,13)));
+  // sparkles
+  [[34,40,10],[166,70,9],[20,110,8],[184,124,8],[60,22,8],[140,24,8]].forEach(([x,y,s],i)=>r.push(R(i%2?6:7,star(x,y,s,s*.42))));
+  // little stars on the table
+  r.push(R(6,star(40,184,9,4)),R(7,star(160,184,9,4)));
+  add('spellbook','Magic Spell Book','easy','fantasy',['#5f3dc4','#e03131','#fff4d6','#d0bfff','#ffd43b','#f783ac','#74c0fc','#8ce99a','#f8f9fa'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
