@@ -4092,6 +4092,98 @@
   r.push(R(6,star(40,184,9,4)),R(7,star(160,184,9,4)));
   add('spellbook','Magic Spell Book','easy','fantasy',['#5f3dc4','#e03131','#fff4d6','#d0bfff','#ffd43b','#f783ac','#74c0fc','#8ce99a','#f8f9fa'],r)})();
 
+
+ // ===== 2026-12-21  Happy Moon Buggy (Easy, Space) =====
+ (function(){const r=[];
+  // palette: 1 navy sky,2 moon ground,3 crater,4 yellow,5 purple planet,6 buggy orange,7 wheel dark,8 light gray,9 teal,10 pink
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  r.push(R(1,rect(0,0,200,200)));
+  // stars
+  [[22,24,7],[70,14,5.5],[118,30,6],[186,60,6],[14,80,5.5],[60,70,5],[150,14,5.5]].forEach(([x,y,s],i)=>r.push(R(i%2?8:4,star(x,y,s,s*.42))));
+  // planet with ring
+  r.push(R(9,poly(rell(162,44,30,9,-.3,0,6.2832))));
+  r.push(R(5,circ(162,44,17)));
+  r.push(R(9,poly(rell(162,44,30,9,-.3,0,3.1416).concat(rell(162,44,20,4.5,-.3,3.1416,0)))));
+  // moon ground
+  r.push(R(2,'M0,146Q60,134 120,144T200,138V200H0Z'));
+  r.push(R(3,ell(30,182,14,6)),R(3,ell(166,176,16,7)),R(3,ell(104,190,12,5)));
+  // antenna with star (behind the body top)
+  r.push(R(8,rect(49,84,5.5,40)));
+  r.push(R(4,star(51.75,78,10,4.4)));
+  // roll bar behind the seat
+  r.push(R(8,'M84,112V84Q84,76 92,76H110Q118,76 118,84V112H110V86Q110,84 108,84H94Q92,84 92,86V112Z'));
+  // seat
+  r.push(R(9,rr(58,92,22,30,6)));
+  // steering column + wheel
+  // buggy body: low chassis with a raised hood at the front (right)
+  r.push(R(6,'M40,128Q40,118 50,118H118L126,106Q128,102 134,102H154Q164,102 164,112V140Q164,150 154,150H50Q40,150 40,140Z'));
+  // side stripe
+  r.push(R(4,rr(48,132,106,7,3)));
+  // headlight on the hood front
+  r.push(R(4,circ(158,112,4.5)));
+  // steering column + wheel (in front of the hood)
+  r.push(R(8,poly([[132,122],[138,122],[136,93],[130,95]])));
+  r.push(R(7,poly(rell(133,91,11,4.5,-.35,0,6.2832))));
+  // wheels
+  const wheel=(x)=>{r.push(R(7,circ(x,160,19)),R(8,circ(x,160,9)),R(7,circ(x,160,3.6)))};
+  wheel(62);wheel(142);
+  add('moonbuggy','Happy Moon Buggy','easy','space',['#1b1f4b','#ced4da','#adb5bd','#ffd43b','#b197fc','#ff922b','#343a40','#f1f3f5','#22b8cf'],r)})();
+
+
+ // ===== 2026-12-21  Happy Panda & Bamboo (Hard, Animals) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 grass,3 hill,4 sun,5 cloud,6 panda white,7 panda black,8 bamboo green,9 bamboo light,10 leaf,11 pink,12 yellow,13 cheek,14 lavender
+  const cloud=(x,y,s)=>{r.push(R(5,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(4,circ(100,24,14)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(4,poly([[100+17*Math.cos(a-.16),24+17*Math.sin(a-.16)],[100+25*Math.cos(a),24+25*Math.sin(a)],[100+17*Math.cos(a+.16),24+17*Math.sin(a+.16)]])))}
+  cloud(40,26,.8);cloud(164,28,.8);
+  r.push(R(3,'M0,130Q50,112 100,128T200,120V200H0Z'));
+  r.push(R(2,'M0,160Q100,150 200,160V200H0Z'));
+  // bamboo stalks (behind panda): segments separated by node bands
+  const stalk=(x,w,top)=>{const segs=[];let y=200;const hs=[26,24,24,24,24,24,24];let i=0;
+   while(y>top+4){const h=Math.min(hs[i%hs.length],y-top);const c=(i%2)?9:8;r.push(R(c,rect(x,y-h,w,h)));segs.push([y-h,y]);y-=h;
+    if(y>top+6){r.push(R(10,rect(x-1.5,y-2.5,w+3,5)));y-=5}i++}
+   return segs};
+  stalk(8,11,18);stalk(28,10,40);stalk(164,11,22);stalk(184,10,46);
+  // leaves
+  const leaf=(x,y,rot,c)=>r.push(R(c,poly(rell(x,y,11,4,rot,0,6.2832))));
+  leaf(24,30,-.6,10);leaf(30,44,.5,8);leaf(6,60,.6,8);leaf(24,76,-.5,10);leaf(4,104,.5,10);leaf(26,116,-.6,8);
+  leaf(160,34,.6,10);leaf(154,50,-.5,8);leaf(196,66,-.6,8);leaf(176,82,.5,10);leaf(196,110,-.5,10);leaf(174,124,.6,8);
+  leaf(46,22,.3,8);leaf(150,16,-.3,10);
+  // ---- panda sitting, front view ----
+  // legs
+  r.push(R(7,ell(70,172,20,13)),R(7,ell(130,172,20,13)));
+  r.push(R(13,ell(70,174,8,5.5)),R(13,ell(130,174,8,5.5)));
+  // arms (behind body)
+  r.push(R(7,poly(rell(58,136,12,24,.35,0,6.2832))),R(7,poly(rell(142,136,12,24,-.35,0,6.2832))));
+  // body
+  r.push(R(6,ell(100,138,40,36)));
+  // held bamboo piece across the belly
+  r.push(R(9,poly(rell(100,142,34,5.5,-.12,0,6.2832))));
+  r.push(R(10,poly(rell(88,143.5,2.6,6,-.12,0,6.2832))),R(10,poly(rell(114,140.5,2.6,6,-.12,0,6.2832))));
+  // paws holding it
+  r.push(R(7,circ(76,144,9)),R(7,circ(124,140,9)));
+  // ears
+  r.push(R(7,circ(72,52,13)),R(7,circ(128,52,13)));
+  // head
+  r.push(R(6,circ(100,78,34)));
+  // eye patches
+  r.push(R(7,poly(rell(86,76,10,13,-.5,0,6.2832))),R(7,poly(rell(114,76,10,13,.5,0,6.2832))));
+  r.push(R(6,circ(88,76,4)),R(7,circ(88.5,76.5,2.4)));
+  r.push(R(6,circ(112,76,4)),R(7,circ(111.5,76.5,2.4)));
+  // nose and smile
+  r.push(R(7,ell(100,92,6,4)));
+  r.push(R(7,'M90,99Q95,106 100,100Q105,106 110,99Q106,110 100,106Q94,110 90,99Z'));
+  // cheeks
+  r.push(R(13,ell(76,94,6,3.6)),R(13,ell(124,94,6,3.6)));
+  // flowers
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.4)))}r.push(R(12,circ(x,y,2.8)))};
+  fl(20,188,11);fl(180,188,14);fl(44,192,14);fl(156,192,11);
+  // grass tufts
+  [[10,172],[190,170],[36,170],[166,172]].forEach(([x,y])=>r.push(R(8,poly([[x-5,y+8],[x-2,y-4],[x,y+4],[x+3,y-6],[x+5,y+8]]))));
+  add('panda','Happy Panda & Bamboo','hard','animals',['#a5d8ff','#8ce99a','#69db7c','#ffd43b','#ffffff','#f8f9fa','#343a40','#2f9e44','#51cf66','#94d82d','#f783ac','#ffe066','#ffa8c5','#b197fc'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
