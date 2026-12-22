@@ -4184,6 +4184,96 @@
   [[10,172],[190,170],[36,170],[166,172]].forEach(([x,y])=>r.push(R(8,poly([[x-5,y+8],[x-2,y-4],[x,y+4],[x+3,y-6],[x+5,y+8]]))));
   add('panda','Happy Panda & Bamboo','hard','animals',['#a5d8ff','#8ce99a','#69db7c','#ffd43b','#ffffff','#f8f9fa','#343a40','#2f9e44','#51cf66','#94d82d','#f783ac','#ffe066','#ffa8c5','#b197fc'],r)})();
 
+ // ===== 2026-12-22  Happy Koala Tree (Medium, Animals) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 grass,3 hill,4 sun,5 cloud,6 trunk,7 trunk dark,8 koala gray,9 koala light,10 ear pink,11 leaf,12 leaf light,13 flower pink,14 flower yellow
+  const cloud=(x,y,s)=>{r.push(R(5,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const leaf=(x,y,rot,c)=>r.push(R(c,poly(rell(x,y,12,4.5,rot,0,6.2832))));
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(4,circ(124,26,13)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;r.push(R(4,poly([[124+16*Math.cos(a-.16),26+16*Math.sin(a-.16)],[124+23*Math.cos(a),26+23*Math.sin(a)],[124+16*Math.cos(a+.16),26+16*Math.sin(a+.16)]])))}
+  cloud(168,60,.65);cloud(24,22,.7);
+  r.push(R(3,'M0,150Q50,136 100,148T200,142V200H0Z'));
+  r.push(R(2,'M0,172Q100,164 200,172V200H0Z'));
+  // tree trunk (behind koala) with bark stripes
+  r.push(R(6,'M22,200V40Q22,30 32,30H44Q54,30 54,40V200Z'));
+  r.push(R(7,rect(30,60,5,40)),R(7,rect(40,120,5,46)),R(7,rect(30,170,5,26)));
+  // side branches with leaf clusters
+  r.push(R(6,poly([[50,70],[78,50],[82,56],[52,78]])));
+  r.push(R(6,poly([[24,110],[2,96],[4,90],[26,102]])));
+  leaf(84,42,-.5,11);leaf(76,28,.4,12);leaf(96,34,.2,12);
+  leaf(10,84,-.6,12);leaf(6,120,.5,11);
+  // koala ears (behind head)
+  r.push(R(8,circ(66,74,19)),R(8,circ(134,74,19)));
+  r.push(R(10,circ(66,75,11.5)),R(10,circ(134,75,11.5)));
+  // body + arms + legs
+  r.push(R(8,ell(100,146,34,36)));
+  r.push(R(8,ell(66,140,11,20)),R(8,ell(134,140,11,20)));
+  r.push(R(8,ell(78,178,14,9)),R(8,ell(122,178,14,9)));
+  // belly
+  r.push(R(9,ell(100,152,19,22)));
+  // head
+  r.push(R(8,ell(100,98,36,32)));
+  r.push(R(9,ell(100,112,20,14)));
+  // nose
+  r.push(R(7,ell(100,104,8,11)));
+  // eyes
+  r.push(R(7,circ(84,92,3.8)),R(7,circ(116,92,3.8)));
+  // mouth smile
+  r.push(R(7,'M92,119Q100,128 108,119Q100,123.5 92,119Z'));
+  // cheeks
+  r.push(R(10,ell(76,104,5,3.2)),R(10,ell(124,104,5,3.2)));
+  // branch in front of koala lap
+  r.push(R(6,'M0,160Q60,154 120,160T200,156V172Q140,176 80,170T0,174Z'));
+  leaf(176,150,-.5,11);leaf(188,164,.4,12);leaf(20,150,.5,12);
+  // flowers on grass
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.4*Math.cos(a),y+4.4*Math.sin(a),3.5)))}r.push(R(14,circ(x,y,2.9)))};
+  fl(24,190,13);fl(176,190,13);
+  add('koala','Happy Koala Tree','medium','animals',['#a5d8ff','#8ce99a','#69db7c','#ffd43b','#ffffff','#a0714f','#6b4a33','#9aa5b1','#e9ecef','#ffa8c5','#51cf66','#94d82d','#f783ac','#ffe066'],r)})();
+
+
+ // ===== 2026-12-22  Happy Canoe Lake (Medium, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 hill,5 pine,6 trunk,7 water,8 wave,9 canoe red,10 canoe dark,11 inside tan,12 paddle,13 reed,14 yellow
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const pine=(x,b,s)=>{
+   r.push(R(5,poly([[x,b-46*s],[x+13*s,b-26*s],[x-13*s,b-26*s]])));
+   r.push(R(5,poly([[x,b-36*s],[x+17*s,b-14*s],[x-17*s,b-14*s]])));
+   r.push(R(5,poly([[x,b-26*s],[x+21*s,b-4*s],[x-21*s,b-4*s]])))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(172,26,13)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[172+16*Math.cos(a-.16),26+16*Math.sin(a-.16)],[172+23*Math.cos(a),26+23*Math.sin(a)],[172+16*Math.cos(a+.16),26+16*Math.sin(a+.16)]])))}
+  cloud(40,24,.8);cloud(104,16,.6);
+  // hills and shore
+  r.push(R(4,'M0,78Q40,50 84,74Q120,54 160,76Q180,66 200,74V120H0Z'));
+  pine(22,104,.9);pine(60,106,.75);pine(150,106,.85);pine(184,104,.7);
+  r.push(R(6,'M0,104Q100,98 200,104V116H0Z'));
+  // water
+  r.push(R(7,rect(0,114,200,86)));
+  // waves
+  const wave=(x,y,w)=>r.push(R(8,poly([[x,y],[x+w*.25,y-3],[x+w*.5,y],[x+w*.75,y+3],[x+w,y],[x+w,y+4],[x+w*.75,y+7],[x+w*.5,y+4],[x+w*.25,y+1],[x,y+4]])));
+  wave(8,128,30);wave(160,126,32);wave(14,186,34);wave(150,188,36);wave(84,192,32);
+  // paddle (see below)
+  // canoe hull: pointed both ends
+  r.push(R(9,'M14,140Q60,128 100,130Q140,128 186,140Q170,176 100,180Q30,176 14,140Z'));
+  // rim
+  r.push(R(10,'M14,140Q60,128 100,130Q140,128 186,140Q180,146 170,146Q140,136 100,138Q60,136 30,146Q20,146 14,140Z'));
+  // inside
+  r.push(R(11,'M30,145Q60,136 100,138Q140,136 170,145Q150,160 100,162Q50,160 30,145Z'));
+  // seats
+  r.push(R(12,rect(62,144,8,14)));
+  r.push(R(12,rect(130,144,8,14)));
+  // stripe on hull
+  r.push(R(14,'M26,160Q100,176 174,160Q172,166 164,168Q100,182 36,168Q28,166 26,160Z'));
+  r.push(R(12,poly([[30,124],[32,118],[172,176],[170,182]])));
+  r.push(R(12,poly(rell(24,118,12,6.5,-.38,0,6.2832))));
+  r.push(R(12,poly(rell(177,182,12,6.5,-.38,0,6.2832))));
+  // reeds
+  const reed=(x,y)=>{r.push(R(13,rect(x-1.5,y-26,3,26)));r.push(R(12,ell(x,y-30,3.2,7)))};
+  reed(8,196);reed(16,198);reed(190,196);
+  add('canoelake','Happy Canoe Lake','medium','vehicles',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#2f9e44','#8d5524','#4dabf7','#74c0fc','#e03131','#a51111','#ffe8cc','#b06a2c','#51cf66','#ffe066'],r)})();
+
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
