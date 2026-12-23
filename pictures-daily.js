@@ -4274,6 +4274,115 @@
   add('canoelake','Happy Canoe Lake','medium','vehicles',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#2f9e44','#8d5524','#4dabf7','#74c0fc','#e03131','#a51111','#ffe8cc','#b06a2c','#51cf66','#ffe066'],r)})();
 
 
+
+ // ===== 2026-12-23  Happy Polar Bear Family (Hard, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 night sky,2 snow,3 ice,4 ice dark,5 aurora green,6 aurora teal,7 aurora purple,8 moon/star,9 bear white,10 bear shade,11 dark,12 scarf red,13 scarf yellow,14 cheek pink,15 present blue
+  const ribbon=(x0,x1,top,amp,ph,th,N)=>{const A=[],B=[];for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=top+amp*Math.sin(x/22+ph);A.push([x,y]);B.push([x,y+th])}return poly(A.concat(B.reverse()))};
+  r.push(R(1,rect(0,0,200,200)));
+  // moon + stars (kept clear of the aurora ribbons)
+  r.push(R(8,circ(30,24,13)));
+  [[64,14],[94,10],[126,14],[152,10],[178,20],[186,88],[14,90],[36,93]].forEach(([x,y],i)=>r.push(R(8,star(x,y,i%3?5.5:7,i%3?2.5:3.2))));
+  // aurora: 3 ribbons across the sky, each split into 5 pieces
+  [[5,0,36],[6,1.2,52],[7,2.4,68]].forEach(([c,ph,top])=>{
+   for(let j=0;j<5;j++){r.push(R(c,ribbon(j*40,(j+1)*40,top,5,ph,9,8)))}});
+  // snow ground and frozen pond
+  r.push(R(2,'M0,112Q50,100 100,110T200,106V200H0Z'));
+  r.push(R(3,'M0,178Q40,170 90,178T200,174V200H0Z'));
+  r.push(R(4,ell(30,191,16,4)),R(4,ell(170,193,18,4)),R(4,ell(100,196,14,3.5)));
+  // ice chunks (behind bears)
+  const chunk=(x,y,w,h)=>{r.push(R(3,poly([[x,y+h],[x+w*.1,y+h*.55],[x+w*.3,y+h*.15],[x+w*.5,y],[x+w*.72,y+h*.3],[x+w*.92,y+h*.6],[x+w,y+h]])));r.push(R(2,poly([[x+w*.3,y+h*.15],[x+w*.5,y],[x+w*.72,y+h*.3],[x+w*.56,y+h*.36],[x+w*.42,y+h*.3]])))};
+  chunk(2,112,28,26);chunk(170,110,29,28);
+  // present on the snow (left)
+  r.push(R(15,rect(6,156,26,26)));
+  r.push(R(13,rect(16,156,6,26)),R(13,rect(6,165,26,5)));
+  r.push(R(13,poly(rell(14,152,6,3.6,-.5,0,6.2832))),R(13,poly(rell(24,152,6,3.6,.5,0,6.2832))));
+  // ---- mama polar bear sitting, front view ----
+  // arms (behind body)
+  r.push(R(9,poly(rell(48,142,10,22,.3,0,6.2832))),R(9,poly(rell(112,142,10,22,-.3,0,6.2832))));
+  // legs / feet
+  r.push(R(9,ell(62,174,15,9)),R(9,ell(98,174,15,9)));
+  r.push(R(10,ell(62,176,7,4.2)),R(10,ell(98,176,7,4.2)));
+  // body
+  r.push(R(9,ell(80,146,32,30)));
+  r.push(R(10,ell(80,154,17,17)));
+  // ears
+  r.push(R(9,circ(58,86,9)),R(9,circ(102,86,9)));
+  r.push(R(14,circ(58,86,4.6)),R(14,circ(102,86,4.6)));
+  // head
+  r.push(R(9,circ(80,104,27)));
+  // eyes
+  r.push(R(11,circ(70,99,3.2)),R(11,circ(90,99,3.2)));
+  // muzzle, nose, smile
+  r.push(R(10,ell(80,114,12,8.5)));
+  r.push(R(11,ell(80,109,4.6,3.4)));
+  r.push(R(11,'M73,117Q80,124 87,117Q80,120.5 73,117Z'));
+  // cheeks
+  r.push(R(14,ell(62,110,4.6,3)),R(14,ell(98,110,4.6,3)));
+  // scarf
+  r.push(R(12,'M56,126Q80,138 104,126L105,135Q80,147 55,135Z'));
+  r.push(R(12,poly([[88,138],[97,136],[100,158],[90,159]])));
+  r.push(R(13,rect(89.5,147,9.5,4)));
+  // ---- cub sitting (right) ----
+  r.push(R(9,poly(rell(134,152,7,15,.3,0,6.2832))),R(9,poly(rell(182,152,7,15,-.3,0,6.2832))));
+  r.push(R(9,ell(146,174,11,7)),R(9,ell(172,174,11,7)));
+  r.push(R(10,ell(146,175.5,5,3.2)),R(10,ell(172,175.5,5,3.2)));
+  r.push(R(9,ell(159,152,23,22)));
+  r.push(R(10,ell(159,158,11,11)));
+  r.push(R(9,circ(147,112,6.5)),R(9,circ(171,112,6.5)));
+  r.push(R(14,circ(147,112,3.3)),R(14,circ(171,112,3.3)));
+  r.push(R(9,circ(159,126,19)));
+  r.push(R(11,circ(152,122,2.7)),R(11,circ(166,122,2.7)));
+  r.push(R(10,ell(159,133,8.5,6)));
+  r.push(R(11,ell(159,129.5,3.6,2.7)));
+  r.push(R(11,'M154,135Q159,140 164,135Q159,137.5 154,135Z'));
+  r.push(R(14,ell(146,130,3.6,2.3)),R(14,ell(172,130,3.6,2.3)));
+  // cub scarf
+  r.push(R(13,'M142,142Q159,151 176,142L176,149Q159,158 142,149Z'));
+  // snowflakes
+  [[40,128],[124,118],[192,150],[12,144],[124,190]].forEach(([x,y])=>r.push(R(3,star(x,y,5.5,2.4))));
+  add('polarbears','Happy Polar Bear Family','hard','holidays',['#1c2a5e','#f1f3f5','#a5d8ff','#74c0fc','#69db7c','#63e6be','#b197fc','#fff3bf','#ffffff','#dee2e6','#212529','#e03131','#ffd43b','#ffa8c5','#4dabf7'],r)})();
+
+ // ===== 2026-12-23  Happy Windmill Meadow (Medium, Nature) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 hill,5 grass,6 tower,7 tower shade,8 roof,9 blade,10 blade stripe,11 door,12 window,13 flower pink,14 flower yellow
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(26,26,13)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[26+16*Math.cos(a-.16),26+16*Math.sin(a-.16)],[26+23*Math.cos(a),26+23*Math.sin(a)],[26+16*Math.cos(a+.16),26+16*Math.sin(a+.16)]])))}
+  cloud(150,24,.8);cloud(96,16,.55);
+  r.push(R(4,'M0,120Q50,100 100,116T200,108V200H0Z'));
+  r.push(R(5,'M0,146Q100,136 200,146V200H0Z'));
+  // windmill blades (behind tower hub): 4 lattice blades, each = arm + cross bars
+  const cx=100,cy=84;
+  const blade=(ang)=>{const c=Math.cos(ang),s=Math.sin(ang),P=(u,v)=>[cx+u*c-v*s,cy+u*s+v*c];
+   r.push(R(9,poly([P(10,-3),P(62,-7),P(62,7),P(10,3)])));
+   for(let k=0;k<3;k++){const u=22+k*14;r.push(R(10,poly([P(u,-6.2-k*.2),P(u+4.5,-6.4-k*.2),P(u+4.5,6.4+k*.2),P(u,6.2+k*.2)])))}};
+  [0,1,2,3].forEach(k=>blade(k*Math.PI/2+Math.PI/4));
+  // tower
+  r.push(R(6,poly([[80,186],[86,96],[114,96],[120,186]])));
+  // tower bands
+  r.push(R(7,poly([[82.4,160],[117.6,160],[118.2,168],[81.8,168]])));
+  r.push(R(7,poly([[84.2,132],[115.8,132],[116.3,139],[83.7,139]])));
+  // roof cap
+  r.push(R(8,poly([[80,98],[100,74],[120,98]])));
+  // hub
+  r.push(R(8,circ(cx,cy,7)));
+  r.push(R(11,circ(cx,cy,3.2)));
+  // door
+  r.push(R(11,'M92,186V170Q92,162 100,162Q108,162 108,170V186Z'));
+  // windows
+  r.push(R(12,rect(95,112,10,11)));
+  r.push(R(12,rect(95,143,10,10)));
+  // flowers
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.4*Math.cos(a),y+4.4*Math.sin(a),3.5)))}r.push(R(c==13?14:13,circ(x,y,2.9)))};
+  r.push(R(5,rect(22,176,3,16)));
+  fl(23,172,13);
+  fl(48,186,14);fl(156,184,13);fl(178,170,14);fl(136,192,14);
+  // bushes
+  r.push(R(4,'M54,192Q53,184 60,184Q62,178 69,181Q76,179 77,186Q80,191 74,192Z'),R(4,'M139,166Q138,159 145,159Q147,153 153,156Q160,154 161,160Q164,165 158,166Z'));
+  add('windmill','Happy Windmill Meadow','medium','nature',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#f1f3f5','#ced4da','#e8590c','#ffe8cc','#d9480f','#8d5524','#4dabf7','#f783ac','#ffe066'],r)})();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
