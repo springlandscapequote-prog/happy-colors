@@ -4492,6 +4492,84 @@
   fl(60,160,14);fl(140,160,8);
   add('easterbasket','Happy Easter Egg Basket','medium','holidays',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#d9a05b','#a0673a','#ffa8c5','#74c0fc','#ffe066','#b197fc','#69db7c','#fff0f6','#f06595'],r)})();
 
+ // ===== 2026-12-25  Happy Airplane Flight (Hard, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 hill,5 hill dark,6 plane body,7 stripe/tail,8 wing,9 window,10 dark,11 flower pink,12 flower purple,13 orange accent,14 cream,15 flower yellow,16 star
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.2)))}r.push(R(15,circ(x,y,2.6)))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(26,26,12)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[26+15*Math.cos(a-.15),26+15*Math.sin(a-.15)],[26+21*Math.cos(a),26+21*Math.sin(a)],[26+15*Math.cos(a+.15),26+15*Math.sin(a+.15)]])))}
+  cloud(96,20,.75);cloud(168,30,.7);cloud(24,70,.55);cloud(176,78,.5);
+  [[62,50],[128,46],[150,62],[40,128],[186,118]].forEach(([x,y])=>r.push(R(16,star(x,y,7,3.2))));
+  r.push(R(4,'M0,150Q40,134 90,148T200,142V200H0Z'));
+  r.push(R(5,'M0,176Q60,168 120,176T200,172V200H0Z'));
+  fl(18,188,11);fl(52,190,12);fl(100,190,11);fl(148,190,12);fl(184,188,11);
+  // bushes on the back hill
+  [[30,160],[170,158]].forEach(([x,y])=>{r.push(R(5,circ(x-7,y+2,7)),R(5,circ(x+7,y+2,7)),R(5,circ(x,y-3,8)))});
+  r.push(R(8,poly([[92,92],[70,60],[86,58],[112,90]])));
+  r.push(R(7,poly([[40,92],[26,56],[42,54],[60,90]])));
+  r.push(R(8,poly([[44,104],[22,100],[24,110],[46,112]])));
+  r.push(R(8,poly([[84,112],[104,150],[124,148],[110,110]])));
+  r.push(R(13,poly([[92,128],[113,126],[116,133],[95,135]])));
+  r.push(R(10,rect(80,116,5,14)),R(10,rect(118,116,5,14)));
+  r.push(R(10,circ(82.5,134,6.5)),R(10,circ(120.5,134,6.5)));
+  r.push(R(14,circ(82.5,134,3)),R(14,circ(120.5,134,3)));
+  r.push(R(6,'M40,104C40,90 52,86 70,86H132C150,86 164,92 166,102C167,112 156,120 140,120H66C50,120 40,116 40,104Z'));
+  r.push(R(7,'M41,108H165C163,112 158,115 152,116H46C43,114 41,111 41,108Z'));
+  r.push(R(13,poly([[31,66],[45,64],[47,70],[29,72]])));
+  [76,92,108].forEach(x=>r.push(R(9,rr(x-5,93,10,10,3))));
+  r.push(R(9,'M124,92H136C142,92 146,96 146,101H124Z'));
+  // door
+  r.push(R(13,rr(58,92,10,22,3)));
+  // face on the nose
+  r.push(R(10,circ(154,95,2.6)));
+  r.push(R(11,circ(149,102,2.8)));
+  r.push(R(10,'M152,104Q157,110 163,103L161,102.5Q157,107 154,103Z'));
+  r.push(R(13,poly(rell(168,100,4.5,20,0.25,0,2*Math.PI))));
+  r.push(R(10,circ(168,100,4)));
+  add('airplane','Happy Airplane Flight','hard','vehicles',['#8fd3ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#ff6b6b','#ffe066','#4dabf7','#1c7ed6','#343a40','#ffa8c5','#b197fc','#ff922b','#fff3bf','#fab005','#fff9db'],r);
+ })();
+ // ===== 2026-12-25  Happy Wishing Well (Medium, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 grass,5 grass dark,6 stone,7 stone dark/mortar,8 roof,9 wood,10 water,11 bucket,12 flower pink,13 flower yellow,14 sparkle
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.2)))}r.push(R(13,circ(x,y,2.6)))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(28,28,12)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[28+15*Math.cos(a-.15),28+15*Math.sin(a-.15)],[28+21*Math.cos(a),28+21*Math.sin(a)],[28+15*Math.cos(a+.15),28+15*Math.sin(a+.15)]])))}
+  cloud(112,20,.8);cloud(172,44,.6);
+  r.push(R(14,star(62,56,7,3.2)),R(14,star(176,104,7,3.2)),R(14,star(28,82,6.5,3)));
+  r.push(R(4,'M0,146Q50,136 100,146T200,140V200H0Z'));
+  r.push(R(5,'M0,178Q100,170 200,178V200H0Z'));
+  // posts
+  r.push(R(9,rect(58,62,9,70)),R(9,rect(133,62,9,70)));
+  // cross beam with crank
+  r.push(R(9,rect(56,84,88,7)));
+  // roof
+  r.push(R(8,poly([[100,28],[40,70],[160,70]])));
+  r.push(R(7,poly([[100,30],[90,40],[110,40]])));
+  r.push(R(7,rect(38,68,124,8)));
+  // well body
+  r.push(R(7,rect(52,112,96,66)));
+  for(let row=0;row<3;row++){const y=116+row*20;
+    const xs=row%2?[56,78,100,122]:[56,75,94,113,132];
+    const w=row%2?20:17;
+    xs.forEach(x=>r.push(R(6,rr(x,y,w,16,3))));
+  }
+  // rim and water
+  r.push(R(6,ell(100,112,50,12)));
+  r.push(R(10,ell(100,112,38,7.5)));
+  // rope and bucket hanging from the beam
+  r.push(R(9,rect(97,91,6,14)));
+  r.push(R(11,poly([[88,106],[112,106],[109,124],[91,124]])));
+  r.push(R(7,rect(87,104,26,5)));
+  fl(24,168,12);fl(176,168,12);fl(40,190,12);fl(160,190,12);
+  add('wishingwell','Happy Wishing Well','medium','fantasy',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#ced4da','#868e96','#e64980','#a0673a','#4dabf7','#d9a05b','#ffa8c5','#ffe066','#fff3bf'],r);
+ })();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
