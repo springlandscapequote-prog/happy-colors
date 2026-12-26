@@ -4570,6 +4570,133 @@
   add('wishingwell','Happy Wishing Well','medium','fantasy',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#ced4da','#868e96','#e64980','#a0673a','#4dabf7','#d9a05b','#ffa8c5','#ffe066','#fff3bf'],r);
  })();
 
+ // ===== 2026-12-26  Happy Space Shuttle Orbit (Hard, Space) =====
+ (function(){const r=[];
+  // palette: 1 indigo space, 2 purple nebula, 3 lavender nebula, 4 gold star/flame, 5 cream star, 6 white shuttle/cloud, 7 light gray, 8 navy trim/window, 9 coral red, 10 warm orange, 11 ocean/solar blue, 12 earth green, 13 pink accent, 14 cyan glow, 15 moon yellow
+  const cx=102,cy=98,ang=-0.62,ca=Math.cos(ang),sa=Math.sin(ang);
+  const pt=(x,y)=>[cx+x*ca-y*sa,cy+x*sa+y*ca];
+  const rpoly=a=>poly(a.map(([x,y])=>pt(x,y)));
+  const rcirc=(x,y,rad)=>{const p=pt(x,y);return circ(p[0],p[1],rad);};
+  const star4=(x,y,ro,ri)=>{const a=[];for(let i=0;i<8;i++){const th=i*Math.PI/4,rr=i%2?ri:ro;a.push([x+rr*Math.cos(th),y+rr*Math.sin(th)])}return poly(a);};
+  // 1. space background & nebulae
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,poly(rell(98,84,84,22,-0.5,0,6.2832))));
+  r.push(R(3,poly(rell(44,122,38,14,-0.4,0,6.2832))));
+  r.push(R(3,poly(rell(158,76,34,13,0.45,0,6.2832))));
+  // 2. Earth horizon at bottom-right
+  r.push(R(14,'M68,200Q128,138 200,148L200,156Q130,146 76,200Z'));
+  r.push(R(11,'M76,200Q130,146 200,156V200Z'));
+  r.push(R(12,'M102,190Q118,172 138,178Q142,192 126,198Q110,199 102,190Z'));
+  r.push(R(12,'M160,166Q178,158 194,168Q196,182 180,184Q162,180 160,166Z'));
+  r.push(R(12,'M138,194Q150,186 162,192Q164,199 148,199Z'));
+  r.push(R(6,ell(182,193,12,4.5)));
+  // 3. Ringed planet (top-left)
+  r.push(R(13,poly(rell(36,42,30,9,-0.28,Math.PI,2*Math.PI).concat(rell(36,42,22,5,-0.28,2*Math.PI,Math.PI)))));
+  r.push(R(15,circ(36,42,17)));
+  r.push(R(10,band(36,42,17,34,40)));
+  r.push(R(9,band(36,42,17,45,51)));
+  r.push(R(13,poly(rell(36,42,31,10,-0.28,0,Math.PI).concat(rell(36,42,22,5.5,-0.28,Math.PI,0)))));
+  r.push(R(14,circ(66,24,6)));
+  // 4. Friendly moon with craters (bottom-left)
+  r.push(R(15,circ(28,162,18)));
+  r.push(R(7,circ(21,156,4.2)),R(7,circ(34,166,4.8)),R(7,circ(24,171,3.2)));
+  // 5. Orbiting satellite (top-right)
+  r.push(R(8,rect(142,26,18,14)),R(11,rect(144,28,6.5,10)),R(11,rect(152,28,6.5,10)));
+  r.push(R(8,rect(176,26,18,14)),R(11,rect(178,28,6.5,10)),R(11,rect(186,28,6.5,10)));
+  r.push(R(7,rect(161,25,14,16)));
+  r.push(R(14,circ(168,18,5.5)));
+  r.push(R(4,circ(168,33,3.5)));
+  // 6. Shooting comet (mid-left)
+  r.push(R(14,'M6,88Q24,80 46,84L44,90Q24,88 8,96Z'));
+  r.push(R(4,'M10,96Q28,90 46,90L45,96Q28,97 12,104Z'));
+  r.push(R(9,'M16,104Q32,98 46,96L44,101Q30,104 18,110Z'));
+  r.push(R(4,star(49,90,9,4.5)));
+  r.push(R(6,circ(49,90,3.8)));
+  // 7. Shuttle exhaust clouds & flames (behind shuttle)
+  r.push(R(14,rcirc(-18,64,7)),R(6,rcirc(0,72,8)),R(14,rcirc(18,64,7)));
+  r.push(R(9,rpoly([[-17,38],[-22,55],[-12,56],[-8,38]])));
+  r.push(R(9,rpoly([[8,38],[12,56],[22,55],[17,38]])));
+  r.push(R(9,rpoly([[-9,40],[-12,62],[0,68],[12,62],[9,40]])));
+  r.push(R(10,rpoly([[-6,40],[-7,56],[0,61],[7,56],[6,40]])));
+  r.push(R(4,rpoly([[-3.5,40],[-4,50],[0,54],[4,50],[3.5,40]])));
+  r.push(R(4,rpoly([[-15,40],[-18,50],[-13,50],[-11,40]])));
+  r.push(R(4,rpoly([[11,40],[13,50],[18,50],[15,40]])));
+  // 8. Shuttle delta wings
+  r.push(R(8,rpoly([[-14,-4],[-46,28],[-46,36],[-14,34]])));
+  r.push(R(6,rpoly([[-14,2],[-40,29],[-14,32]])));
+  r.push(R(10,rpoly([[-34,23],[-42,31],[-35,32],[-27,24]])));
+  r.push(R(7,rpoly([[-16,32],[-38,32],[-38,37],[-16,37]])));
+  r.push(R(8,rpoly([[14,-4],[46,28],[46,36],[14,34]])));
+  r.push(R(6,rpoly([[14,2],[40,29],[14,32]])));
+  r.push(R(10,rpoly([[34,23],[42,31],[35,32],[27,24]])));
+  r.push(R(7,rpoly([[16,32],[38,32],[38,37],[16,37]])));
+  // 9. Side boosters
+  r.push(R(6,rpoly([[-22,-14],[-14,-14],[-14,36],[-22,36]])));
+  r.push(R(10,rpoly([[-22,-14],[-18,-25],[-14,-14]])));
+  r.push(R(9,rpoly([[-22,-6],[-14,-6],[-14,0],[-22,0]])));
+  r.push(R(10,rpoly([[-22,22],[-14,22],[-14,28],[-22,28]])));
+  r.push(R(8,rpoly([[-22,36],[-14,36],[-12,41],[-24,41]])));
+  r.push(R(6,rpoly([[14,-14],[22,-14],[22,36],[14,36]])));
+  r.push(R(10,rpoly([[14,-14],[18,-25],[22,-14]])));
+  r.push(R(9,rpoly([[14,-6],[22,-6],[22,0],[14,0]])));
+  r.push(R(10,rpoly([[14,22],[22,22],[22,28],[14,28]])));
+  r.push(R(8,rpoly([[14,36],[22,36],[24,41],[12,41]])));
+  // 10. Main shuttle fuselage & details
+  r.push(R(8,rpoly([[-11,36],[11,36],[14,42],[-14,42]])));
+  r.push(R(6,rpoly([[0,-54],[12,-38],[15,-18],[15,36],[-15,36],[-15,-18],[-12,-38]])));
+  r.push(R(8,rpoly([[0,-54],[8,-43],[-8,-43]])));
+  r.push(R(10,rpoly([[-12,-36],[12,-36],[13,-30],[-13,-30]])));
+  // cockpit windows
+  r.push(R(8,rpoly([[-10,-26],[-2,-26],[-2,-18],[-11,-18]])));
+  r.push(R(8,rpoly([[2,-26],[10,-26],[11,-18],[2,-18]])));
+  // friendly smiling face on fuselage
+  r.push(R(8,rcirc(-6,-10,2.8)),R(8,rcirc(6,-10,2.8)));
+  r.push(R(13,rcirc(-10,-4,3.2)),R(13,rcirc(10,-4,3.2)));
+  r.push(R(8,rpoly([[-5,-4],[-2,-1],[2,-1],[5,-4],[4,-6],[1,-3.5],[-1,-3.5],[-4,-6]])));
+  // payload bay panels & star emblem
+  r.push(R(7,rpoly([[-11,4],[11,4],[11,30],[-11,30]])));
+  r.push(R(11,rpoly([[-9,6],[-2,6],[-2,15],[-9,15]])));
+  r.push(R(11,rpoly([[2,6],[9,6],[9,15],[2,15]])));
+  r.push(R(4,star(pt(0,22)[0],pt(0,22)[1],6.5,3)));
+  // 11. Twinkling stars & sparkles around the cosmos
+  [[96,16,7,4],[124,26,6,5],[188,68,7,4],[178,104,6.5,13],[156,120,6,5],[98,158,6.5,4],[66,176,6,14],[58,150,6,5],[18,68,6,14],[78,44,5.5,13],[188,134,6,4],[84,14,5.5,5]].forEach(([x,y,s,c],i)=>r.push(R(c,i%2?star4(x,y,s,s*.45):star(x,y,s,s*.45))));
+  add('spaceshuttle','Happy Space Shuttle Orbit','hard','space',['#161b40','#432874','#9b5de5','#ffd43b','#fff3bf','#ffffff','#dee2e6','#2b3a67','#ff6b6b','#ff922b','#4dabf7','#51cf66','#f783ac','#66d9e8','#ffe066'],r);
+ })();
+
+ // ===== 2026-12-26  Happy Baby Elephant (Easy, Animals) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 sun/flower center, 3 cloud/toenail, 4 light hill, 5 dark grass, 6 elephant blue-gray, 7 light belly, 8 pink ear/cheek/flower, 9 dark eye, 10 water drop cyan
+  const cloud=(x,y,s)=>R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z');
+  const blossom=(x,y,rad)=>{const pts=[];for(let i=0;i<20;i++){const a=i*Math.PI/10,rr=rad*(0.82+0.2*Math.cos(5*a));pts.push([x+rr*Math.cos(a),y+rr*Math.sin(a)]);}return poly(pts);};
+  // 1. sky, sun, clouds, hills
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(30,28,16)));
+  r.push(cloud(98,22,0.8),cloud(168,24,0.7));
+  r.push(R(4,'M0,142Q52,122 108,138T200,132V200H0Z'));
+  r.push(R(5,'M0,168Q60,156 128,168T200,162V200H0Z'));
+  // 2. baby elephant ears (behind head)
+  r.push(R(6,ell(54,96,28,32)),R(6,ell(146,96,28,32)));
+  r.push(R(8,ell(52,98,17,20)),R(8,ell(148,98,17,20)));
+  // 3. body, belly, legs & toenails
+  r.push(R(6,ell(100,142,38,33)));
+  r.push(R(7,ell(100,148,21,19)));
+  r.push(R(6,'M64,156H88V178A8,8 0 0,1 80,186H72A8,8 0 0,1 64,178Z'));
+  r.push(R(6,'M112,156H136V178A8,8 0 0,1 128,186H120A8,8 0 0,1 112,178Z'));
+  r.push(R(3,ell(76,181,9,4.5)),R(3,ell(124,181,9,4.5)));
+  // 4. head, face, curled happy trunk
+  r.push(R(6,circ(100,92,33)));
+  r.push(R(9,circ(86,88,4.2)),R(9,circ(114,88,4.2)));
+  r.push(R(8,circ(75,99,5.5)),R(8,circ(125,99,5.5)));
+  r.push(R(6,'M92,102C92,120 112,130 136,120C154,112 162,96 160,76L149,78C150,92 144,104 130,110C116,115 106,109 106,99Z'));
+  // 5. cheerful water droplets spraying into open sky above trunk
+  r.push(R(10,'M160,66Q154,55 160,46Q166,55 160,66Z'));
+  r.push(R(10,'M180,72Q176,61 184,54Q188,65 180,72Z'));
+  r.push(R(10,'M142,56Q136,47 140,38Q148,45 142,56Z'));
+  // 6. three scalloped meadow flowers
+  [[24,178],[174,178],[100,188]].forEach(([x,y])=>{r.push(R(8,blossom(x,y,10)),R(2,circ(x,y,3.8)));});
+  add('babyelephant','Happy Baby Elephant','easy','animals',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#8ea8c3','#b8cde0','#ffa8c5','#2b3a4a','#4dabf7'],r);
+ })();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
