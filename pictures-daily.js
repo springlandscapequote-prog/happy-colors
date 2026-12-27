@@ -4697,6 +4697,97 @@
   add('babyelephant','Happy Baby Elephant','easy','animals',['#a5d8ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#8ea8c3','#b8cde0','#ffa8c5','#2b3a4a','#4dabf7'],r);
  })();
 
+ // ===== 2026-12-27  Happy Monster Truck (Hard, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 grass,5 grass dark,6 truck orange,7 truck dark orange,8 yellow,9 window blue,10 dark,11 tire,12 silver,13 red,14 pink,15 purple
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.2)))}r.push(R(8,circ(x,y,2.6)))};
+  // 1. sky, sun with rays, clouds, sparkle stars
+  r.push(R(1,rect(0,0,200,200)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[26+15*Math.cos(a-.16),26+15*Math.sin(a-.16)],[26+22*Math.cos(a),26+22*Math.sin(a)],[26+15*Math.cos(a+.16),26+15*Math.sin(a+.16)]])))}
+  r.push(R(2,circ(26,26,13)));
+  cloud(104,20,.75);cloud(170,26,.65);
+  [[64,44],[150,52],[186,70],[14,66]].forEach(([x,y])=>r.push(R(8,star(x,y,6.5,3))));
+  // 2. hills and dirt track
+  r.push(R(4,'M0,146Q50,132 100,144T200,140V200H0Z'));
+  r.push(R(5,'M0,172Q60,164 120,172T200,168V200H0Z'));
+  fl(16,188,14);fl(60,190,15);fl(140,190,14);fl(184,188,15);
+  // 3. pennant flags on the truck bed (behind cab)
+  r.push(R(12,rect(49,30,5,50)),R(12,rect(65.5,36,5,44)));
+  r.push(R(13,poly([[54,31],[72,38],[54,45]])));
+  r.push(R(8,poly([[69.5,37],[86,43],[69.5,49]])));
+  // 4. exhaust stacks behind the cab
+  r.push(R(12,rr(44,44,7,40,2)),R(12,rr(56,48,7,36,2)));
+  // 5. truck body
+  r.push(R(6,'M30,84Q30,76 40,76H160Q174,76 176,90V118Q176,126 166,126H40Q30,126 30,116Z'));
+  // bed side panel
+  r.push(R(7,rr(36,84,34,32,4)));
+  // yellow side stripe
+  r.push(R(8,'M74,104H172Q175,104 175,108V112H74Z'));
+  // cab
+  r.push(R(6,'M80,78V52Q80,44 90,44H124Q134,44 136,54L146,78Z'));
+  // side window
+  r.push(R(9,'M87,72V56Q87,51 93,51H120Q126,51 127,56L133,72Z'));
+  // door
+  r.push(R(7,rr(88,80,40,34,4)));
+  r.push(R(12,rr(117,87,10,5.5,2.5)));
+  // front grille and headlights
+  r.push(R(12,rr(150,84,22,16,3)));
+  [88.5,95].forEach(y=>r.push(R(10,rect(153,y-2.5,16,5))));
+  r.push(R(8,circ(160,108,5)));
+  // bumper
+  r.push(R(12,rr(146,118,32,8,3)));
+  // smiling face on the door
+  r.push(R(10,circ(98,90,3)),R(10,circ(114,90,3)));
+  r.push(R(14,circ(92,97,3)),R(14,circ(120,97,3)));
+  r.push(R(10,'M99,98Q106,106 113,98L111,97Q106,102.5 101,97Z'));
+  // 6. monster wheels
+  [[66,140],[142,140]].forEach(([cx,cy])=>{
+   for(let i=0;i<10;i++){const a=i*Math.PI/5;const c=Math.cos(a),s=Math.sin(a);
+    const P=(rad,t)=>[cx+rad*c-t*s,cy+rad*s+t*c];
+    r.push(R(10,poly([P(30,-4.2),P(40,-4.2),P(40,4.2),P(30,4.2)])));}
+   r.push(R(11,circ(cx,cy,33)));
+   r.push(R(12,circ(cx,cy,18)));
+   r.push(R(7,circ(cx,cy,10)));
+   r.push(R(8,circ(cx,cy,4.5)));
+  });
+  add('monstertruck','Happy Monster Truck','hard','vehicles',['#8fd3ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#ff922b','#e8590c','#ffe066','#4dabf7','#212529','#495057','#ced4da','#e03131','#ffa8c5','#b197fc'],r);
+ })();
+ // ===== 2026-12-27  Happy Nutcracker Toy (Easy, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 wall,2 snow floor,3 red,4 gold,5 dark,6 blue,7 skin,8 white,9 green,10 pink
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,'M0,168Q50,160 100,168T200,164V200H0Z'));
+  // snowflakes
+  [[24,30],[176,34],[20,110],[180,112]].forEach(([x,y])=>r.push(R(8,star(x,y,8,3.6))));
+  // presents
+  r.push(R(9,rr(14,146,34,30,3)),R(3,rect(28,146,6,30)),R(3,ell(24,144,7,4)),R(3,ell(38,144,7,4)));
+  r.push(R(6,rr(154,150,32,26,3)),R(4,rect(167,150,6,26)),R(4,ell(163,148,6.5,4)),R(4,ell(177,148,6.5,4)));
+  // legs and boots
+  r.push(R(6,rect(84,132,13,34)),R(6,rect(103,132,13,34)));
+  r.push(R(5,rr(78,160,21,14,4)),R(5,rr(101,160,21,14,4)));
+  // arms
+  r.push(R(3,rr(58,86,16,44,7)),R(3,rr(126,86,16,44,7)));
+  r.push(R(8,circ(66,132,7)),R(8,circ(134,132,7)));
+  // jacket
+  r.push(R(3,rr(74,82,52,54,6)));
+  r.push(R(4,rect(74,124,52,7)));
+  r.push(R(4,circ(100,94,3.2)),R(4,circ(100,106,3.2)),R(4,circ(100,118,3.2)));
+  // head
+  r.push(R(7,circ(100,62,20)));
+  r.push(R(8,circ(80,66,7)),R(8,circ(120,66,7)));
+  r.push(R(5,circ(93,58,2.8)),R(5,circ(107,58,2.8)));
+  r.push(R(10,circ(88,67,3.2)),R(10,circ(112,67,3.2)));
+  r.push(R(5,'M90,64Q100,60 110,64Q106,70 100,68Q94,70 90,64Z'));
+  r.push(R(8,'M88,72Q100,86 112,72Q100,78 88,72Z'));
+  // hat
+  r.push(R(5,rr(80,14,40,34,4)));
+  r.push(R(4,rect(80,38,40,7)));
+  r.push(R(5,rr(74,44,52,7,3)));
+  add('nutcracker','Happy Nutcracker Toy','medium','holidays',['#d0ebff','#ffffff','#e03131','#ffd43b','#212529','#4dabf7','#ffd8b0','#f8f9fa','#51cf66','#ffa8c5'],r);
+ })();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
