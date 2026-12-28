@@ -4788,6 +4788,86 @@
   r.push(R(5,rr(74,44,52,7,3)));
   add('nutcracker','Happy Nutcracker Toy','medium','holidays',['#d0ebff','#ffffff','#e03131','#ffd43b','#212529','#4dabf7','#ffd8b0','#f8f9fa','#51cf66','#ffa8c5'],r);
  })();
+ // ===== 2026-12-28  Happy Royal Carriage (Hard, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 sky,2 sun,3 cloud,4 grass,5 grass dark,6 path,7 carriage purple,8 dark purple,9 gold,10 window blue,11 pink curtain,12 wheel dark,13 red,14 pink flower,15 white
+  const rr=(x,y,w,h,q)=>'M'+(x+q)+','+y+'H'+(x+w-q)+'A'+q+','+q+' 0 0,1 '+(x+w)+','+(y+q)+'V'+(y+h-q)+'A'+q+','+q+' 0 0,1 '+(x+w-q)+','+(y+h)+'H'+(x+q)+'A'+q+','+q+' 0 0,1 '+x+','+(y+h-q)+'V'+(y+q)+'A'+q+','+q+' 0 0,1 '+(x+q)+','+y+'Z';
+  const cloud=(x,y,s)=>{r.push(R(3,'M'+(x-22*s)+','+(y+6*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x-12*s)+','+(y-4*s)+'A'+(12*s)+','+(12*s)+' 0 0,1 '+(x+8*s)+','+(y-8*s)+'A'+(9*s)+','+(9*s)+' 0 0,1 '+(x+22*s)+','+(y+6*s)+'Z'))};
+  const fl=(x,y,c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;r.push(R(c,circ(x+4.2*Math.cos(a),y+4.2*Math.sin(a),3.2)))}r.push(R(9,circ(x,y,2.6)))};
+  // sky, sun, clouds, sparkles
+  r.push(R(1,rect(0,0,200,200)));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;r.push(R(2,poly([[24+14*Math.cos(a-.16),24+14*Math.sin(a-.16)],[24+21*Math.cos(a),24+21*Math.sin(a)],[24+14*Math.cos(a+.16),24+14*Math.sin(a+.16)]])))}
+  r.push(R(2,circ(24,24,12)));
+  cloud(110,18,.7);cloud(172,30,.6);
+  [[46,36],[172,50],[188,72],[12,64]].forEach(([x,y])=>r.push(R(9,star(x,y,6,2.8))));
+  // ground and path
+  r.push(R(4,'M0,146Q50,138 100,146T200,142V200H0Z'));
+  r.push(R(5,'M0,160H200V200H0Z'));
+  // cobblestones 2 rows x 9
+  for(let row=0;row<2;row++){for(let i=0;i<9;i++){const x=2+i*22+(row?11:0);const w=20;if(x+w>200)continue;r.push(R((i+row)%2?6:15,rr(x,164+row*17,w,14,4)))}}
+  // carriage body (rounded pumpkin shape)
+  r.push(R(7,'M52,70Q52,52 76,50H128Q152,52 152,70V112Q152,128 134,128H70Q52,128 52,112Z'));
+  // roof
+  r.push(R(8,'M44,56Q60,30 102,30Q144,30 160,56Q140,50 102,50Q64,50 44,56Z'));
+  r.push(R(9,'M44,56Q64,50 102,50Q140,50 160,56Q158,62 150,61Q128,56 102,56Q76,56 54,61Q46,62 44,56Z'));
+  // crown on roof
+  r.push(R(9,poly([[90,32],[90,20],[96,26],[102,16],[108,26],[114,20],[114,32]])));
+  // windows
+  r.push(R(10,rr(62,64,30,30,6)),R(10,rr(112,64,30,30,6)));
+  // curtains
+  r.push(R(11,'M62,66Q70,64 72,72V92H62Z'),R(11,'M92,66Q84,64 82,72V92H92Z'));
+  r.push(R(11,'M112,66Q120,64 122,72V92H112Z'),R(11,'M142,66Q134,64 132,72V92H142Z'));
+  // door
+  r.push(R(8,rr(94,96,16,30,3)));
+  r.push(R(9,circ(106,112,2.4)));
+  // gold trim bottom
+  r.push(R(9,rect(54,120,96,6)));
+  // lanterns
+  r.push(R(9,rr(40,78,8,16,2)),R(9,rr(156,78,8,16,2)));
+  r.push(R(2,rr(42,82,4,8,1)),R(2,rr(158,82,4,8,1)));
+  // wheels
+  [[70,140],[134,140]].forEach(([cx,cy])=>{
+   r.push(R(12,circ(cx,cy,24)));
+   r.push(R(9,circ(cx,cy,19)));
+   for(let i=0;i<6;i++){const a=i*Math.PI/3;const c=Math.cos(a),s=Math.sin(a);
+    const P=(rad,t)=>[cx+rad*c-t*s,cy+rad*s+t*c];
+    r.push(R(12,poly([P(5,-2.4),P(18,-2.4),P(18,2.4),P(5,2.4)])));}
+   r.push(R(13,circ(cx,cy,5.5)));
+  });
+  // flowers
+  fl(16,150,14);fl(184,150,14);
+  add('royalcarriage','Happy Royal Carriage','hard','fantasy',['#c5b3ff','#ffd43b','#ffffff','#8ce99a','#51cf66','#d0bfff','#9775fa','#7048e8','#ffe066','#74c0fc','#ffa8c5','#343a40','#e03131','#f783ac','#f8f9fa'],r);
+ })();
+ // ===== 2026-12-28  Happy Space Jellyfish (Medium, Space) =====
+ (function(){const r=[];
+  // palette: 1 navy sky,2 star yellow,3 star white,4 planet pink,5 ring gold,6 jelly purple,7 jelly light,8 jelly pink,9 tentacle teal,10 tentacle blue,11 cheek pink,12 dark,13 bubble,14 moon
+  // wavy tentacle strip from (x,y0) down to y1, width w, sway amp
+  const tent=(x,y0,y1,w,amp,ph)=>{const L=[],Rr=[],N=14;for(let i=0;i<=N;i++){const t=i/N,y=y0+(y1-y0)*t;const cx=x+amp*Math.sin(t*Math.PI*2+ph);L.push([cx-w/2,y]);Rr.push([cx+w/2,y])}return poly(L.concat(Rr.reverse()))};
+  r.push(R(1,rect(0,0,200,200)));
+  // moon
+  r.push(R(14,circ(170,34,18)));
+  r.push(R(1,circ(178,28,15)));
+  // stars
+  [[24,26],[50,60],[20,100],[30,150],[180,92],[184,140],[160,170],[60,180],[110,16],[168,66]].forEach(([x,y],i)=>r.push(R(i%2?3:2,star(x,y,7,3.2))));
+  // small planet
+  r.push(R(5,poly(rell(40,128,24,7,-0.35,0,Math.PI*2))));
+  r.push(R(4,circ(40,128,13)));
+  r.push(R(5,poly(rell(40,128,24,7,-0.35,0,Math.PI))));
+  // bubbles
+  [[162,118,6],[176,146,5.5],[156,160,5],[186,172,5],[142,182,4.5]].forEach(([x,y,q])=>r.push(R(13,circ(x,y,q))));
+  // tentacles behind bell
+  [[70,9,6,0],[86,10,-7,1.5],[104,10,7,3],[120,9,-6,4.5],[136,9,5,2]].forEach(([x,c,amp,ph],i)=>r.push(R(c,tent(x,112,i%2?186:172,7,amp,ph))));
+  // bell
+  r.push(R(6,'M52,104Q52,40 104,40Q156,40 156,104Q143,114 130,104Q117,114 104,104Q91,114 78,104Q65,114 52,104Z'));
+  // light belly band and spots
+  [[80,64],[104,54],[128,64]].forEach(([x,y])=>r.push(R(8,circ(x,y,5.5))));
+  [[92,80],[118,80]].forEach(([x,y])=>r.push(R(7,circ(x,y,5.5))));
+  // face
+  r.push(R(12,circ(92,92,3.2)),R(12,circ(116,92,3.2)));
+  r.push(R(11,circ(84,98,3.4)),R(11,circ(124,98,3.4)));
+  r.push(R(12,'M96,97Q104,105 112,97L110,96Q104,101.5 98,96Z'));
+  add('spacejelly','Happy Space Jellyfish','medium','space',['#1c2a5e','#ffe066','#ffffff','#f783ac','#ffd43b','#9775fa','#b197fc','#ffa8c5','#38d9a9','#4dabf7','#ff8fab','#212529','#a5d8ff','#f1f3f5'],r);
+ })();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
