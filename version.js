@@ -1,1 +1,1 @@
-var APP_VERSION='b4b24ac79b';
+var APP_VERSION='9720c6ee91';
