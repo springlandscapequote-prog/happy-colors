@@ -4868,6 +4868,105 @@
   r.push(R(12,'M96,97Q104,105 112,97L110,96Q104,101.5 98,96Z'));
   add('spacejelly','Happy Space Jellyfish','medium','space',['#1c2a5e','#ffe066','#ffffff','#f783ac','#ffd43b','#9775fa','#b197fc','#ffa8c5','#38d9a9','#4dabf7','#ff8fab','#212529','#a5d8ff','#f1f3f5'],r);
  })();
+ // ===== 2026-12-29  Happy Space Ferris Wheel (Hard, Space) =====
+ (function(){const r=[];
+  // palette: 1 navy sky, 2 purple nebula, 3 blue nebula, 4 yellow, 5 cream, 6 pink, 7 teal, 8 light blue, 9 orange, 10 coral, 11 lavender, 12 moon gray, 13 dark gray-blue, 14 green, 15 dark
+  const cx=100,cy=81,D=Math.PI/180;
+  const P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+  const bar=(x1,y1,x2,y2,w)=>{const a=Math.atan2(y2-y1,x2-x1),dx=-Math.sin(a)*w/2,dy=Math.cos(a)*w/2;return poly([[x1+dx,y1+dy],[x2+dx,y2+dy],[x2-dx,y2-dy],[x1-dx,y1-dy]])};
+  const arc=(ri,ro,a0,a1)=>{const o=[],n=10;for(let i=0;i<=n;i++)o.push(P(ro,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)o.push(P(ri,a0+(a1-a0)*i/n));return poly(o)};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,'M0,57C15,48 29,60 35,76C40,92 28,104 34,122C38,139 29,153 30,172H0Z'));
+  r.push(R(3,'M200,61C185,56 173,65 171,78C168,94 180,105 174,119C169,132 178,153 171,172L200,172Z'));
+  // lunar ground
+  r.push(R(13,'M0,158Q35,147 73,157T145,154T200,153V200H0Z'));
+  r.push(R(12,'M0,170Q50,164 100,170T200,168V200H0Z'));
+  // corner stars and side planets
+  [[12,14,7],[35,12,6],[12,39,6],[188,14,7],[165,12,6],[188,39,6]].forEach(([x,y,s],i)=>r.push(R(i%2?5:4,star(x,y,s,s*.5))));
+  r.push(R(9,circ(10,76,7)),R(14,circ(190,76,7)));
+  r.push(R(5,circ(11,121,5)),R(4,star(188,121,7,3.5)));
+
+  // A-frame support behind the wheel
+  r.push(R(11,bar(100,81,53,173,11)),R(11,bar(100,81,147,173,11)));
+  r.push(R(8,rect(62,162,76,7)));
+
+  // spokes, inner ring and outer rim
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,[x1,y1]=P(10,a),[x2,y2]=P(61,a);r.push(R(5,bar(x1,y1,x2,y2,6)));}
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4;r.push(R([6,7,8,9][i%4],arc(29,39,a+8*D,a+37*D)));}
+  // eight round lights around the inside of the wheel
+  for(let i=0;i<8;i++){const a=-Math.PI/2+(i+.5)*Math.PI/4,[x,y]=P(46.5,a);r.push(R(i%2?4:5,circ(f(x),f(y),4)));}
+  // outer rim sections fill the gaps between gondolas
+  for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4;r.push(R(i%2?11:4,arc(54,68,a,a+45*D)));}
+  // hub
+  r.push(R(10,circ(cx,cy,16)),R(4,star(cx,cy,10,5)));
+
+  // eight colorful gondolas, each hanging from the rim
+  const cab=[6,7,8,9,14,10,11,6];
+  for(let i=0;i<8;i++){
+   const a=-Math.PI/2+i*Math.PI/4,[x,y]=P(62,a);
+   r.push(R(cab[i],'M'+f(x-14)+','+f(y)+'H'+f(x+14)+'V'+f(y+11)+'Q'+f(x+14)+','+f(y+17)+' '+f(x+8)+','+f(y+17)+'H'+f(x-8)+'Q'+f(x-14)+','+f(y+17)+' '+f(x-14)+','+f(y+11)+'Z'));
+   r.push(R(1,'M'+f(x-9)+','+f(y+3)+'H'+f(x+9)+'V'+f(y+12)+'H'+f(x-9)+'Z'));
+   r.push(R(5,'M'+f(x-16)+','+f(y+1)+'Q'+f(x-14)+','+f(y-8)+' '+f(x)+','+f(y-9)+'Q'+f(x+14)+','+f(y-8)+' '+f(x+16)+','+f(y+1)+'Z'));
+  }
+
+  // boarding platform and colorful stepping stones
+  r.push(R(15,ell(52,173,13,5)),R(15,ell(148,173,13,5)));
+  [[46,189],[82,189],[118,189],[154,189]].forEach(([x,y],i)=>r.push(R(i%2?11:5,ell(x,y,15,6.5))));
+  r.push(R(13,ell(13,185,9,6)),R(13,ell(187,185,9,6)));
+
+  // glowing lunar crystals at the two lower sides
+  r.push(R(7,poly([[5,165],[5,145],[12,136],[19,145],[19,165]])));
+  r.push(R(6,poly([[182,164],[182,145],[189,137],[196,145],[196,164]])));
+
+  add('spaceferris','Happy Space Ferris Wheel','hard','space',['#1f2b68','#5f4bb3','#3156a3','#ffd43b','#fff4d6','#ff8fab','#38d9a9','#74c0fc','#ff9f43','#fa5f73','#b197fc','#aab4cc','#6c789c','#8ce99a','#34344f'],r);
+ })();
+
+ // ===== 2026-12-29  Happy Enchanted Fountain (Easy, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 lavender sky, 2 yellow, 3 cream, 4 light green, 5 green, 6 pink, 7 purple, 8 blue water, 9 light blue water, 10 coral
+  const heart=(x,y,s)=>'M'+f(x)+','+f(y+10*s)+'C'+f(x-4*s)+','+f(y+6*s)+' '+f(x-13*s)+','+f(y)+' '+f(x-12*s)+','+f(y-6*s)+'C'+f(x-11*s)+','+f(y-13*s)+' '+f(x-3*s)+','+f(y-13*s)+' '+f(x)+','+f(y-6*s)+'C'+f(x+3*s)+','+f(y-13*s)+' '+f(x+11*s)+','+f(y-13*s)+' '+f(x+12*s)+','+f(y-6*s)+'C'+f(x+13*s)+','+f(y)+' '+f(x+4*s)+','+f(y+6*s)+' '+f(x)+','+f(y+10*s)+'Z';
+  const jet=(p0,p1,p2,w)=>{const L=[],Rr=[],N=24;for(let i=0;i<=N;i++){const t=i/N,u=1-t;const x=u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],y=u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1];const dx=2*u*(p1[0]-p0[0])+2*t*(p2[0]-p1[0]),dy=2*u*(p1[1]-p0[1])+2*t*(p2[1]-p1[1]),len=Math.hypot(dx,dy);L.push([x-dy/len*w/2,y+dx/len*w/2]);Rr.push([x+dy/len*w/2,y-dx/len*w/2]);}return poly(L.concat(Rr.reverse()));};
+  const cloud=(x,y,s)=>R(3,'M'+f(x-22*s)+','+f(y+6*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x-12*s)+','+f(y-4*s)+'A'+f(12*s)+','+f(12*s)+' 0 0,1 '+f(x+8*s)+','+f(y-8*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x+22*s)+','+f(y+6*s)+'Z');
+  const blossom=(x,y,rad)=>{const pts=[];for(let i=0;i<30;i++){const a=i*Math.PI/15,q=rad*(.83+.17*Math.cos(5*a));pts.push([x+q*Math.cos(a),y+q*Math.sin(a)]);}return poly(pts);};
+
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,circ(25,25,15)));
+  r.push(cloud(166,27,.85));
+  r.push(R(2,star(177,65,7,3.5)),R(3,star(25,66,7,3.5)));
+  r.push(R(6,heart(20,104,.7)),R(10,heart(181,111,.7)));
+  r.push(R(4,'M0,145Q48,122 100,139T200,134V200H0Z'));
+  r.push(R(5,'M0,176Q50,165 100,176T200,173V200H0Z'));
+
+  // upper water sprays arching out from the central nozzle
+  r.push(R(8,jet([100,70],[70,12],[53,73],9)));
+  r.push(R(8,jet([100,70],[130,12],[147,73],9)));
+  // lower waterfalls from the upper bowl into the main basin
+  r.push(R(9,jet([76,86],[40,79],[40,139],10)));
+  r.push(R(9,jet([124,86],[160,79],[160,139],10)));
+
+  // floating magic heart above the central spray
+  r.push(R(10,heart(100,24,1.15)));
+
+  // upper stem and bowl
+  r.push(R(7,'M93,98H107L112,137H88Z'));
+  r.push(R(6,'M66,76H134C132,94 119,104 100,104C81,104 68,94 66,76Z'));
+  r.push(R(3,ell(100,76,35,10)));
+  r.push(R(8,ell(100,76,27,5.5)));
+  r.push(R(2,circ(100,94,5.5)));
+
+  // large lower basin
+  r.push(R(7,'M73,174H127L134,188H66Z'));
+  r.push(R(6,'M25,139H175C171,166 151,178 125,179H75C49,178 29,166 25,139Z'));
+  r.push(R(3,ell(100,139,77,16)));
+  r.push(R(8,ell(100,139,66,10)));
+  r.push(R(2,heart(100,167,.72)));
+  r.push(R(7,circ(65,162,5)),R(7,circ(135,162,5)));
+
+  // garden flowers
+  [[14,181,6],[186,181,10]].forEach(([x,y,c])=>{r.push(R(c,blossom(x,y,11)),R(2,circ(x,y,4)));});
+
+  add('enchantedfountain','Happy Enchanted Fountain','easy','fantasy',['#c5b3ff','#ffd43b','#fff9f0','#96e6a1','#51b878','#f783ac','#9775fa','#3fa9f5','#99e9f2','#fa6b6b'],r);
+ })();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
