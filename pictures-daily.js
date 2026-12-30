@@ -4967,6 +4967,133 @@
 
   add('enchantedfountain','Happy Enchanted Fountain','easy','fantasy',['#c5b3ff','#ffd43b','#fff9f0','#96e6a1','#51b878','#f783ac','#9775fa','#3fa9f5','#99e9f2','#fa6b6b'],r);
  })();
+ // ===== 2026-12-30  Happy New Year Fireworks (Hard, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 navy sky, 2 purple hill, 3 yellow, 4 cream, 5 pink, 6 coral, 7 teal, 8 light blue, 9 orange, 10 lavender, 11 green, 12 brown, 13 white, 14 blue, 15 dark
+  const bar=(x1,y1,x2,y2,w)=>{const a=Math.atan2(y2-y1,x2-x1),dx=-Math.sin(a)*w/2,dy=Math.cos(a)*w/2;return poly([[x1+dx,y1+dy],[x2+dx,y2+dy],[x2-dx,y2-dy],[x1-dx,y1-dy]])};
+  const petal=(cx,cy,a,r0,r1,w)=>{const T=(u,v)=>[cx+u*Math.cos(a)-v*Math.sin(a),cy+u*Math.sin(a)+v*Math.cos(a)],pts=[T(r0,-w*.3)],tip=r1-w/2;for(let k=0;k<=10;k++){const t=-Math.PI/2+Math.PI*k/10;pts.push(T(tip+Math.cos(t)*w/2,Math.sin(t)*w/2));}pts.push(T(r0,w*.3));return poly(pts);};
+  const burst=(cx,cy,n,r0,r1,w,cols)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;r.push(R(cols[i%cols.length],petal(cx,cy,a,r0,r1,w)));}};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,'M0,139Q30,122 62,134T130,129T200,130V200H0Z'));
+  r.push(R(13,'M0,170Q45,162 100,170T200,166V200H0Z'));
+
+  // three large firework bursts
+  burst(100,41,10,13,36,7.6,[3,5,9,5,3]);
+  r.push(R(4,star(100,41,10.5,5.2)));
+  burst(34,69,8,11,28,7.3,[7,8,10,8]);
+  r.push(R(3,circ(34,69,8)));
+  burst(166,69,8,11,28,7.3,[6,10,5,3]);
+  r.push(R(4,circ(166,69,8)));
+
+  // stars and confetti in the open sky
+  r.push(R(3,star(17,17,9,4.5)),R(5,circ(39,13,4.5)),R(8,star(43,29,6.5,3.2)));
+  r.push(R(3,star(183,17,9,4.5)),R(7,circ(161,13,4.5)),R(9,star(157,29,6.5,3.2)));
+  r.push(R(10,circ(65,10,4.5)),R(7,circ(135,10,4.5)));
+  r.push(R(6,circ(67,88,4.5)),R(8,circ(133,88,4.5)));
+  r.push(R(5,circ(10,105,4.5)),R(7,circ(190,105,4.5)));
+
+  // left house
+  r.push(R(12,rect(10,113,10,18)));
+  r.push(R(14,rect(4,132,42,35)));
+  r.push(R(6,poly([[0,134],[25,109],[50,134]])));
+  r.push(R(13,poly([[13,122],[25,109],[37,122],[31,120],[25,124],[19,120]])));
+  r.push(R(3,rect(8,141,15,17)));
+  r.push(R(12,'M29,167V149Q36,140 43,149V167Z'));
+
+  // right house
+  r.push(R(12,rect(180,113,10,18)));
+  r.push(R(10,rect(154,132,42,35)));
+  r.push(R(7,poly([[150,134],[175,109],[200,134]])));
+  r.push(R(13,poly([[163,122],[175,109],[187,122],[181,120],[175,124],[169,120]])));
+  r.push(R(3,rect(177,141,15,17)));
+  r.push(R(12,'M157,167V149Q164,140 171,149V167Z'));
+
+  // festive trim beneath the house roofs
+  r.push(R(4,rect(4,134,42,5)));
+  r.push(R(4,rect(154,134,42,5)));
+
+  // midnight clock tower
+  r.push(R(4,rect(73,110,54,86)));
+  r.push(R(6,poly([[68,111],[100,84],[132,111]])));
+  r.push(R(3,rect(68,109,64,8)));
+  r.push(R(12,circ(100,141,24)));
+  r.push(R(13,circ(100,141,18.5)));
+  // hands point up for midnight, with the long minute hand straight up
+  r.push(R(15,bar(100,141,100,127,5)));
+  r.push(R(14,bar(103,140,113,134,6)));
+  r.push(R(6,circ(100,142,4)));
+  r.push(R(15,circ(88.5,142,3.5)),R(15,circ(100,153,3.5)));
+  r.push(R(11,'M90,196V178Q100,166 110,178V196Z'));
+  r.push(R(5,circ(80,181,4.5)),R(5,circ(120,181,4.5)));
+
+  // evergreen trees between houses and tower
+  [[59,145],[141,145]].forEach(([x,y])=>{
+   r.push(R(12,rect(x-4,y+16,8,10)));
+   r.push(R(11,poly([[x,y-32],[x+8,y-12],[x+6,y-12],[x+9,y+3],[x+6,y+3],[x+9,y+18],[x-9,y+18],[x-6,y+3],[x-9,y+3],[x-6,y-12],[x-8,y-12]])));
+   r.push(R(3,star(x,y-36,6.5,3.2)));
+  });
+
+  // gifts in the snowy foreground
+  [[4,5,3],[39,9,14],[127+5,9,14],[165,7,5]].forEach(([x,a,b])=>{
+   r.push(R(a,rect(x,180,30,17)),R(b,rect(x+11.5,180,7,17)));
+  });
+  // gift bows
+  [[19,6],[54,5],[147,5],[180,11]].forEach(([x,c])=>{
+   r.push(R(c,'M'+x+',181C'+(x-13)+',181 '+(x-13)+',169 '+(x-5)+',171Q'+x+',172 '+x+',181Q'+x+',172 '+(x+5)+',171C'+(x+13)+',169 '+(x+13)+',181 '+x+',181Z'));
+  });
+
+  add('newyearfireworks','Happy New Year Fireworks','hard','holidays',['#1d2566','#463b91','#ffd43b','#ffe8b8','#ff8fab','#fa5f73','#38d9a9','#74c0fc','#ff9f43','#b197fc','#40b96b','#a86b43','#f5f8ff','#4c6ef5','#302e48'],r);
+ })();
+
+ // ===== 2026-12-30  Happy Blimp Ride (Easy, Vehicles) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 white, 3 yellow, 4 coral, 5 red, 6 teal, 7 dark green, 8 light green, 9 brown, 10 dark blue
+  const cloud=(x,y,s)=>R(2,'M'+f(x-22*s)+','+f(y+6*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x-12*s)+','+f(y-4*s)+'A'+f(12*s)+','+f(12*s)+' 0 0,1 '+f(x+8*s)+','+f(y-8*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x+22*s)+','+f(y+6*s)+'Z');
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(3,circ(177,23,14)));
+  r.push(R(8,'M0,151Q42,128 91,151T200,143V200H0Z'));
+  r.push(R(7,'M0,180Q65,165 118,179T200,171V200H0Z'));
+  r.push(cloud(108,18,.85));
+  r.push(cloud(177,123,.68));
+  r.push(cloud(31,14,.68));
+
+  // tail fins behind the envelope
+  r.push(R(6,poly([[55,61],[23,29],[14,31],[24,72]])));
+  r.push(R(6,poly([[55,99],[23,130],[14,128],[24,88]])));
+  // propeller behind the front-bottom of the blimp
+  r.push(R(10,rect(12,77,23,9)));
+  r.push(R(3,ell(13,81,5,17)));
+
+  // passenger cabin suspension and cabin
+  r.push(R(10,poly([[73,112],[130,112],[126,132],[79,132]])));
+  r.push(R(6,'M70,128H134V143Q134,153 122,153H82Q70,153 70,143Z'));
+  [77,96,115].forEach(x=>r.push(R(2,rect(x,133,13,12))));
+
+  // main envelope
+  r.push(R(4,'M24,81C24,52 67,35 111,35C155,35 187,54 187,81C187,108 155,125 111,125C67,125 24,110 24,81Z'));
+  // horizontal cream stripe across the belly area
+  r.push(R(2,'M43,96Q108,111 174,94Q165,106 149,113Q101,124 55,109Z'));
+  // yellow nose cap
+  r.push(R(3,'M160,44C177,52 187,65 187,81C187,97 177,109 160,116Q173,81 160,44Z'));
+  // vertical rear band
+  r.push(R(5,'M45,59Q53,52 61,49Q48,81 61,113Q52,110 45,104Q36,81 45,59Z'));
+  // big star emblem
+  r.push(R(2,circ(106,75,23)));
+  r.push(R(5,star(106,75,16,7.5)));
+
+  // trees below
+  r.push(R(9,rect(29,161,8,22)));
+  r.push(R(6,'M33,143C18,143 12,157 16,166Q18,174 33,174Q48,174 50,166C54,157 47,143 33,143Z'));
+  r.push(R(9,rect(165,158,8,21)));
+  r.push(R(3,circ(169,153,15)));
+
+  // flowers and small foreground accents
+  r.push(R(2,ell(100,190,10,5)),R(5,ell(181,188,10,5.5)));
+  r.push(R(4,'M74,195C62,188 62,178 68,177C71,177 73,179 74,181C75,179 77,177 80,177C86,178 86,188 74,195Z'));
+  r.push(R(3,star(126,186,11,5.5)));
+
+  add('blimpride','Happy Blimp Ride','easy','vehicles',['#a5ddff','#ffffff','#ffd43b','#ff8580','#e6495d','#38bdb0','#43a866','#9be08d','#9b633d','#34466e'],r);
+ })();
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
