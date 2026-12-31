@@ -5094,6 +5094,69 @@
 
   add('blimpride','Happy Blimp Ride','easy','vehicles',['#a5ddff','#ffffff','#ffd43b','#ff8580','#e6495d','#38bdb0','#43a866','#9be08d','#9b633d','#34466e'],r);
  })();
+
+ // ===== 2026-12-31  Happy Narwhal Swim (Medium, Animals) =====
+ (function(){const r=[];
+  // palette: 1 deep sea blue, 2 light blue, 3 white bubbles, 4 narwhal blue-gray, 5 cream belly/tusk, 6 yellow, 7 pink, 8 navy eye, 9 sand, 10 green seaweed, 11 coral orange, 12 purple, 13 dark blue-gray spots
+  const weed=(x0,y0,y1,w,ph)=>{const L=[],Rr=[],N=12;for(let i=0;i<=N;i++){const y=y0+(y1-y0)*i/N,x=x0+6*Math.sin(y/9+ph),ww=w*(1-.45*i/N)/2;L.push([x-ww,y]);Rr.push([x+ww,y])}return poly(L.concat(Rr.reverse()))};
+  r.push(R(1,rect(0,0,200,200)));
+  r.push(R(2,'M0,0H200V12Q175,19 150,12T100,12T50,12T0,12Z'));
+  // soft light rays from the surface
+  r.push(R(2,poly([[22,15],[44,15],[30,150],[8,150]])),R(2,poly([[84,16],[104,16],[96,150],[72,150]])),R(2,poly([[150,15],[170,15],[178,150],[156,150]])));
+  r.push(R(9,'M0,166Q50,154 100,165T200,160V200H0Z'));
+  // seaweed
+  r.push(R(10,weed(12,172,108,10,0)),R(10,weed(32,176,124,9,1.6)),R(10,weed(184,170,112,10,2.4)));
+  // corals
+  r.push(R(11,circ(140,174,9)),R(11,circ(128,180,7)),R(11,circ(152,182,7)));
+  r.push(R(12,circ(62,176,8)),R(12,circ(50,183,6)),R(12,circ(74,184,6)));
+  r.push(R(6,star(100,184,10,4.5)));
+  r.push(R(7,ell(118,193,6,4)),R(7,ell(170,192,6,4)));
+  // little fish
+  r.push(R(11,poly([[32,140],[22,133],[22,147]])),R(11,ell(42,140,10,6)));
+  r.push(R(6,poly([[174,38],[184,31],[184,45]])),R(6,ell(164,38,10,6)));
+  // bubbles
+  [[124,50,4],[132,37,3.2],[119,26,5],[60,42,4],[70,29,3.2],[188,96,3.6],[178,82,3]].forEach(([x,y,s])=>r.push(R(3,circ(x,y,s))));
+  // narwhal: tail flukes first, then body
+  r.push(R(4,poly([[42,84],[20,66],[11,73],[26,88]])),R(4,poly([[42,92],[26,91],[11,106],[20,112]])));
+  r.push(R(4,'M150,95C150,70 120,62 95,66C70,70 55,80 38,84L38,92C55,98 75,122 105,122C135,122 150,112 150,95Z'));
+  r.push(R(5,'M62,101C82,112 100,117 120,116C137,115 146,108 149,100C128,108 95,109 62,101Z'));
+  [[82,80,3.8],[97,75,3.8],[68,88,3.5],[112,74,3.6],[90,90,3.6]].forEach(([x,y,s])=>r.push(R(13,circ(x,y,s))));
+  r.push(R(13,poly(rell(110,119,11,5.5,.6,0,6.2832))));
+  r.push(R(8,circ(132,86,4.2)),R(7,ell(139,99,5,3.5)));
+  r.push(R(5,poly([[147,82],[150,91],[196,52]])));
+  add('narwhalswim','Happy Narwhal Swim','medium','animals',['#2b6cb0','#90cdf4','#ffffff','#8fa9c9','#fff3d6','#ffd43b','#f9a8c9','#1e2a4a','#f2d49b','#3fae6a','#ff8a5c','#9f7aea','#5b7aa3'],r);
+ })();
+
+
+ // ===== 2026-12-31  Happy Lavender Field (Medium, Nature) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 yellow, 3 white, 4 light green, 5 red, 6 brown, 7 dark green, 8 purple, 9 field green, 10 light purple, 11 pink, 12 orange
+  const cloud=(x,y,s)=>R(3,'M'+f(x-22*s)+','+f(y+6*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x-12*s)+','+f(y-4*s)+'A'+f(12*s)+','+f(12*s)+' 0 0,1 '+f(x+8*s)+','+f(y-8*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x+22*s)+','+f(y+6*s)+'Z');
+  r.push(R(1,rect(0,0,200,200)));
+  // sun with rays
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,b=a+.32,c=(a+b)/2;r.push(R(2,poly([[100+17*Math.cos(a),28+17*Math.sin(a)],[100+26*Math.cos(c),28+26*Math.sin(c)],[100+17*Math.cos(b),28+17*Math.sin(b)]])))}
+  r.push(R(2,circ(100,28,14)),R(12,circ(100,28,8)));
+  r.push(cloud(38,26,.8),cloud(168,36,.7));
+  // hills
+  r.push(R(7,'M0,88Q60,58 120,80T200,68V100H0Z'));
+  r.push(R(4,'M0,100Q40,82 90,93T200,88V100H0Z'));
+  // tree
+  r.push(R(6,rect(37,64,6,22)),R(7,circ(40,56,10)),R(7,circ(31,63,7.5)),R(7,circ(49,63,7.5)));
+  // farmhouse
+  r.push(R(5,rect(164,54,6,14)));
+  r.push(R(3,rect(145,70,30,24)),R(5,poly([[141,71],[160,55],[179,71]])));
+  r.push(R(6,rect(156,80,8,14)),R(1,rect(148,75,6,6)),R(1,rect(166,75,6,6)));
+  // lavender rows in perspective
+  r.push(R(9,rect(0,100,200,100)));
+  const rows=[20,60,100,140,180];
+  rows.forEach(hc=>{const bc=100+(hc-100)*1.5;r.push(R(8,poly([[hc-10,100],[hc+10,100],[bc+22,200],[bc-22,200]])))});
+  const at=(hc,t)=>hc+(100+(hc-100)*1.5-hc)*t;
+  [[0,.35,5],[4,.35,5],[1,.5,6],[2,.5,6],[3,.5,6],[1,.85,8],[2,.85,8],[3,.85,8]].forEach(([k,t,s])=>r.push(R(10,ell(at(rows[k],t),100+100*t,s*.7,s*1.5))));
+  // butterflies
+  [[76,126],[126,172]].forEach(([x,y])=>r.push(R(11,ell(x-6,y,5.5,4.5)),R(11,ell(x+6,y,5.5,4.5)),R(12,rect(x-2,y-6,4,12))));
+  add('lavenderfield','Happy Lavender Field','medium','nature',['#a5d8ff','#ffd43b','#ffffff','#a9e34b','#e03131','#8d5524','#2f9e44','#9775fa','#69db7c','#d0bfff','#f783ac','#ff922b'],r);
+ })();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
