@@ -5157,6 +5157,153 @@
   add('lavenderfield','Happy Lavender Field','medium','nature',['#a5d8ff','#ffd43b','#ffffff','#a9e34b','#e03131','#8d5524','#2f9e44','#9775fa','#69db7c','#d0bfff','#f783ac','#ff922b'],r);
  })();
 
+ // ===== 2027-01-01  Happy Kangaroo Hop (Hard, Animals) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 yellow, 3 white, 4 light green, 5 green, 6 dark green, 7 kangaroo brown, 8 dark brown, 9 cream, 10 pink, 11 dark eye, 12 orange, 13 purple, 14 red, 15 teal hills
+  const P=(n,d)=>r.push(R(n,d));
+  const O=(n,x,y,rx,ry,a=0)=>P(n,poly(rell(x,y,rx,ry,a,0,2*Math.PI)));
+  const B=(p0,p1,p2,p3)=>{const o=[];for(let i=0;i<=20;i++){const t=i/20,u=1-t;o.push([0,1].map(k=>u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k]))}return o};
+  const tube=(n,pts,w0,w1)=>{const L=[],Rr=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([p[0]-dy/d*w,p[1]+dx/d*w]);Rr.push([p[0]+dy/d*w,p[1]-dx/d*w])});P(n,poly(L.concat(Rr.reverse())))};
+  const cloud=(x,y,s)=>P(3,'M'+f(x-22*s)+','+f(y+6*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x-12*s)+','+f(y-4*s)+'A'+f(12*s)+','+f(12*s)+' 0 0,1 '+f(x+8*s)+','+f(y-8*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x+22*s)+','+f(y+6*s)+'Z');
+  P(1,rect(0,0,200,200));
+  // sun and clouds
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;P(12,poly([[25+15*Math.cos(a-.22),24+15*Math.sin(a-.22)],[25+23*Math.cos(a),24+23*Math.sin(a)],[25+15*Math.cos(a+.22),24+15*Math.sin(a+.22)]]))}
+  P(2,circ(25,24,13));
+  cloud(72,15,.62);cloud(26,57,.6);
+  // distant hills and meadow
+  P(15,'M0,105Q28,75 58,94T116,88T174,80T200,90V200H0Z');
+  P(4,'M0,126Q45,105 92,122T200,113V200H0Z');
+  P(5,'M0,158Q55,143 105,157T200,151V200H0Z');
+  // eucalyptus tree on the right
+  tube(8,B([187,160],[181,130],[188,104],[180,57]),13,8);
+  tube(8,[[185,105],[166,83],[158,70]],7,5);
+  P(6,circ(190,42,19));P(6,circ(163,58,17));P(15,circ(177,27,15));P(15,circ(190,68,13));P(6,circ(171,44,13));
+  [[174,21],[191,70],[170,44]].forEach(([x,y])=>O(4,x,y,5.5,3.5,-.5));
+  // bushes on the left
+  P(6,'M0,128C0,111 17,110 22,119C30,108 45,116 44,132L44,145H0Z');
+  P(10,circ(12,123,3.8));P(2,circ(32,123,3.8));
+  // ground shadow under the hopping kangaroo
+  P(6,ell(104,176,49,6));
+  // tail, thick at the base and tapering to the left
+  tube(8,B([79,132],[48,156],[22,151],[13,140]),20,4.5);
+  // far hind leg and long foot
+  tube(8,[[105,139],[130,137],[145,148]],15,10);
+  P(8,'M139,143C151,139 170,140 176,146C180,152 171,156 158,155L137,154Z');
+  // ears
+  P(8,'M105,43C94,31 94,14 101,9C113,15 120,31 119,43Z');
+  P(7,'M119,42C122,24 133,12 143,12C147,25 141,43 132,51Z');
+  O(10,106,26,3.6,9,.18);O(10,133,27,4,10,.62);
+  // far arm
+  tube(8,B([124,91],[137,94],[144,87],[153,80]),10,8);
+  P(8,circ(154,79,5));
+  // body
+  P(7,'M99,65C110,61 126,68 130,82C134,98 142,112 141,132C141,153 122,164 98,162C73,160 61,143 66,122C70,102 83,75 99,65Z');
+  // cream chest and belly
+  P(9,'M112,80C124,81 129,94 133,108C138,124 136,145 124,153C109,159 96,149 98,130C99,111 102,91 112,80Z');
+  // pouch with a joey peeking out
+  O(7,114,101,3.8,8,-.35);O(7,128,101,3.8,8,.35);
+  P(7,ell(121,113,13,12));
+  P(10,circ(111,116,2.3));P(10,circ(132,116,2.3));
+  P(11,circ(116,111,2.4));P(11,circ(127,111,2.4));
+  P(11,ell(121.5,116,3.3,2.6));
+  P(12,'M101,121Q121,126 139,118C140,139 132,153 119,154C105,153 99,137 101,121Z');
+  tube(9,B([102,121],[113,124],[128,123],[138,119]),4.8,4.8);
+  P(10,'M120,145C108,137 114,129 120,135C126,129 132,137 120,145Z');
+  // near hind leg: big thigh, shin and long foot
+  P(7,'M78,119C94,112 108,126 107,141C106,151 116,153 125,158L119,169C102,165 86,166 75,158C61,148 62,126 78,119Z');
+  O(8,80,137,5,8,.5);
+  P(8,'M111,157C121,153 132,156 143,158C153,160 158,164 155,169C151,174 132,173 113,170C105,169 103,161 111,157Z');
+  // near arm waving forward
+  tube(7,B([99,87],[112,96],[134,96],[151,94]),12,8);P(7,circ(99,87,6));
+  P(7,circ(153,93,5.5));
+  // head with a long friendly kangaroo muzzle
+  P(7,'M96,55C92,39 111,32 126,37C136,40 140,47 145,51C153,52 166,53 168,63C170,74 160,80 147,80C132,85 110,85 101,76C96,70 94,63 96,55Z');
+  P(9,'M137,66C143,61 160,59 166,63C171,70 164,80 151,80C140,81 132,74 137,66Z');
+  P(11,ell(166,60,4.5,4));
+  P(11,ell(132,50,3.7,4.8));
+  P(10,ell(123,65,5.5,4));
+  P(11,'M146,71Q153,78 160,70Q153,73 146,71Z');
+  // tiny flower tucked behind the ear
+  P(10,star(99,43,7,4.3));P(2,circ(99,43,2.8));
+  // motion marks behind the hop
+  tube(3,[[25,94],[43,91]],4.5,4.5);tube(3,[[51,91],[65,88]],4.5,4.5);
+  // butterfly
+  O(13,53,66,7,9,-.5);O(13,68,66,7,9,.5);O(10,55,77,5,5,.5);O(10,66,77,5,5,-.5);P(11,rect(58.5,62,4,19));
+  // flowers in the foreground
+  const flower=(x,y,c,s=1)=>{tube(6,[[x,y+14*s],[x,y]],4.2,4.2);O(4,x+6*s,y+10*s,5.5*s,3.2*s,-.5);[0,1,2,3,4].forEach(i=>{const a=-Math.PI/2+i*2*Math.PI/5;P(c,circ(f(x+5.2*s*Math.cos(a)),f(y+5.2*s*Math.sin(a)),3.7*s))});P(2,circ(x,y,3.2*s))};
+  flower(20,175,10,1);
+  flower(181,174,13,.95);
+  // simple foreground blossoms
+  [[51,188,3],[76,185,14],[105,189,3],[135,186,10],[158,191,2]].forEach(([x,y,c])=>{O(6,x,y,6.5,4.5,0);P(c,circ(x,y-3,3.8))});
+  // grass tufts and pebbles
+  [[5,151],[43,151],[166,143],[190,152]].forEach(([x,y])=>P(6,poly([[x-6,y+4],[x-5,y-4],[x-1,y],[x+2,y-7],[x+3,y],[x+7,y-3],[x+6,y+4]])));
+  P(9,ell(65,174,5,3.2));P(9,ell(148,177,5,3.2));
+  add('kangaroohop','Happy Kangaroo Hop','hard','animals',['#8ed8ff','#ffd43b','#ffffff','#b2e36f','#69bf55','#2f8f46','#d98b45','#a85f2e','#fff0cc','#f783ac','#3b2b32','#ff922b','#9775fa','#fa5252','#63bdb0'],r);
+ })();
+
+ // ===== 2027-01-01  Happy Pixie Lantern Bridge (Medium, Fantasy & Castles) =====
+ (function(){const r=[];
+  // palette: 1 twilight purple, 2 soft lavender, 3 yellow, 4 cream, 5 dark green, 6 green, 7 light green, 8 blue water, 9 light blue, 10 brown, 11 light wood, 12 pink, 13 orange, 14 dark purple
+  const P=(n,d)=>r.push(R(n,d));
+  const O=(n,x,y,rx,ry,a=0)=>P(n,poly(rell(x,y,rx,ry,a,0,2*Math.PI)));
+  const tube=(n,pts,w0,w1=w0)=>{const L=[],Rr=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([p[0]-dy/d*w,p[1]+dx/d*w]);Rr.push([p[0]+dy/d*w,p[1]-dx/d*w])});P(n,poly(L.concat(Rr.reverse())))};
+  P(1,rect(0,0,200,200));
+  P(2,'M0,79Q35,60 70,75T140,67T200,72V140H0Z');
+  P(3,circ(100,17,13));
+  P(4,star(66,18,6,3));P(4,star(137,20,7,3.2));P(3,star(130,43,5,2.6));P(4,star(70,43,5,2.6));
+  // stream
+  P(8,'M85,91H115C123,119 137,137 157,155C175,171 184,185 190,200H10C18,182 32,169 48,153C66,134 79,113 85,91Z');
+  // background trees framing the scene
+  tube(10,[[24,151],[25,91],[30,40]],19,10);
+  tube(10,[[176,151],[175,91],[170,40]],19,10);
+
+  P(5,'M0,0H45C58,3 65,15 57,27C73,36 65,57 49,58C48,75 29,82 18,72C10,80 0,78 0,78Z');
+  P(5,'M200,0H155C142,3 135,15 143,27C127,36 135,57 151,58C152,75 171,82 182,72C190,80 200,78 200,78Z');
+  P(6,ell(19,19,19,15));P(6,ell(43,43,13,11));P(6,ell(13,57,13,13));
+  P(6,ell(181,19,19,15));P(6,ell(157,43,13,11));P(6,ell(187,57,13,13));
+  P(12,circ(20,17,4));P(3,circ(43,43,4));P(12,circ(181,17,4));P(3,circ(157,43,4));
+  // grassy banks
+  P(6,'M0,116Q28,105 61,126C53,145 29,158 0,170Z');
+  P(6,'M200,116Q172,105 139,126C147,145 171,158 200,170Z');
+  P(7,'M0,161Q25,151 43,164Q28,181 23,200H0Z');
+  P(7,'M200,161Q175,151 157,164Q172,181 177,200H200Z');
+  // bridge geometry
+  const Y=x=>108+25*Math.pow((x-100)/88,2);
+  const xs=(a,b,N=24)=>Array.from({length:N+1},(_,i)=>a+(b-a)*i/N);
+  // back railing
+  [18,59,100,141,182].forEach(x=>P(10,rect(x-3,f(Y(x)-29),6,33)));
+  tube(11,xs(14,186).map(x=>[x,Y(x)-24]),5);
+  tube(11,xs(16,184).map(x=>[x,Y(x)-12]),4.5);
+  // bridge underside and separate wooden deck planks
+  P(10,poly(xs(9,191).map(x=>[x,Y(x)]).concat(xs(9,191).reverse().map(x=>[x,Y(x)+15]))));
+  for(let i=0;i<6;i++){const a=10+i*30+.65,b=10+(i+1)*30-.65;P(i%2?11:13,poly([[a,Y(a)-1],[b,Y(b)-1],[b,Y(b)+7],[a,Y(a)+7]]))}
+  // glowing lanterns standing on the four outer posts
+  [18,59,141,182].forEach(x=>{
+   const y=Y(x)-29;
+   P(14,poly([[x-7,y-17],[x,y-23],[x+7,y-17],[x+6,y-14],[x-6,y-14]]));
+   P(3,poly([[x-6,y-14],[x+6,y-14],[x+5,y],[x-5,y]]));
+  });
+  // little generic pixie hovering above the middle of the bridge
+  O(9,85,57,7.5,14,.75);O(9,115,57,7.5,14,-.75);
+  O(4,88,73,5.5,8,-.7);O(4,112,73,5.5,8,.7);
+  P(13,'M90,59C86,42 114,41 111,60L114,73L100,70L86,73Z');
+  P(12,'M96,68H105L113,86Q100,91 87,86Z');
+  P(4,circ(100,58,9));
+  P(12,'M89,54Q91,43 102,35Q105,44 112,54Q100,57 89,54Z');
+  P(14,circ(96.5,59,2.1));P(14,circ(103.5,59,2.1));
+  // water ripples
+  [[100,132,22],[63,157,25],[119,153,28],[91,174,34],[145,185,27],[65,191,32]].forEach(([x,y,w])=>P(9,ell(x,y,w/2,2.4)));
+  // lily pad and flower
+  P(5,ell(143,171,12,5));P(12,star(143,167,6,3.2));
+  // mushrooms on the banks
+  const mush=(x,y,s,c)=>{P(4,'M'+f(x-4*s)+','+f(y-2*s)+'H'+f(x+4*s)+'L'+f(x+5*s)+','+f(y+12*s)+'H'+f(x-5*s)+'Z');P(c,'M'+f(x-13*s)+','+f(y)+'C'+f(x-12*s)+','+f(y-19*s)+' '+f(x+12*s)+','+f(y-19*s)+' '+f(x+13*s)+','+f(y)+'Q'+f(x)+','+f(y+4*s)+' '+f(x-13*s)+','+f(y)+'Z');P(4,circ(f(x-3*s),f(y-6*s),3*s))};
+  mush(15,178,1,12);mush(185,181,1,12);
+  P(3,star(43,139,5,2.6));P(4,star(183,143,5.5,2.8));
+  // floating sparkles
+  P(3,star(130,70,5,2.6));P(4,star(70,70,5,2.6));
+  add('pixielanternbridge','Happy Pixie Lantern Bridge','medium','fantasy',['#6f5fb5','#a695dc','#ffe066','#fff8e7','#287d68','#4caf70','#a5dc75','#399ce0','#a5e5ff','#865337','#e5ad70','#ff8fab','#ff9f43','#40345f'],r);
+ })();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
