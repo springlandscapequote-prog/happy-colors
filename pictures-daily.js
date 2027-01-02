@@ -5304,6 +5304,144 @@
   add('pixielanternbridge','Happy Pixie Lantern Bridge','medium','fantasy',['#6f5fb5','#a695dc','#ffe066','#fff8e7','#287d68','#4caf70','#a5dc75','#399ce0','#a5e5ff','#865337','#e5ad70','#ff8fab','#ff9f43','#40345f'],r);
  })();
 
+ // ===== 2027-01-02  Happy Strawberry Patch (Hard, Nature) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 yellow, 3 white, 4 light green, 5 green, 6 dark green, 7 red, 8 light red, 9 pink, 10 brown, 11 light wood, 12 orange, 13 purple, 14 dark, 15 soil light, 16 teal
+  const P=(n,d)=>r.push(R(n,d));
+  const BZ=(p0,p1,p2,p3)=>{const o=[];for(let i=0;i<=12;i++){const t=i/12,u=1-t;o.push([0,1].map(k=>u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k]))}return o};
+  const TR=(x,y,s,a=0)=>p=>[x+s*(p[0]*Math.cos(a)-p[1]*Math.sin(a)),y+s*(p[0]*Math.sin(a)+p[1]*Math.cos(a))];
+  const O=(n,x,y,rx,ry,a=0)=>P(n,poly(rell(x,y,rx,ry,a,0,2*Math.PI)));
+  const tube=(n,pts,w0,w1=w0)=>{const L=[],Rr=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([p[0]-dy/d*w,p[1]+dx/d*w]);Rr.push([p[0]+dy/d*w,p[1]-dx/d*w])});P(n,poly(L.concat(Rr.reverse())))};
+
+  const leaf=(n,x,y,len,wid,a)=>{const T=TR(x,y,1,a);P(n,poly([...BZ([0,0],[len*.2,-wid],[len*.7,-wid],[len,0]),...BZ([len,0],[len*.7,wid],[len*.2,wid],[0,0])].map(T)))};
+  const berry=(x,y,s,a=0,col=7,seeds=[],face=false)=>{
+   const T=TR(x,y,s,a),S=(n,pts)=>P(n,poly(pts.map(T)));
+   S(col,[...BZ([0,.02],[-.4,-.25],[-1,-.18],[-1,.35]),...BZ([-1,.35],[-1,.95],[-.38,1.62],[0,1.85]),...BZ([0,1.85],[.38,1.62],[1,.95],[1,.35]),...BZ([1,.35],[1,-.18],[.4,-.25],[0,.02])]);
+   seeds.forEach(([u,v])=>{const p=T([u,v]);O(2,p[0],p[1],Math.max(1.9,s*.10),Math.max(2.6,s*.15),a)});
+   if(face){
+    [[-.36,.72],[.36,.72]].forEach(([u,v])=>{const p=T([u,v]);P(14,circ(p[0],p[1],s*.11))});
+    [[-.62,.98],[.62,.98]].forEach(([u,v])=>{const p=T([u,v]);O(9,p[0],p[1],s*.15,s*.12,a)});
+    tube(14,BZ([-.25,1.02],[-.15,1.35],[.15,1.35],[.25,1.02]).map(T),4.2);
+   }
+   S(5,[[-.18,-.2],[-.18,-.58],[.18,-.58],[.18,-.2],[.3,-.18],[.78,-.08],[.48,.16],[.62,.48],[.2,.3],[0,.62],[-.2,.3],[-.62,.48],[-.48,.16],[-.78,-.08],[-.3,-.18]]);
+  };
+  const cloud=(x,y,s)=>P(3,'M'+f(x-22*s)+','+f(y+6*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x-12*s)+','+f(y-4*s)+'A'+f(12*s)+','+f(12*s)+' 0 0,1 '+f(x+8*s)+','+f(y-8*s)+'A'+f(9*s)+','+f(9*s)+' 0 0,1 '+f(x+22*s)+','+f(y+6*s)+'Z');
+  const flower=(x,y,k)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;P(3,circ(x+k*Math.cos(a),y+k*Math.sin(a),k*.72))}P(2,circ(x,y,k*.62))};
+
+  P(1,rect(0,0,200,200));
+  // sun and clouds
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;P(12,poly([[174+13*Math.cos(a-.23),23+13*Math.sin(a-.23)],[174+19*Math.cos(a),23+19*Math.sin(a)],[174+13*Math.cos(a+.23),23+13*Math.sin(a+.23)]]))}
+  P(2,circ(174,23,11));
+  cloud(30,20,.8);cloud(91,16,.65);
+  // distant hills
+  P(16,'M0,49Q50,43 100,48Q150,50 200,47V90H0Z');
+  // garden fence
+  [8,34,60,86,112,138,164,190].forEach(x=>P(3,poly([[x-6,76],[x-6,45],[x,39],[x+6,45],[x+6,76]])));
+  P(11,rect(0,51,200,7));P(11,rect(0,65,200,7));
+  // grassy patch and two planted beds
+  P(4,'M0,75Q50,69 100,75T200,73V200H0Z');
+  P(10,'M0,91Q28,78 60,84T120,83T200,84V119Q150,126 100,119T0,120Z');
+  P(10,'M0,139Q40,126 80,134T150,130T200,135V200H0Z');
+  P(4,'M0,119Q45,113 90,122T200,117V133Q150,140 100,133T0,138Z');
+
+  // butterfly flying above the fence
+  O(13,122,25,6,8,-.5);O(13,136,25,6,8,.5);
+  O(9,123,35,4.8,4.5,.4);O(9,135,35,4.8,4.5,-.4);
+  O(14,129,31,2.7,8);
+
+  // back row of strawberry plants
+  [27,76,125,174].forEach((x,i)=>{
+    leaf(5,x-2,103,23,7.5,Math.PI*1.12);
+    leaf(6,x+2,103,23,7.5,-Math.PI*.12);
+    leaf(5,x+1,96,19,6,-Math.PI*.78);
+  });
+  [27,76,125,174].forEach((x,i)=>{
+    berry(x,94,12,i%2?-.1:.1,i%2?8:7,[[-.43,.85],[.43,.85]]);
+  });
+
+  // strawberry blossoms between the planted rows
+   [35,85].forEach(x=>{
+    leaf(6,x-9,129,18,4.8,Math.PI);
+    leaf(6,x+9,129,18,4.8,0);
+    flower(x,129,4.5);
+  });
+
+  // front plants
+  leaf(6,55,158,38,10,Math.PI*1.12);
+  leaf(5,51,158,25,9,-Math.PI*.78);
+  leaf(6,60,158,25,9,-Math.PI*.25);
+  leaf(5,55,163,40,9,-.02);
+  leaf(5,52,176,36,9,Math.PI*.95);
+  // big smiling strawberry
+  berry(55,151,21,-.06,7,[[-.4,1.22],[.4,1.22],[0,1.5]],true);
+
+  berry(16,177,8.5,-.25,8);
+
+  // harvest basket on the right
+  const ho=[],hi=[];for(let i=0;i<=30;i++){const a=Math.PI+i*Math.PI/30;ho.push([145+31*Math.cos(a),163+37*Math.sin(a)]);hi.push([145+24*Math.cos(a),163+29*Math.sin(a)])}
+  P(10,poly(ho.concat(hi.reverse())));
+  P(10,ell(145,160,39,9));
+  berry(122,143,11,-.2,8);
+  berry(168,143,11,.2,8);
+  berry(145,141,12,0,7,[[-.43,.65],[.43,.65]]);
+  P(11,'M105,160H185L178,192Q145,198 112,192Z');
+  // woven basket details
+  [115,132,149,166].forEach((x,i)=>P(15,poly([[x,171],[x+12,171],[x+11,180],[x+1,180]])));
+  [120,137,154,171].forEach(x=>P(15,poly([[x-4,183],[x+7,183],[x+6,190],[x-3,190]])));
+  P(15,'M103,158Q145,154 187,158L187,169Q145,173 103,169Z');
+
+  add('strawberrypatch','Happy Strawberry Patch','hard','nature',['#8ed8ff','#ffe066','#fffdf5','#b2e07e','#55b85b','#27804b','#ef3f4d','#ff6b6b','#f783ac','#8d5524','#d99b55','#ff9f1c','#a77be0','#3d3040','#f1c98f','#55bdb1'],r);
+ })();
+
+ // ===== 2027-01-02  Happy Lucky Clover (Easy, Holidays & Winter) =====
+ (function(){const r=[];
+  // palette: 1 sky, 2 light green, 3 green, 4 dark green, 5 yellow, 6 white, 7 pink, 8 purple, 9 dark, 10 orange
+  const P=(n,d)=>r.push(R(n,d));
+  const BZ=(p0,p1,p2,p3)=>{const o=[];for(let i=0;i<=12;i++){const t=i/12,u=1-t;o.push([0,1].map(k=>u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k]))}return o};
+  const TR=(x,y,s,a=0)=>p=>[x+s*(p[0]*Math.cos(a)-p[1]*Math.sin(a)),y+s*(p[0]*Math.sin(a)+p[1]*Math.cos(a))];
+  const O=(n,x,y,rx,ry,a=0)=>P(n,poly(rell(x,y,rx,ry,a,0,2*Math.PI)));
+  const tube=(n,pts,w0,w1=w0)=>{const L=[],Rr=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([p[0]-dy/d*w,p[1]+dx/d*w]);Rr.push([p[0]+dy/d*w,p[1]-dx/d*w])});P(n,poly(L.concat(Rr.reverse())))};
+
+  P(1,rect(0,0,200,200));
+  // rainbow behind the clover
+  [[94,7],[84,10],[74,5],[64,8]].forEach(([ro,n])=>{
+   const ri=ro-10,pts=[];
+   for(let i=0;i<=36;i++){const a=Math.PI+i*Math.PI/36;pts.push([100+ro*Math.cos(a),126+ro*1.12*Math.sin(a)])}
+   for(let i=36;i>=0;i--){const a=Math.PI+i*Math.PI/36;pts.push([100+ri*Math.cos(a),126+ri*1.12*Math.sin(a)])}
+   P(n,poly(pts));
+  });
+  // meadow
+  P(2,'M0,153Q45,133 100,146T200,143V200H0Z');
+  P(3,'M0,179Q55,165 110,178T200,173V200H0Z');
+  // clouds at the ends of the rainbow
+  const cloud=(x,y)=>P(6,'M'+(x-20)+','+(y+8)+'A10,10 0 0,1 '+(x-13)+','+(y-5)+'A12,12 0 0,1 '+(x+6)+','+(y-10)+'A10,10 0 0,1 '+(x+20)+','+(y+8)+'Z');
+  cloud(28,132);cloud(172,132);
+  // curved stem
+  tube(4,BZ([100,99],[99,132],[108,158],[124,179]),13,10);
+  // four heart-shaped leaves
+  const heart=[...BZ([0,0],[-17,-8],[-39,-20],[-35,-39]),...BZ([-35,-39],[-32,-58],[-10,-60],[0,-43]),...BZ([0,-43],[10,-60],[32,-58],[35,-39]),...BZ([35,-39],[39,-20],[17,-8],[0,0])];
+  for(let i=0;i<4;i++){
+   const a=Math.PI/4+i*Math.PI/2,T=TR(100,94,1.02,a);
+   P(i%2?3:4,poly(heart.map(T)));
+   const inner=[...BZ([0,-17],[-7,-24],[-13,-32],[-10,-38]),...BZ([-10,-38],[-6,-43],[-2,-39],[0,-35]),...BZ([0,-35],[2,-39],[6,-43],[10,-38]),...BZ([10,-38],[13,-32],[7,-24],[0,-17])];
+   P(i%2?2:3,poly(inner.map(T)));
+  }
+  // smiling center
+  P(5,circ(100,94,23));
+  P(9,circ(92,89,3.2));P(9,circ(108,89,3.2));
+  P(7,ell(85,98,3.8,3.1));P(7,ell(115,98,3.8,3.1));
+  tube(9,BZ([91,99],[95,110],[105,110],[109,99]),4.2);
+
+  // gold coins on the grass
+  P(10,ell(45,177,16,7));P(5,ell(45,172,16,7));
+  P(10,ell(158,181,15,7));P(5,ell(158,176,15,7));
+  // festive sparkles
+  P(5,star(20,43,10,4.6));P(6,star(181,42,10,4.6));
+  P(7,'M100,190C84,179 90,168 100,176C110,168 116,179 100,190Z');
+
+  add('luckyclover','Happy Lucky Clover','easy','holidays',['#a5dcff','#b7e98b','#5cc46b','#2b8f55','#ffe066','#fffdf5','#f783ac','#a77be0','#3d3040','#ff9f43'],r);
+ })();
+
 })();
 
 // Spring Landscape Rose Garden — vectorized from owner-supplied line art. See LICENSES.md.
